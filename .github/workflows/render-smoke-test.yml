@@ -1,6 +1,11 @@
 name: Render Remotion engine smoke test
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "video/**"
+      - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
 
 permissions:
