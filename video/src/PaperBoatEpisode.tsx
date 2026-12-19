@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 const W=1080, H=1920, FPS=30, SHOT=90;
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
@@ -123,5 +123,6 @@ export const PaperBoatEpisode:React.FC = () => {
       </g>
     </svg>
     <AbsoluteFill style={{background:'#07121B',opacity:1-fadeIn+1-fadeOut,pointerEvents:'none'}}/>
+    <Audio src={staticFile('paper-boat-soundscape.wav')} volume={0.9}/>
   </AbsoluteFill>;
 };
