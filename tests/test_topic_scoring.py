@@ -10,6 +10,26 @@ SPEC.loader.exec_module(MODULE)
 
 
 class TopicScoringTests(unittest.TestCase):
+    def test_high_score_requires_full_five_channel_duplicate_check(self):
+        topic = {
+            "quality": {key: 5 for key in MODULE.WEIGHTS},
+            "duplicate_check": {
+                "checked": True,
+                "scope": "one_channel",
+                "result": "clear",
+            },
+            "status": "candidate",
+        }
+        score = MODULE.score_topic(topic["quality"])
+        check = topic.get("duplicate_check", {})
+        ready = (
+            score >= MODULE.READY_THRESHOLD
+            and check.get("checked") is True
+            and check.get("scope") == "all_five_channels"
+            and check.get("result") == "clear"
+        )
+        self.assertFalse(ready)
+
     def test_maximum_score_is_100(self):
         ratings = {key: 5 for key in MODULE.WEIGHTS}
         self.assertEqual(MODULE.score_topic(ratings), 100)
