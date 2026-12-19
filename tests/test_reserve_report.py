@@ -14,7 +14,8 @@ SPEC.loader.exec_module(MODULE)
 class ReserveReportTests(unittest.TestCase):
     def test_ready_topic_requires_score_and_full_clear_duplicate_check(self):
         topic = {
-            "quality_score": 80,
+            "quality_score": 100,
+            "quality": {key: 5 for key in MODULE.QUALITY_WEIGHTS},
             "duplicate_check": {
                 "checked": True,
                 "scope": "all_five_channels",
@@ -24,9 +25,38 @@ class ReserveReportTests(unittest.TestCase):
         self.assertEqual(MODULE.is_production_ready(topic), (True, []))
 
     def test_high_score_without_duplicate_check_is_not_ready(self):
-        valid, reasons = MODULE.is_production_ready({"quality_score": 100})
+        valid, reasons = MODULE.is_production_ready({"quality_score": 100, "quality": {key: 5 for key in MODULE.QUALITY_WEIGHTS}})
         self.assertFalse(valid)
         self.assertTrue(any("duplicate_check" in reason for reason in reasons))
+
+    def test_stale_saved_score_is_rejected(self):
+        topic = {
+            "quality_score": 100,
+            "quality": {key: 4 for key in MODULE.QUALITY_WEIGHTS},
+            "duplicate_check": {
+                "checked": True,
+                "scope": "all_five_channels",
+                "result": "clear",
+            },
+        }
+        valid, reasons = MODULE.is_production_ready(topic)
+        self.assertFalse(valid)
+        self.assertTrue(any("does not match" in reason for reason in reasons))
+
+    def test_invalid_quality_rating_is_rejected(self):
+        topic = {
+            "quality_score": 100,
+            "quality": {key: 5 for key in MODULE.QUALITY_WEIGHTS},
+            "duplicate_check": {
+                "checked": True,
+                "scope": "all_five_channels",
+                "result": "clear",
+            },
+        }
+        topic["quality"]["payoff"] = 6
+        valid, reasons = MODULE.is_production_ready(topic)
+        self.assertFalse(valid)
+        self.assertTrue(any("payoff" in reason for reason in reasons))
 
     def test_report_counts_only_valid_production_ready_topics(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -44,7 +74,8 @@ class ReserveReportTests(unittest.TestCase):
                         {
                             "id": "valid-topic",
                             "status": "production_ready",
-                            "quality_score": 90,
+                            "quality_score": 100,
+                            "quality": {key: 5 for key in MODULE.QUALITY_WEIGHTS},
                             "duplicate_check": {
                                 "checked": True,
                                 "scope": "all_five_channels",
@@ -55,6 +86,7 @@ class ReserveReportTests(unittest.TestCase):
                             "id": "invalid-topic",
                             "status": "production_ready",
                             "quality_score": 99,
+                            "quality": {key: 5 for key in MODULE.QUALITY_WEIGHTS},
                             "duplicate_check": {
                                 "checked": False,
                                 "scope": "all_five_channels",
