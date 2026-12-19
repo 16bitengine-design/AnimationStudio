@@ -91,7 +91,7 @@
           "originality_notes": {
             "type": "string"
           },
-          "quality": {
+          "quality_score": {\n            "type": "integer",\n            "minimum": 0,\n            "maximum": 100\n          },\n          "quality": {
             "type": "object",
             "required": [
               "originality",
