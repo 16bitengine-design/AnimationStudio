@@ -45,6 +45,8 @@ jobs:
         run: python scripts/validate_topics.py
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
+      - name: Report production-ready topic reserves
+        run: python scripts/reserve_report.py
 
   collect-research-leads:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
