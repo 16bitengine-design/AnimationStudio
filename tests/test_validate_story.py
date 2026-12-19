@@ -1,4 +1,3 @@
-import copy
 import unittest
 
 from scripts.validate_story import validate_story
@@ -51,7 +50,7 @@ class StoryValidationTests(unittest.TestCase):
     def test_wrong_beat_order_fails(self):
         story = valid_story()
         story["beats"][3]["name"] = "payoff"
-        self.assertTrue(any("ordered story beats" in e for e in validate_story(story)))
+        self.assertTrue(any("beats must follow" in e for e in validate_story(story)))
 
     def test_shot_gap_and_duration_fail(self):
         story = valid_story()
