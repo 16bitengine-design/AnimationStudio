@@ -87,7 +87,7 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       <Gutter frame={frame} flow={waterFlow}/>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
-      {shot>=6 && shot<=8 && <path d={`M800 1160 Q730 1220 650 1280 T460 1370`} stroke={palette.water} strokeWidth={13+10*p} strokeLinecap="round" fill="none" strokeDasharray="30 18" strokeDashoffset={-frame*3}/>
+      {shot>=6 && shot<=8 && <path d={`M800 1160 Q730 1220 650 1280 T460 1370`} stroke={palette.water} strokeWidth={13+10*p} strokeLinecap="round" fill="none" strokeDasharray="30 18" strokeDashoffset={-frame*3}/>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-8*p:0}/></g>
       {shot>=7 && <g>
         <path d="M0 1480 Q200 1430 360 1450 T650 1420" fill="none" stroke="#4A6D73" strokeWidth="18" opacity=".8"/>
