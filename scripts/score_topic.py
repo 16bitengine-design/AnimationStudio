@@ -38,7 +38,12 @@ def main() -> int:
             topic["quality_score"] = result
             # A score alone never clears a topic: originality review must also be clear.
             check = topic.get("duplicate_check", {})
-            if result >= READY_THRESHOLD and check.get("result") == "clear" and check.get("checked") is True:
+            if (
+                result >= READY_THRESHOLD
+                and check.get("checked") is True
+                and check.get("scope") == "all_five_channels"
+                and check.get("result") == "clear"
+            ):
                 topic["status"] = "production_ready"
             elif topic.get("status") == "production_ready":
                 topic["status"] = "candidate"
