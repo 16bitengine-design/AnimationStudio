@@ -38,3 +38,5 @@ jobs:
           python-version: "3.12"
       - name: Validate all five libraries
         run: python scripts/validate_topics.py
+      - name: Run metadata validator tests
+        run: python -m unittest discover -s tests -v
