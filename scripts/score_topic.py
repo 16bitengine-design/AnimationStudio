@@ -26,6 +26,16 @@ def score_topic(quality: dict) -> int:
     return round(sum((quality[key] / 5) * weight for key, weight in WEIGHTS.items()))
 
 
+def is_production_ready(score: int, duplicate_check: object) -> bool:
+    if score < READY_THRESHOLD or not isinstance(duplicate_check, dict):
+        return False
+    return (
+        duplicate_check.get("checked") is True
+        and duplicate_check.get("scope") == "all_five_channels"
+        and duplicate_check.get("result") == "clear"
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("library", type=Path, help="Path to a channel topic-library JSON file")
@@ -38,12 +48,7 @@ def main() -> int:
             topic["quality_score"] = result
             # A score alone never clears a topic: originality review must also be clear.
             check = topic.get("duplicate_check", {})
-            if (
-                result >= READY_THRESHOLD
-                and check.get("checked") is True
-                and check.get("scope") == "all_five_channels"
-                and check.get("result") == "clear"
-            ):
+            if is_production_ready(result, check):
                 topic["status"] = "production_ready"
             elif topic.get("status") == "production_ready":
                 topic["status"] = "candidate"
