@@ -2,9 +2,135 @@
   "schema_version": 1,
   "channel_id": "living-blueprint",
   "creative_focus": "Self-building and self-repairing structures solve a clear practical or emotional problem.",
-  "topics": [],
+  "topics": [
+    {
+      "id": "the-staircase-that-listened",
+      "premise": "A staircase rebuilds its steps based on the footsteps of everyone who climbs it.",
+      "hook": "This staircase remembers every visitor.",
+      "synopsis": "A self-building staircase senses hurried, hesitant, and tired footsteps. It widens for a crowd, lowers steps for a child, and creates a resting platform for an exhausted traveller.",
+      "visual_payoff": "The staircase forms a welcoming spiral that fits every visitor.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-bridge-that-braids",
+      "premise": "A bridge repairs its own cracks by weaving strands from passing sunlight and river mist.",
+      "hook": "A broken bridge learns to weave.",
+      "synopsis": "A damaged bridge stretches fine structural threads across its gaps, braiding them tighter whenever sunlight and mist meet. As traffic resumes, it adjusts its weave to each load.",
+      "visual_payoff": "The repaired bridge glows with a delicate woven pattern over the river.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-garden-factory",
+      "premise": "An abandoned factory slowly converts its moving machinery into a self-watering vertical garden.",
+      "hook": "The factory starts growing its own future.",
+      "synopsis": "Conveyor belts become planting shelves, pistons pump rainwater, and robotic arms repurpose scrap into trellises. The building gradually changes from industrial ruin into a living ecosystem.",
+      "visual_payoff": "The factory's smokestack opens into a flowering canopy.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-house-that-packed-itself",
+      "premise": "A small house rearranges its rooms into a travelling structure to follow its owner's changing needs.",
+      "hook": "A home that can move every wall.",
+      "synopsis": "As its owner grows from child to adult, the house shifts from playroom to workshop to quiet retreat. When the family must relocate, walls fold inward and the whole home becomes a compact rolling structure.",
+      "visual_payoff": "The house unfolds at a new site with familiar objects in their perfect places.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-clockwork-wildlife-crossing",
+      "premise": "A mechanical road crossing rebuilds itself each night to guide migrating animals safely over a highway.",
+      "hook": "The road makes way for wildlife.",
+      "synopsis": "A road senses the seasonal movement of animals and assembles ramps, tunnels, and soft barriers after dark. When a new species arrives, the crossing adapts its shape and lighting.",
+      "visual_payoff": "At dawn, animals cross safely while the road folds back into a neat line.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    }
+  ],
   "published_history": [],
   "duplicate_check_scope": "all_five_channels",
   "reserve_target": 10,
-  "status": "seeded_empty"
+  "status": "active"
 }

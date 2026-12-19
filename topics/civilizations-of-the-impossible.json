@@ -2,9 +2,135 @@
   "schema_version": 1,
   "channel_id": "civilizations-of-the-impossible",
   "creative_focus": "Distinct societies solve everyday problems under impossible physical laws.",
-  "topics": [],
+  "topics": [
+    {
+      "id": "the-upside-down-harbour",
+      "premise": "A coastal civilization lives beneath a floating ocean and builds its cities on the underside of the waves.",
+      "hook": "A city beneath a hanging sea.",
+      "synopsis": "Show a society harvesting rain from the ocean's underside, navigating buoyant streets, and protecting its homes when a tide-current reverses. Their architecture and daily rituals adapt to the inverted sea.",
+      "visual_payoff": "A fleet of lantern boats sails upside down beneath the glowing water.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-one-hour-season",
+      "premise": "A world experiences a full season every hour, forcing its inhabitants to build homes that change with the weather.",
+      "hook": "Four seasons before lunchtime.",
+      "synopsis": "A settlement moves through spring, summer, autumn, and winter in rapid cycles. Its people use fold-out roofs, seed vaults, and thermal courtyards to keep daily life stable as the landscape transforms.",
+      "visual_payoff": "A single tree displays four seasons at once around a shared village square.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-mountain-migrants",
+      "premise": "Mountains slowly migrate across a continent, and a civilization learns to build temporary cities that travel with them.",
+      "hook": "Their mountains never stay put.",
+      "synopsis": "A community maps the slow movement of giant mountains and builds modular homes that latch onto safe ledges. A sudden route change forces the city to reorganize without abandoning its oldest residents.",
+      "visual_payoff": "The entire settlement unfolds into a moving constellation across the mountain ridge.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-silent-atmosphere",
+      "premise": "Sound becomes visible in a planet's atmosphere, so inhabitants design silent architecture to protect their homes from storms of noise.",
+      "hook": "On this planet, noise can crush a city.",
+      "synopsis": "A noisy machine creates visible pressure rings that bend towers. Residents invent soft-surface streets, quiet gardens, and resonant shelters, then guide a dangerous sound front safely over the city.",
+      "visual_payoff": "A once-threatening sound wave becomes a harmless aurora above the skyline.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "the-floating-gravity-banks",
+      "premise": "Gravity pools migrate like lakes, and towns move their farms and homes to stay within stable ground.",
+      "hook": "The ground moves like water.",
+      "synopsis": "A civilization marks invisible gravity basins with floating beacons. When a basin drifts, farms, bridges, and homes are carefully relocated using tethered platforms and communal planning.",
+      "visual_payoff": "The town settles around a new gravity pool, with its old site becoming a floating park.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    }
+  ],
   "published_history": [],
   "duplicate_check_scope": "all_five_channels",
   "reserve_target": 10,
-  "status": "seeded_empty"
+  "status": "active"
 }

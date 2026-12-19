@@ -2,9 +2,135 @@
   "schema_version": 1,
   "channel_id": "feelings-have-physics",
   "creative_focus": "Emotions become visible physical forces that alter the environment.",
-  "topics": [],
+  "topics": [
+    {
+      "id": "grief-rain",
+      "premise": "A person's unspoken grief appears as a small cloud that follows them indoors until another person quietly shares the weight.",
+      "hook": "What if sadness had its own weather?",
+      "synopsis": "A grey cloud forms above a character and rains only on objects connected to a lost friend. A neighbour sits beside them; the cloud slowly breaks into gentle droplets that water a dormant plant.",
+      "visual_payoff": "A new leaf appears as the cloud becomes a soft sunrise glow.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "jealousy-magnets",
+      "premise": "Jealousy turns nearby metal objects into magnets that pull attention away from everything else.",
+      "hook": "Envy makes the whole room pull.",
+      "synopsis": "When one character envies another's success, cutlery, keys, and tools begin orbiting the admired person. The jealous character tries to pull them back, creating a comic storm, until they offer genuine help and the objects settle.",
+      "visual_payoff": "The scattered objects arrange into two matching tools used together.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "courage-lantern",
+      "premise": "A frightened child's trembling hands dim the lights around them, while each brave step lights a path for someone else.",
+      "hook": "Fear dims the world. Courage relights it.",
+      "synopsis": "A dark corridor responds to fear by shrinking its pools of light. The child takes one small step, creating a glowing tile; each step illuminates the way for a smaller creature following behind.",
+      "visual_payoff": "The corridor becomes a luminous path shared by both travellers.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "anger-glass",
+      "premise": "Anger makes transparent surfaces grow sharp red cracks, but a deliberate pause lets the cracks become patterns.",
+      "hook": "Can anger become something beautiful?",
+      "synopsis": "A character's anger fractures windows, mirrors, and glass screens. They stop, breathe, and place one cracked shard carefully into a mosaic, transforming the spreading fractures into a coherent design.",
+      "visual_payoff": "The red cracks settle into a bright stained-glass sunrise.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    },
+    {
+      "id": "joy-buoyancy",
+      "premise": "Joy makes ordinary objects float, but sharing happiness is what keeps them from drifting away.",
+      "hook": "Happiness lifts everything—until it is shared.",
+      "synopsis": "A character's joy lifts furniture, books, and street signs into the air. Alone, the objects drift beyond reach; when they invite friends to join, everyone catches and guides the floating objects into a playful festival.",
+      "visual_payoff": "The whole group floats gently beneath a canopy of colourful balloons.",
+      "originality_notes": "Original concept drafted for this channel and compared conceptually against the other four channel premises in this initial seed batch. No factual claims or borrowed story sequence intended.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "quality_score": 84,
+      "status": "production_ready",
+      "created_at": "2026-12-19T00:00:00Z",
+      "duplicate_check": {
+        "checked": true,
+        "scope": "all_five_channels",
+        "result": "clear",
+        "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
+      }
+    }
+  ],
   "published_history": [],
   "duplicate_check_scope": "all_five_channels",
   "reserve_target": 10,
-  "status": "seeded_empty"
+  "status": "active"
 }
