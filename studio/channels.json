@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "public_channel_names_assigned": false,
+  "publishing_enabled": false,
+  "channels": [
+    {
+      "id": "consequence-engine",
+      "concept": "Small actions trigger surprising, intelligible chains of consequences.",
+      "library": "topics/consequence-engine.json"
+    },
+    {
+      "id": "feelings-have-physics",
+      "concept": "Emotions visibly transform the physical world and its rules.",
+      "library": "topics/feelings-have-physics.json"
+    },
+    {
+      "id": "civilizations-of-the-impossible",
+      "concept": "Societies adapt and evolve within strange or impossible physical environments.",
+      "library": "topics/civilizations-of-the-impossible.json"
+    },
+    {
+      "id": "living-blueprint",
+      "concept": "Buildings, machines, and structures build, repair, and transform themselves.",
+      "library": "topics/living-blueprint.json"
+    },
+    {
+      "id": "the-unseen-connection",
+      "concept": "Apparently unrelated people, objects, and events are linked by an unfolding mystery.",
+      "library": "topics/the-unseen-connection.json"
+    }
+  ],
+  "global_constraints": {
+    "budget_usd": 0,
+    "cloud_first": true,
+    "local_machine_ram_gb": 4,
+    "shorts_format": "9:16",
+    "target_duration_seconds": [
+      30,
+      45
+    ],
+    "wordless_storytelling": true,
+    "automatic_publication": false
+  }
+}
