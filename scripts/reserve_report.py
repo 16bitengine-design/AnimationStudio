@@ -19,11 +19,40 @@ DEFAULT_TARGET = 10
 MINIMUM_SCORE = 75
 
 
+QUALITY_WEIGHTS = {
+    "originality": 25,
+    "clarity": 20,
+    "emotional_impact": 15,
+    "visual_potential": 20,
+    "pacing": 10,
+    "payoff": 10,
+}
+
+
+def calculate_quality_score(quality: object) -> int:
+    if not isinstance(quality, dict) or set(quality) != set(QUALITY_WEIGHTS):
+        raise ValueError("quality must contain exactly the six defined rating dimensions")
+    for key, value in quality.items():
+        if type(value) is not int or not 1 <= value <= 5:
+            raise ValueError(f"{key} must be an integer from 1 to 5")
+    return round(sum((quality[key] / 5) * weight for key, weight in QUALITY_WEIGHTS.items()))
+
+
 def is_production_ready(topic: dict) -> tuple[bool, list[str]]:
     reasons = []
-    score = topic.get("quality_score")
-    if type(score) is not int or score < MINIMUM_SCORE:
-        reasons.append(f"quality_score must be an integer >= {MINIMUM_SCORE}")
+    try:
+        calculated_score = calculate_quality_score(topic.get("quality"))
+    except ValueError as exc:
+        calculated_score = None
+        reasons.append(str(exc))
+
+    saved_score = topic.get("quality_score")
+    if calculated_score is not None:
+        if calculated_score < MINIMUM_SCORE:
+            reasons.append(f"calculated quality score must be >= {MINIMUM_SCORE}")
+        if type(saved_score) is not int or saved_score != calculated_score:
+            reasons.append("saved quality_score is missing or does not match the calculated score")
+
     check = topic.get("duplicate_check")
     if not isinstance(check, dict):
         reasons.append("duplicate_check record is missing")
