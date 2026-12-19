@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/16bitengine-design/AnimationStudio/schemas/topic.schema.json",
+  "title": "AnimationStudio topic library",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "channel_id",
+    "creative_focus",
+    "topics",
+    "published_history",
+    "duplicate_check_scope",
+    "reserve_target",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "channel_id": {
+      "enum": [
+        "consequence-engine",
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection"
+      ]
+    },
+    "creative_focus": {
+      "type": "string",
+      "minLength": 10
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "premise",
+          "hook",
+          "synopsis",
+          "visual_payoff",
+          "quality",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+          },
+          "premise": {
+            "type": "string",
+            "minLength": 20
+          },
+          "hook": {
+            "type": "string",
+            "minLength": 8
+          },
+          "synopsis": {
+            "type": "string",
+            "minLength": 30
+          },
+          "visual_payoff": {
+            "type": "string",
+            "minLength": 10
+          },
+          "research": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "accessed"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "accessed": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "originality_notes": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "object",
+            "required": [
+              "originality",
+              "clarity",
+              "emotional_impact",
+              "visual_potential",
+              "pacing",
+              "payoff"
+            ],
+            "properties": {
+              "originality": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "clarity": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "emotional_impact": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "visual_potential": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "pacing": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "payoff": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "additionalProperties": false
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "production_ready",
+              "in_production",
+              "produced",
+              "rejected"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duplicate_check": {
+            "type": "object",
+            "properties": {
+              "checked": {
+                "type": "boolean"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "result": {
+                "enum": [
+                  "clear",
+                  "possible_match",
+                  "duplicate",
+                  "not_checked"
+                ]
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "published_history": {
+      "type": "array"
+    },
+    "duplicate_check_scope": {
+      "const": "all_five_channels"
+    },
+    "reserve_target": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "seeded_empty",
+        "active",
+        "needs_replenishment"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
