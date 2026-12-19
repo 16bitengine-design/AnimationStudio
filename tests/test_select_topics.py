@@ -83,6 +83,19 @@ class SelectTopicsTests(unittest.TestCase):
         next_result = select_topics(self.root, CHANNELS[1])
         self.assertEqual(next_result["results"][0]["topic_id"], "topic-a")
 
+    def test_duplicate_ledger_entries_are_rejected(self):
+        ledger_dir = self.root / "episodes"
+        ledger_dir.mkdir()
+        (ledger_dir / "selection-ledger.json").write_text(json.dumps({
+            "schema_version": 1,
+            "reservations": [
+                {"channel_id": CHANNELS[0], "topic_id": "topic-a"},
+                {"channel_id": CHANNELS[0], "topic_id": "topic-a"}
+            ]
+        }), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            select_topics(self.root, CHANNELS[0])
+
     def test_unknown_channel_fails(self):
         with self.assertRaises(ValueError):
             select_topics(self.root, "not-a-channel")
