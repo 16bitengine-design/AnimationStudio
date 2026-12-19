@@ -40,6 +40,9 @@ jobs:
         working-directory: video
         run: npm run render:smoke
 
+      - name: Install video inspection tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Verify rendered video exists and is non-empty
         working-directory: video
         run: |
