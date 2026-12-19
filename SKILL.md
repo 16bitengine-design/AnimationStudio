@@ -73,6 +73,8 @@ An episode is deliverable only when all applicable checks pass:
 
 - Correct 9:16 output, target duration, playable container, valid streams, expected frame rate/resolution, and non-zero file size.
 - No black/blank/corrupt frames, missing assets, unintended freezes, abrupt audio defects, clipping, or audio/video sync errors.
+- A real audio stream is present and non-silent; scene-specific effects and ambience are audible at the intended moments. A video with no sound effects when the story requires them fails creative QA even if it technically contains an audio stream.
+- Audio timing is checked against visible actions (impacts, movement, environmental changes, and emotional payoff); no generic soundtrack may substitute for meaningful sound design.
 - Visual continuity, legible action, coherent cause-and-effect, understandable muted playback, and a complete story arc.
 - Originality/duplicate checks passed across all five libraries and published histories.
 - Thumbnail accurately depicts this episode and is not a generic reuse.
