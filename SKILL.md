@@ -1,0 +1,123 @@
+# AnimationStudio — Production Skill
+
+**Repository:** 16bitengine-design/AnimationStudio  
+**Status:** Foundation specification; production and publishing are not yet enabled.  
+**Budget rule:** USD $0. No paid APIs, subscriptions, credits, or services without explicit later approval.
+
+## Mission
+
+Build one reusable, cloud-oriented animation production system for five independent, original YouTube animation channels. Automate research, topic discovery, story development, visual planning, asset preparation, animation, sound, editing, thumbnails, metadata, quality assurance, and production records. Prefer GitHub-native automation and a small number of maintainable workflows.
+
+Do not claim a capability is implemented until code exists and a test verifies it. Do not claim cloud rendering is free or available until the actual quota and limits have been verified. A free coding/automation runner is not automatically a free video-rendering service.
+
+## Five independent creative worlds
+
+Use these temporary internal IDs only. Do not invent public channel names, logos, or branding; the channels have not yet been created.
+
+1. **consequence-engine** — small actions trigger surprising, intelligible chains of consequences.
+2. **feelings-have-physics** — emotions visibly transform the physical world and its rules.
+3. **civilizations-of-the-impossible** — societies adapt and evolve within strange or impossible physical environments.
+4. **living-blueprint** — buildings, machines, and structures build, repair, and transform themselves.
+5. **the-unseen-connection** — apparently unrelated people, objects, and events are linked by an unfolding mystery.
+
+Each world must have its own topic library, exclusions, creative rules, episode history, assets/characters, and performance records. Never recycle a premise, script, distinctive visual sequence, or central twist across channels. A shared technical engine is allowed; shared creative output is not.
+
+## Non-negotiable operating rules
+
+- **$0 only:** use only genuinely free tools and quotas. Check current limits before relying on a provider. Never trigger paid usage, trials that convert to paid plans, or credit-consuming APIs.
+- **Cloud-first:** the creator's laptop has 4 GB RAM. Avoid requiring local GPU rendering or heavy local installations. Prefer lightweight authoring and verified free cloud execution. If no viable free renderer exists, stop at the last genuinely free stage and report the blocker; do not quietly substitute a paid service.
+- **Hands-off by default:** discover topics, score them, maintain reserves, select the next eligible topic, and progress production automatically. Do not ask the user to choose routine topics or enter episode IDs.
+- **Publishing disabled:** do not upload, schedule, or publish publicly. Production may create and validate final files, but public publishing remains off until the user explicitly authorizes it and provides the required channel/destination setup.
+- **No false completion:** label every feature as planned, implemented, tested, or blocked. Keep test evidence and report failures honestly.
+- **Rights and safety:** use original scripts and visuals or assets with documented permission and compatible licences. Record source, licence, attribution requirements, and retrieval date. Do not imitate a living creator's distinctive style or copy existing episodes.
+- **No secrets in Git:** credentials belong in GitHub Actions secrets or approved secret storage, never in source files, logs, topic libraries, or commits.
+
+## Episode format and creative quality
+
+Default target: short-form, wordless visual storytelling for YouTube Shorts, approximately 30–45 seconds, vertical 9:16. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
+
+Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
+
+## Topic discovery and library management
+
+Maintain a separate machine-readable topic library for each channel. Each record should include a stable internal ID, premise, hook, synopsis, intended visual payoff, originality notes, research/source notes where factual claims are involved, quality score, status, creation date, and duplicate-check result.
+
+- Replenish each library on a recurring schedule and maintain a reserve of production-ready topics. Do not let a publishing cadence force weak ideas.
+- Generate ideas from varied prompts and research, not by paraphrasing trending videos.
+- Check exact and semantic similarity against that channel's entire idea, script, and published history; also check against the other four channels to prevent cross-channel reuse.
+- Reject near-duplicates, derivative premises, unclear visual concepts, and ideas that cannot be told visually.
+- Score at least: originality, clarity, emotional impact, visual potential, short-form pacing, and ending/payoff. Store individual scores and rationale, not just a total.
+- Research factual premises using reputable sources. Separate verified facts from creative invention. Keep source URLs and access dates.
+- Never silently invent factual claims or citations.
+
+## Production pipeline
+
+For each selected topic, track these stages explicitly:
+
+1. **Research:** gather reliable evidence when factual grounding is needed; log sources and uncertainties.
+2. **Concept and story:** write a concise visual premise, beginning, escalation, turning point, and ending.
+3. **Storyboard:** define shot order, timing, camera/framing, action, transitions, continuity constraints, and intended audience interpretation.
+4. **Asset plan:** list characters, environments, props, effects, fonts, and audio. Reuse approved channel assets consistently; document licences for external assets.
+5. **Asset creation:** create or source only assets allowed by the $0 rule. Validate dimensions, transparency, formats, and visual consistency.
+6. **Animation:** implement motion and transitions; ensure the viewer can read each action at phone size. Avoid static scenes that do not serve a deliberate purpose.
+7. **Sound:** use original or properly licensed effects/music. Check levels, clipping, silence, and sync. The story must remain understandable when muted.
+8. **Edit and encode:** assemble the episode at the approved vertical format and target duration. Use reproducible settings and record tool versions.
+9. **Thumbnail:** create an episode-specific, accurate, attractive 16:9 thumbnail (target 1280×720) with a clear focal point and strong contrast. Do not use a generic repeated thumbnail. Public channel branding remains unassigned until channels exist.
+10. **Metadata:** generate a title, description, and hashtags separately. Validate that title, description, and hashtag text share at least three meaningful distinct words after normalising case and punctuation. If fewer than three overlap, revise and recheck automatically. Do not count generic punctuation or repeated occurrences as extra words.
+11. **Quality assurance:** run automated technical checks and a visual/story review. Reject failures; repair and rerun checks.
+12. **Delivery:** retain final video, thumbnail, metadata, source/licence records, storyboard, QA report, and production manifest. Do not publish.
+
+## Quality gates
+
+An episode is deliverable only when all applicable checks pass:
+
+- Correct 9:16 output, target duration, playable container, valid streams, expected frame rate/resolution, and non-zero file size.
+- No black/blank/corrupt frames, missing assets, unintended freezes, abrupt audio defects, clipping, or audio/video sync errors.
+- Visual continuity, legible action, coherent cause-and-effect, understandable muted playback, and a complete story arc.
+- Originality/duplicate checks passed across all five libraries and published histories.
+- Thumbnail accurately depicts this episode and is not a generic reuse.
+- Metadata overlap rule passed and title/description/hashtags accurately represent the episode.
+- Asset licences and attributions are recorded.
+- QA report records tool versions, checks, results, failures, and repairs.
+
+A technical render passing does not by itself prove story quality. Keep technical QA and creative review as separate results.
+
+## Episode state and recovery
+
+Use a durable manifest/state record for each episode. Suggested states:
+
+`idea` → `research` → `story` → `storyboard` → `assets` → `animation` → `sound` → `edit` → `qa` → `ready` → `delivered`
+
+Also support `rejected`, `blocked`, and `needs_repair`. Each transition must be recorded with timestamp, commit/workflow run where available, and a concise reason. A failed run must resume from the last verified stage rather than silently restarting or marking success. Never mark a stage complete merely because a workflow step was skipped.
+
+## Automation and repository design
+
+- Keep the GitHub repository as the source of truth for specifications, topic libraries, episode manifests, workflow definitions, tests, and production records.
+- Prefer a small number of reusable workflows over one workflow per channel. Use a matrix or channel configuration only where it genuinely reduces duplication.
+- Separate creative data by channel while sharing tested technical modules.
+- Scheduled discovery/replenishment must avoid overlapping runs and duplicate schedules. Use concurrency controls and idempotent updates.
+- Workflows must have least-privilege permissions, bounded runtime, explicit free-quota safeguards, and clear failure summaries.
+- Do not add publishing credentials or publishing workflows while publishing is disabled.
+- Before selecting any cloud rendering or asset provider, verify its current free tier, eligibility, usage limits, storage/egress constraints, and whether the intended automated use is allowed. Record the evidence and date.
+- If a workflow cannot complete a stage under the $0 and cloud-first constraints, mark it blocked and propose a truly free alternative. Never disguise a manual or local requirement as automated.
+
+## Learning loop
+
+After episodes are delivered, store available performance observations only when the user supplies or authorizes access to them. Use those observations to improve hooks, pacing, clarity, and visual storytelling. Do not sacrifice originality or copy competitors. Do not infer channel performance from unverified views or draft uploads.
+
+## Implementation order
+
+1. Establish repository structure, configuration, schemas, and tests.
+2. Add the five independent topic libraries and originality/quality rules.
+3. Implement topic replenishment and durable episode state.
+4. Build the shared storyboarding, asset, animation, sound, and render pipeline.
+5. Verify a genuinely free cloud execution/rendering path before depending on it.
+6. Implement thumbnail and metadata generation plus validation.
+7. Implement technical and creative QA, recovery, and delivery manifests.
+8. Produce one complete demonstration episode per temporary channel ID.
+9. Verify all five independently and document limitations.
+10. Keep public publishing disabled until separately authorised.
+
+## Definition of done
+
+The studio is not complete merely because a scaffold or workflow exists. Completion requires five distinct finished demonstration episodes, one per channel, each with its own topic history, assets, video, thumbnail, metadata, passed QA report, and delivery manifest; verified $0 operation; reproducible automation; recovery tests; and a clear report of any remaining limitations. Until then, report the exact implemented/tested/blocked status.
