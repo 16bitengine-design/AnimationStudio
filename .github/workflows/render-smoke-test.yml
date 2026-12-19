@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "video/**"
+      - "episodes/**"
+      - "scripts/validate_story.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
 
@@ -18,10 +20,18 @@ concurrency:
 jobs:
   render-smoke-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate episode story plan
+        run: python scripts/validate_story.py episodes/consequence-engine/the-paper-boat-detour-01/story.json
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -40,19 +50,29 @@ jobs:
         working-directory: video
         run: npm run render:smoke
 
+      - name: Render first episode proof of concept
+        working-directory: video
+        run: npm run render:paper-boat
+
       - name: Install video inspection tools
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
-      - name: Verify rendered video exists and is non-empty
+      - name: Verify smoke test and episode video
         working-directory: video
         run: |
+          set -euo pipefail
           test -s out/engine-smoke-test.mp4
+          test -s out/paper-boat-detour-01.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/engine-smoke-test.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/paper-boat-detour-01.mp4
+          ffmpeg -v error -i out/paper-boat-detour-01.mp4 -f null -
 
-      - name: Upload smoke-test video
+      - name: Upload rendered proof of concept
         uses: actions/upload-artifact@v4
         with:
-          name: animationstudio-remotion-smoke-test
-          path: video/out/engine-smoke-test.mp4
+          name: animationstudio-paper-boat-detour-poc
+          path: |
+            video/out/engine-smoke-test.mp4
+            video/out/paper-boat-detour-01.mp4
           if-no-files-found: error
           retention-days: 7

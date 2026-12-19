@@ -5,7 +5,8 @@
   "description": "Remotion-based rendering foundation for AnimationStudio.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render:smoke": "remotion render src/index.ts EngineSmokeTest out/engine-smoke-test.mp4 --codec=h264"
+    "render:smoke": "remotion render src/index.ts EngineSmokeTest out/engine-smoke-test.mp4 --codec=h264",
+    "render:paper-boat": "remotion render src/index.ts PaperBoatDetour out/paper-boat-detour-01.mp4 --codec=h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

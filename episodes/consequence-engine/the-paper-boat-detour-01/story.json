@@ -1,0 +1,161 @@
+{
+  "episode_id": "the-paper-boat-detour-01",
+  "channel_id": "consequence-engine",
+  "topic_id": "the-paper-boat-detour",
+  "logline": "A tiny paper boat redirects a rainwater stream through a blocked gutter and gives a thirsty pavement seedling one unexpected chance to bloom.",
+  "beats": [
+    {
+      "name": "setup",
+      "visual_action": "A folded amber paper boat drifts through a rain-filled city gutter while a tiny seedling droops in a pavement crack.",
+      "audience_understands": "The boat and the thirsty plant share the same rainy street."
+    },
+    {
+      "name": "escalation",
+      "visual_action": "The boat catches a current and nudges a broad leaf that blocks the gutter channel.",
+      "audience_understands": "The boat physically changes the direction of the moving water."
+    },
+    {
+      "name": "complication",
+      "visual_action": "The redirected stream rushes toward a clogged drain while the seedling remains stranded above the dry curb.",
+      "audience_understands": "The first diversion seems to make the water problem worse."
+    },
+    {
+      "name": "turning_point",
+      "visual_action": "The boat wedges beside the drain grate, splitting the stream into a narrow channel that runs toward the pavement crack.",
+      "audience_understands": "The boat creates a new route for the water."
+    },
+    {
+      "name": "payoff",
+      "visual_action": "A final ribbon of water reaches the seedling, its leaves lift, and a bright flower opens beside the resting boat.",
+      "audience_understands": "The tiny boat's chain reaction saves the plant."
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "shot-01",
+      "start_seconds": 0,
+      "end_seconds": 3,
+      "visual_action": "A wide rainy street corner reveals a gutter, a folded amber boat and a tiny drooping seedling in a pavement crack.",
+      "camera": "Wide establishing view",
+      "transition": "Slow push in",
+      "continuity_notes": "Rain direction and street layout remain consistent."
+    },
+    {
+      "shot_id": "shot-02",
+      "start_seconds": 3,
+      "end_seconds": 6,
+      "visual_action": "A close view follows the amber paper boat as it rocks into the moving gutter stream.",
+      "camera": "Low tracking close-up",
+      "transition": "Cut on boat movement",
+      "continuity_notes": "Boat remains folded from the same amber paper."
+    },
+    {
+      "shot_id": "shot-03",
+      "start_seconds": 6,
+      "end_seconds": 9,
+      "visual_action": "The boat glides toward a broad fallen leaf that blocks the narrow gutter channel.",
+      "camera": "Low side tracking view",
+      "transition": "Match cut",
+      "continuity_notes": "The leaf lies across the gutter ahead of the boat."
+    },
+    {
+      "shot_id": "shot-04",
+      "start_seconds": 9,
+      "end_seconds": 12,
+      "visual_action": "The boat's pointed bow nudges the leaf and pivots it away from the channel opening.",
+      "camera": "Macro side view",
+      "transition": "Quick impact cut",
+      "continuity_notes": "Boat nose touches the leaf; leaf pivots rather than vanishes."
+    },
+    {
+      "shot_id": "shot-05",
+      "start_seconds": 12,
+      "end_seconds": 15,
+      "visual_action": "Water curls around the shifted leaf and surges toward a grate packed with wet debris.",
+      "camera": "Top-down gutter view",
+      "transition": "Flow-following pan",
+      "continuity_notes": "Water follows the newly opened path toward the grate."
+    },
+    {
+      "shot_id": "shot-06",
+      "start_seconds": 15,
+      "end_seconds": 18,
+      "visual_action": "The grate backs up and a thin stream spills over the curb toward the pavement crack.",
+      "camera": "Low curb-level view",
+      "transition": "Whip pan with water",
+      "continuity_notes": "Overflow is caused by the blocked grate."
+    },
+    {
+      "shot_id": "shot-07",
+      "start_seconds": 18,
+      "end_seconds": 21,
+      "visual_action": "The boat catches against the grate edge and holds the leaf aside as water divides around it.",
+      "camera": "Tight three-quarter close-up",
+      "transition": "Impact hold then cut",
+      "continuity_notes": "Boat stays lodged at the grate; leaf remains displaced."
+    },
+    {
+      "shot_id": "shot-08",
+      "start_seconds": 21,
+      "end_seconds": 24,
+      "visual_action": "A narrow ribbon of water escapes the gutter and snakes along the pavement seam.",
+      "camera": "Top-down tracking view",
+      "transition": "Follow the water",
+      "continuity_notes": "The stream traces one continuous crack toward the plant."
+    },
+    {
+      "shot_id": "shot-09",
+      "start_seconds": 24,
+      "end_seconds": 27,
+      "visual_action": "The seedling's curled leaves tremble as the first drops gather at the edge of its dry soil.",
+      "camera": "Ground-level macro",
+      "transition": "Slow push in",
+      "continuity_notes": "Plant is still wilted before the water arrives."
+    },
+    {
+      "shot_id": "shot-10",
+      "start_seconds": 27,
+      "end_seconds": 30,
+      "visual_action": "Water reaches the crack and sinks into the small soil pocket around the seedling roots.",
+      "camera": "Macro on soil and roots",
+      "transition": "Soft dissolve",
+      "continuity_notes": "Water visibly darkens the soil around the roots."
+    },
+    {
+      "shot_id": "shot-11",
+      "start_seconds": 30,
+      "end_seconds": 33,
+      "visual_action": "The seedling slowly lifts its leaves and a closed flower bud rises above them.",
+      "camera": "Close-up with gentle tilt",
+      "transition": "Match tilt upward",
+      "continuity_notes": "Plant recovery follows the water reaching its roots."
+    },
+    {
+      "shot_id": "shot-12",
+      "start_seconds": 33,
+      "end_seconds": 36,
+      "visual_action": "The flower opens in the rain as the paper boat rests beside the grate and the stream glimmers below.",
+      "camera": "Hero close-up",
+      "transition": "Gentle pull back",
+      "continuity_notes": "Amber boat, opened leaf and blooming plant complete the causal chain."
+    }
+  ],
+  "continuity": [
+    {
+      "element": "Paper boat",
+      "rule": "The folded amber boat keeps the same shape and color; after lodging at the grate it remains there through the final shot."
+    },
+    {
+      "element": "Seedling",
+      "rule": "The seedling begins wilted in the pavement crack and only recovers after water visibly reaches its roots."
+    },
+    {
+      "element": "Rain and gutter",
+      "rule": "Rain falls consistently and water follows the visible gutter, grate and pavement crack route."
+    }
+  ],
+  "mute_test": {
+    "essential_plot_is_visual": true,
+    "test_notes": "The boat's contact with the leaf, the grate blockage, the redirected water path and the plant's recovery are all shown through visible cause and effect without dialogue or captions."
+  }
+}
