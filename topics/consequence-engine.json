@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "channel_id": "consequence-engine",
+  "creative_focus": "Small actions cause surprising but logically traceable chain reactions.",
+  "topics": [],
+  "published_history": [],
+  "duplicate_check_scope": "all_five_channels",
+  "reserve_target": 10,
+  "status": "seeded_empty"
+}
