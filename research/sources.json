@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "id": "nasa-news",
+      "publisher": "NASA",
+      "feed_url": "https://www.nasa.gov/feed/",
+      "homepage": "https://www.nasa.gov/rss-feeds/",
+      "channel_tags": ["civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection", "consequence-engine"],
+      "notes": "Official NASA RSS directory. Treat posts as research leads; verify claims against linked source material."
+    },
+    {
+      "id": "jpl-news",
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "feed_url": "https://www.jpl.nasa.gov/feeds/news/",
+      "homepage": "https://www.jpl.nasa.gov/rss/",
+      "channel_tags": ["civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection", "consequence-engine"],
+      "notes": "Official JPL news feed. Useful for space, robotics, engineering, and planetary science leads."
+    },
+    {
+      "id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "feed_url": "https://www.smithsonianmag.com/rss/science-nature/",
+      "homepage": "https://www.smithsonianmag.com/rss/",
+      "channel_tags": ["feelings-have-physics", "civilizations-of-the-impossible", "the-unseen-connection", "consequence-engine"],
+      "notes": "Science and nature feed listed by Smithsonian. Use as an inspiration lead, not as a substitute for primary research."
+    }
+  ]
+}
