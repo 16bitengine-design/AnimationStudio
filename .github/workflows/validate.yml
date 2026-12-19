@@ -7,7 +7,7 @@ on:
       - "topics/**"
       - "studio/**"
       - "schemas/**"
-      - "scripts/**"
+      - "scripts/**"\n      - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
