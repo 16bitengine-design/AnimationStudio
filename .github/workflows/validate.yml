@@ -1,4 +1,4 @@
-name: Validate studio configuration
+name: Validate studio and refresh research leads
 
 on:
   push:
@@ -7,7 +7,9 @@ on:
       - "topics/**"
       - "studio/**"
       - "schemas/**"
-      - "scripts/**"\n      - "tests/**"
+      - "scripts/**"
+      - "tests/**"
+      - "research/sources.json"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
@@ -15,28 +17,56 @@ on:
       - "studio/**"
       - "schemas/**"
       - "scripts/**"
+      - "tests/**"
+      - "research/sources.json"
       - ".github/workflows/validate.yml"
+  schedule:
+    - cron: "0 3 */3 * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: studio-validation-${{ github.ref }}
+  group: studio-automation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate-topic-libraries:
+  validate:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate all five libraries
+      - name: Validate topic libraries
         run: python scripts/validate_topics.py
-      - name: Run metadata validator tests
+      - name: Run automated tests
         run: python -m unittest discover -s tests -v
+
+  collect-research-leads:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect public RSS research leads
+        run: python scripts/collect_research.py
+      - name: Commit changed research inbox
+        run: |
+          if git diff --quiet -- research/inbox.json; then
+            echo "No new research lead changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/inbox.json
+          git commit -m "Refresh research lead inbox"
+          git push
