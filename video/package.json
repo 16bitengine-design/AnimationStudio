@@ -1,0 +1,21 @@
+{
+  "name": "animationstudio-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion-based rendering foundation for AnimationStudio.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:smoke": "remotion render src/index.ts EngineSmokeTest out/engine-smoke-test.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

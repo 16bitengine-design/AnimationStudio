@@ -1,0 +1,52 @@
+name: Render Remotion engine smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: animationstudio-remotion-smoke
+  cancel-in-progress: false
+
+jobs:
+  render-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Install pinned video dependencies
+        working-directory: video
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure Remotion browser
+        working-directory: video
+        run: npx remotion browser ensure
+
+      - name: Render engine smoke test
+        working-directory: video
+        run: npm run render:smoke
+
+      - name: Verify rendered video exists and is non-empty
+        working-directory: video
+        run: |
+          test -s out/engine-smoke-test.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/engine-smoke-test.mp4
+
+      - name: Upload smoke-test video
+        uses: actions/upload-artifact@v4
+        with:
+          name: animationstudio-remotion-smoke-test
+          path: video/out/engine-smoke-test.mp4
+          if-no-files-found: error
+          retention-days: 7
