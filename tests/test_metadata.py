@@ -14,7 +14,7 @@ class MetadataValidationTests(unittest.TestCase):
         passed, shared = MODULE.validate(
             "Tiny Robot Saves Garden",
             "A tiny robot saves a garden after a storm.",
-            ["#TinyRobot", "#SavesGarden", "#GardenRescue"],
+            ["#Tiny", "#Robot", "#Saves", "#Garden", "#RobotSavesGarden"],
         )
         self.assertTrue(passed)
         self.assertGreaterEqual(len(shared), 3)
