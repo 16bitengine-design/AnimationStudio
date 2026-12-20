@@ -51,7 +51,7 @@ def main():
     prompts = json.loads(PROMPTS.read_text(encoding="utf-8"))
     errors = validate(story, prompts)
     if errors:
-        raise SystemExit("\\n".join(errors))
+        raise SystemExit("\n".join(errors))
     print("Validated 50 per-image animation prompts and shot-specific audio/music plans; no generated media is claimed.")
 
 
