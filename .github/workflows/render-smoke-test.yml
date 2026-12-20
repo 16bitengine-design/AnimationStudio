@@ -45,12 +45,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: video/package-lock.json
 
-      - name: Install pinned video dependencies
+      - name: Install declared video dependencies
         working-directory: video
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Type-check the Remotion project
         working-directory: video
