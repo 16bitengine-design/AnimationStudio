@@ -145,23 +145,24 @@ Do not promise photorealistic or high-end 3D production unless the actual asset 
 
 Creative QA must check that the episode visibly belongs to its assigned channel, that its chosen style is consistently executed, and that style supports story comprehension. A technically successful render with the wrong visual language or weak storytelling fails creative QA. Do not begin the other four demo episodes until the first demonstration episode has passed the user's story-clarity and audiovisual-quality review.
 
-## Nature and natural-law inspiration
+## Creative direction: imagination first
 
-Nature and the physical world are major optional sources of original concepts. Do not force every episode to use them, but actively explore them during topic discovery and story development. Inspiration may come from:
+The studio's primary creative direction is original invention. Build strange characters, extraordinary objects, impossible places, unfamiliar societies, surreal situations, and worlds with their own memorable rules. The channels should feel like doors into imaginative realities—not like science lessons or nature documentaries.
 
-- **Physics:** gravity, inertia, momentum, friction, pressure, buoyancy, surface tension, sound, light, heat transfer, magnetism, erosion, waves, and orbital motion.
-- **Biology and ecology:** pollination, seed dispersal, camouflage, mimicry, symbiosis, decomposition, regeneration, migration, food webs, adaptation, and cooperation.
-- **Earth and weather systems:** rivers, watersheds, rain, wind, tides, glaciers, volcanoes, rock cycles, and the movement of soil and sediment.
-- **Patterns in nature:** branching networks, spirals, fractals, cellular growth, flocking, swarms, feedback loops, and self-organisation.
-- **Natural strategies:** how organisms conserve energy, solve environmental problems, communicate, protect themselves, and use their surroundings.
+Nature, physics, biology, mathematics, engineering, and other natural or scientific principles are optional sources of inspiration. Use them **where possible and where they genuinely strengthen a concept**: for example, by giving an invented world a convincing rule, suggesting an unusual creature ability, inspiring a surprising object, or making a chain of events more satisfying. They are never mandatory ingredients, and a concept must not be rejected merely because it has no scientific inspiration.
 
-Translate a natural principle into a visual premise, a chain of actions, a character dilemma, an unusual environment, or a surprising payoff. The result must still be an original story belonging to its assigned channel; avoid turning the channels into generic educational explainers or nature-documentary clones.
+Prioritise, in this order:
+1. Originality and imaginative surprise.
+2. A compelling visual premise that belongs to its channel.
+3. Clear visual storytelling, emotional engagement, and a satisfying payoff.
+4. Internal consistency of the invented world and its rules.
+5. Scientific or natural inspiration when it adds value.
 
-When an episode relies on a real natural law or biological process:
-1. Identify the exact principle being borrowed and distinguish it from the fictional extrapolation.
-2. Verify important factual claims against reputable primary or authoritative sources (for example, scientific institutions, peer-reviewed research, universities, or recognised natural-history organisations).
-3. Record source URLs, access dates, and the specific claim each source supports in the research record.
-4. Preserve the principle accurately where it matters to the story. If the story deliberately bends a law, make the speculative change internally consistent and do not present it as real science.
-5. Use the principle to strengthen the visual storytelling: viewers should be able to understand what is happening from the visible action and its consequences, without needing an explanatory lecture.
+When a concept borrows a real natural or scientific principle:
+- Identify the principle and distinguish verified fact from fictional invention.
+- Verify important factual claims against reputable primary or authoritative sources when accuracy matters.
+- Record source URLs, access dates, and the claims supported in the research record.
+- The story may deliberately bend a natural law, but the fictional rule should remain internally consistent and must not be presented as real science.
+- Do not turn the episode into an explanation or lecture unless that is independently the strongest creative idea.
 
-Topic scoring should reward a fresh and visually legible use of nature or natural law when it genuinely improves the idea, but should not penalise concepts that have no natural-science inspiration. Scientific accuracy, originality, and story clarity are separate checks.
+Topic discovery should explore a broad mix of fully invented concepts and selectively nature- or science-inspired concepts. Do not impose a quota or target percentage for scientific inspiration. Score all concepts on originality, clarity, emotional impact, visual potential, pacing, and payoff; reward a natural/scientific insight only when it improves those qualities.
