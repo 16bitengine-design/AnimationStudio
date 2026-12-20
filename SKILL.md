@@ -123,3 +123,24 @@ After episodes are delivered, store available performance observations only when
 ## Definition of done
 
 The studio is not complete merely because a scaffold or workflow exists. Completion requires five distinct finished demonstration episodes, one per channel, each with its own topic history, assets, video, thumbnail, metadata, passed QA report, and delivery manifest; verified $0 operation; reproducible automation; recovery tests; and a clear report of any remaining limitations. Until then, report the exact implemented/tested/blocked status.
+
+
+## Channel-specific visual direction (mandatory)
+
+There is no studio-wide animation style. Select a visual treatment independently for every episode based on its channel identity, story requirements, emotional register, and the assets that can be produced and verified under the $0 cloud-first constraint. A shared engine may provide common rendering, camera, lighting, compositing, and audio primitives, but it must not impose a shared visual look.
+
+### Channel visual profiles
+
+- **consequence-engine:** cinematic cause-and-effect storytelling. Use tactile, readable props and environments, strong spatial continuity, purposeful close-ups, tracking shots, impact framing, and clear visual links between each action and consequence. A polished 2D style with dimensional lighting or a 3D-inspired treatment may be selected when it makes the chain easier to understand.
+- **feelings-have-physics:** expressive, surreal visual language. Let emotion alter colour, scale, gravity, weather, architecture, texture, and movement. Use expressive character or environmental acting only where it communicates the feeling; prioritise emotional readability over literal realism.
+- **civilizations-of-the-impossible:** immersive speculative world-building. Establish scale, geography, architecture, ecology, social adaptation, and environmental rules. Use cinematic wide shots, layered depth, atmospheric perspective, and detailed environment animation; choose 2D, 2.5D, or 3D-inspired presentation according to what the world needs.
+- **living-blueprint:** precise, satisfying transformation and construction. Show mechanisms, materials, joints, structural relationships, assembly order, and cause-and-effect clearly. Use technical close-ups, sectional views, moving camera reveals, material detail, and controlled mechanical motion without sacrificing physical legibility.
+- **the-unseen-connection:** atmospheric mystery and visual discovery. Use controlled reveals, visual motifs, meaningful framing, lighting contrast, match cuts, clue inserts, and deliberate camera movement. The visual style should build curiosity and make the final connection understandable.
+
+### Per-episode style selection
+
+Before storyboarding, create a visual-direction record containing: selected rendering approach (2D, dimensional 2D/2.5D, 3D-inspired, or a justified hybrid); art direction; palette; lighting; texture/material language; character/environment treatment; camera grammar; motion principles; transition language; and sound/visual relationship. Explain why these choices serve the channel and the specific story. This is an episode-level decision, not a permanent restriction: the channel profile guides the decision but does not make every episode look identical.
+
+Do not promise photorealistic or high-end 3D production unless the actual asset and rendering pipeline can deliver it within the verified $0 constraints. When a desired treatment is not feasible, state the limitation and select the strongest honest alternative; never silently downgrade to crude placeholder shapes or a static slideshow.
+
+Creative QA must check that the episode visibly belongs to its assigned channel, that its chosen style is consistently executed, and that style supports story comprehension. A technically successful render with the wrong visual language or weak storytelling fails creative QA. Do not begin the other four demo episodes until the first demonstration episode has passed the user's story-clarity and audiovisual-quality review.
