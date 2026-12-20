@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -60,6 +61,17 @@ def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list
                             )
                 except Exception as exc:
                     errors.append(f"{shot_id}: production artwork is not a valid image: {exc}")
+        for field in ("source_url", "creator", "license", "license_url", "sha256"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                errors.append(f"{shot_id}: provenance field {field!r} is required.")
+        if item.get("commercial_use") is not True:
+            errors.append(f"{shot_id}: commercial-use permission must be explicitly true.")
+        if item.get("rights_reviewed") is not True:
+            errors.append(f"{shot_id}: item-level rights review must be confirmed.")
+        if isinstance(filename, str) and filename and (manifest_path.parent / filename).is_file():
+            digest = hashlib.sha256((manifest_path.parent / filename).read_bytes()).hexdigest()
+            if item.get("sha256") != digest:
+                errors.append(f"{shot_id}: SHA-256 does not match the production artwork file.")
         if item.get("consumed_by_renderer") is not True:
             errors.append(f"{shot_id}: artwork is not confirmed as consumed by the final renderer.")
         if not isinstance(asset_path, str) or not asset_path.strip():
