@@ -279,3 +279,19 @@ A text-only image endpoint cannot guarantee identical character or prop identity
 **References are not the finished animation.** A generated still is a planning guide, not proof that the renderer can reproduce its detail or animate it. The animation pipeline must translate approved visual direction into layered environments, foreground/midground/background depth, moving subjects, material-aware effects, deliberate camera moves, lighting and compositing. Never satisfy the quality gate by placing static reference images on screen with simple pans and zooms. If the renderer cannot yet deliver the visual treatment, mark that gap as blocked and improve the renderer before producing more episodes.
 
 Creative review must judge the actual rendered video at phone size, not just prompt wording or reference stills. Reject flat placeholder scenes, generic repeated compositions, weak material detail, lifeless movement, inconsistent subjects, and shots that do not communicate their intended action. A more elaborate prompt is an improvement to planning only; it is not evidence of a richer final video.
+
+
+## Rendered visual richness standard (mandatory)
+
+The Remotion output must translate the episode visual bible into the moving image, not merely produce clean geometry. For each shot, deliberately design:
+
+- **Environment layers:** distant architecture/sky, middle-ground setting, foreground framing and subject plane. Use parallax or depth-aware camera movement only where the scene geometry supports it.
+- **Surface character:** distinguish wet asphalt, stone, metal, paper, soil, leaves, glass, fabric and other materials through texture, edge treatment, highlights, reflections and response to movement. Do not apply one generic fill to every object.
+- **Lighting and atmosphere:** motivated gradients, contact shadows, reflected light, restrained haze, rain or dust, and scene-specific highlights. Effects must reinforce the environment rather than obscure the action.
+- **Subject acting:** expressive silhouettes, readable poses, weight, anticipation, follow-through and meaningful state changes. A wilted plant must visibly droop before it recovers; an object must move for a clear reason.
+- **Camera grammar:** choose establishing views, close-ups, tracking, push-ins, pull-backs and reveal framing for story purpose. Camera motion and world-space movement must remain independently controlled.
+- **Composition:** use foreground framing, negative space, scale contrast and focal hierarchy. Keep important action readable on a phone and avoid decorative detail that competes with it.
+
+Procedural SVG/CSS details are acceptable under the $0 constraint only when they create a deliberate, polished visual result. Do not mistake adding speckles, gradients or more shapes for genuine art direction. A scene still fails if its subject, action, environment or material reads as a crude placeholder.
+
+For every renderer change, render a representative clip and inspect the actual frames/contact sheet at phone size. Automated render success proves only that the code rendered. It does not prove that the visual treatment is attractive, coherent, expressive or clear. Record technical status separately from creative approval.
