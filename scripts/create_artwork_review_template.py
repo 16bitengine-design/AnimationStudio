@@ -41,7 +41,7 @@ def main():
     result=build(data,a.channel,a.root.resolve(),story)
     output=a.output or a.root/"artwork-review"/a.channel/"review-record-template.json"
     output.parent.mkdir(parents=True,exist_ok=True)
-    output.write_text(json.dumps(result,indent=2)+"\\n",encoding="utf-8")
-    print(f"Created unapproved review template for ten {a.channel} images: {output}")
+    output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+    print(f"Created unapproved review template for {len(result['reviews'])} {a.channel} images: {output}")
 
 if __name__=="__main__": main()
