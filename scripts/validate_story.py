@@ -20,7 +20,7 @@ def validate_story(story: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(story, dict):
         return ["Story plan must be a JSON object."]
-    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test"}
+    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains"}
     missing = sorted(required - set(story))
     if missing:
         errors.append("Missing fields: " + ", ".join(missing))
@@ -75,6 +75,44 @@ def validate_story(story: dict) -> list[str]:
             duration = shots[-1]["end_seconds"]
             if not 30 <= duration <= 45:
                 errors.append(f"Total story duration must be 30–45 seconds; found {duration:g}s.")
+
+    causal_chains = story["causal_chains"]
+    if not isinstance(causal_chains, list) or not causal_chains:
+        errors.append("causal_chains must document at least one essential cause-and-effect chain.")
+    else:
+        known_shots = {
+            shot.get("shot_id") for shot in shots
+            if isinstance(shots, list) and isinstance(shot, dict)
+        }
+        seen_chain_ids: set[str] = set()
+        for i, chain in enumerate(causal_chains, 1):
+            if not isinstance(chain, dict):
+                errors.append(f"Causal chain {i} must be an object.")
+                continue
+            chain_id = chain.get("id")
+            if not isinstance(chain_id, str) or not chain_id.strip() or chain_id in seen_chain_ids:
+                errors.append(f"Causal chain {i} needs a unique non-empty id.")
+            else:
+                seen_chain_ids.add(chain_id)
+            for field in ("cause", "effect"):
+                value = chain.get(field)
+                if not isinstance(value, str) or len(value.strip()) < 12:
+                    errors.append(f"Causal chain {i} needs a clear {field} statement.")
+            for field in ("visible_evidence", "effect_evidence"):
+                refs = chain.get(field)
+                if not isinstance(refs, list) or not refs or any(ref not in known_shots for ref in refs):
+                    errors.append(f"Causal chain {i} {field} must reference existing shot IDs.")
+            if "delayed_result" in chain:
+                value = chain.get("delayed_result")
+                refs = chain.get("result_evidence")
+                if not isinstance(value, str) or len(value.strip()) < 12:
+                    errors.append(f"Causal chain {i} delayed_result must explain the later outcome.")
+                if not isinstance(refs, list) or not refs or any(ref not in known_shots for ref in refs):
+                    errors.append(f"Causal chain {i} result_evidence must reference existing shot IDs.")
+            if "independence_rule" in chain and (
+                not isinstance(chain["independence_rule"], str) or len(chain["independence_rule"].strip()) < 12
+            ):
+                errors.append(f"Causal chain {i} independence_rule must clearly state what it does not cause.")
 
     continuity = story["continuity"]
     if not isinstance(continuity, list) or len(continuity) < 2:
