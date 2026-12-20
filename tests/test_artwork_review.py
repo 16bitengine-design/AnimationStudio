@@ -1,0 +1,32 @@
+import hashlib, tempfile, unittest
+from pathlib import Path
+from scripts.validate_artwork_review import PASS_IDS, SCORES, validate
+
+class ArtworkReviewTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.root=Path(self.tmp.name)
+        self.art=self.root/"shot.jpg"
+        self.art.write_bytes(b"final image bytes")
+        digest=hashlib.sha256(self.art.read_bytes()).hexdigest()
+        self.record={"channel":"consequence-engine","shot_id":"01","file":"shot.jpg","sha256":digest,
+          "passes":[{"pass_id":pid,"reviewer":"reviewer","reviewed_at_utc":"2026-12-20T10:00:00Z",
+          "file_sha256":digest,"checks":{"action":"pass","quality":"pass"},
+          "scores":{k:4 for k in SCORES},"critical_defects":[],"findings":"Inspected and confirmed."} for pid in PASS_IDS],
+          "rights_review":{"reviewed":True,"commercial_use_approved":True,"licence_evidence":"reviewed licence record"},"final_status":"approved"}
+    def tearDown(self): self.tmp.cleanup()
+    def test_complete_review_passes(self): self.assertEqual(validate(self.record,self.root),[])
+    def test_missing_review_pass_blocks(self):
+        self.record["passes"].pop()
+        self.assertTrue(any("exactly four" in e for e in validate(self.record,self.root)))
+    def test_changed_file_invalidates_review(self):
+        self.art.write_bytes(b"regenerated image")
+        self.assertTrue(any("SHA-256" in e for e in validate(self.record,self.root)))
+    def test_rights_are_separate_mandatory_gate(self):
+        self.record["rights_review"]["commercial_use_approved"]=False
+        self.assertTrue(any("rights approval" in e for e in validate(self.record,self.root)))
+    def test_low_score_blocks(self):
+        self.record["passes"][0]["scores"][SCORES[0]]=3
+        self.assertTrue(any("seven quality scores" in e for e in validate(self.record,self.root)))
+
+if __name__=="__main__": unittest.main()
