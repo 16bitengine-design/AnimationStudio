@@ -67,3 +67,14 @@ However, Kaggle's Terms of Use restrict use of its services to the user's own in
 There is also a technical mismatch: the official SVD-XT guide describes image-conditioned clips of approximately 2–4 seconds at 576×1024 and exports the example at 7 fps; the XT model generates 25 frames. This is not a direct five-second, 30fps shot solution. Frame interpolation and timing extension would still need benchmarking and quality review. The SVD model card directs commercial users to Stability AI's separate license; model availability alone does not grant commercial rights.
 
 Decision: keep `generation_enabled=false`. A candidate must pass both the technical throughput gate and the intended-use/license gate. Free compute that is contractually limited to non-commercial personal use is not an acceptable production resource.
+
+
+## Cloudflare's current third-party video models are paid
+
+A check of the current official Cloudflare AI model catalogue found several genuine image-to-video models, but the listed provider rates are not $0:
+
+- MiniMax Hailuo 2.3 supports image-to-video; Cloudflare lists a default rate of **$0.047/second**. Source: https://developers.cloudflare.com/ai/models/minimax/hailuo-2.3/
+- xAI Grok Imagine Video 1.5 Preview supports image-to-video; Cloudflare lists a default rate of **$0.08/second**. Source: https://developers.cloudflare.com/ai/models/xai/grok-imagine-video-1.5-preview/
+- Pruna P-Video supports image-to-video and audio-conditioned generation; Cloudflare lists **$0.02/second**. Source: https://developers.cloudflare.com/ai/models/pruna/p-video/
+
+These are third-party model providers, not the free Workers AI image-generation allowance. They are explicitly rejected for this $0 project. Do not call them, even for a test, and do not assume that an existing Cloudflare account or Workers AI free allowance makes third-party video generation free.
