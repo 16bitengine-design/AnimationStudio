@@ -116,7 +116,9 @@ class StoryValidationTests(unittest.TestCase):
 
     def test_30_second_story_passes(self):
         story = valid_story()
-        story["shots"][-1]["end_seconds"] = 30
+        for index, shot in enumerate(story["shots"]):
+            shot["start_seconds"] = index * 3
+            shot["end_seconds"] = (index + 1) * 3
         story["duration_seconds"] = 30
         self.assertEqual(validate_story(story), [])
 
