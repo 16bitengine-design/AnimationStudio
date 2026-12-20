@@ -44,14 +44,14 @@ class DailyDeliveryPackageTests(unittest.TestCase):
     def episode(self, channel):
         title = "The Domino That Stopped a Flood"
         digest = hashlib.sha256(self.video.read_bytes()).hexdigest()
-        pass_ids = ["brief_compliance", "technical_and_visual_quality", "continuity_and_episode_fit", "post_repair_final_confirmation"]
+        pass_ids = MODULE.validate_artwork_review.__globals__["PASS_IDS"]
         scores = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
         reviews = []
         for shot in range(1, 11):
             reviews.append({
                 "channel": channel, "shot_id": f"{shot:02d}", "file": "out/test-video.mp4", "sha256": digest,
                 "passes": [{"pass_id": pid, "reviewer": "reviewer", "reviewed_at_utc": "2026-12-20T10:00:00Z",
-                    "file_sha256": digest, "checks": {"brief": "pass", "visual": "pass"},
+                    "file_sha256": digest, "checks": {key: "pass" for key in MODULE.validate_artwork_review.__globals__["PASS_CHECKS"][pid]},
                     "scores": {key: 4 for key in scores}, "critical_defects": [], "findings": "Checked."} for pid in pass_ids],
                 "rights_review": {"reviewed": True, "commercial_use_approved": True, "licence_evidence": "test evidence"},
                 "final_status": "approved"
