@@ -55,7 +55,7 @@ def stream_gain(t):
     return max(0.0, min(1.0, (t - 2.0) / 5.0)) * (0.68 if t < 24 else 0.25)
 add_noise(2, 25, 0.14, smooth=0.28, modulation=stream_gain)
 
-# Boat movement: light paper creak and two distinct contacts with the obstruction.
+# Boat movement: light paper creak and a gentle settling contact beside the drain.
 add_noise(7.8, 13.5, 0.075, smooth=0.78)
 # Short, unmistakable paper flicks and wet contact splashes around the impact.
 add_noise(11.9, 12.2, 0.12, smooth=0.18)
