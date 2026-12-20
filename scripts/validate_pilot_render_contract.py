@@ -8,13 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_TSX = ROOT / "video" / "src" / "Root.tsx"
 EPISODES = ROOT / "video" / "src" / "PilotEpisode.tsx"
 STORYBOARDS = ROOT / "production" / "inspection-pilot-storyboards.json"
-CHANNELS = {
-    "consequence-engine",
-    "feelings-have-physics",
-    "civilizations-of-the-impossible",
-    "living-blueprint",
-    "the-unseen-connection",
-}
+CHANNELS = {"consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection"}
 
 
 def validate(root_source: str, episode_source: str, storyboards: dict) -> list[str]:
@@ -24,12 +18,12 @@ def validate(root_source: str, episode_source: str, storyboards: dict) -> list[s
         errors.append("Remotion channel registrations must exactly match the five pilot channels")
     if 'durationInFrames={1500}' not in root_source:
         errors.append("each pilot composition must be configured for 1500 frames")
-    if 'fps={30}' not in root_source or 'width={1080}' not in root_source or 'height={1920}' not in root_source:
+    if not all(x in root_source for x in ('fps={30}', 'width={1080}', 'height={1920}')):
         errors.append("pilot compositions must be 1080x1920 at 30fps (9:16)")
     if 'length: 10' not in root_source:
         errors.append("each pilot composition must map exactly ten ordered shot files")
-    if 'const shotDurationInSeconds = 5' not in episode_source:
-        errors.append("renderer shot duration must be five seconds")
+    if 'const shotFrames = 5 * fps' not in episode_source:
+        errors.append("renderer must allocate exactly five seconds to each shot")
     if 'pilotDurationInFrames = 50 * 30' not in episode_source:
         errors.append("renderer duration contract must be 50 seconds at 30fps")
     pilots = storyboards.get("pilots", [])
@@ -48,11 +42,7 @@ def validate(root_source: str, episode_source: str, storyboards: dict) -> list[s
 
 
 def main():
-    errors = validate(
-        ROOT_TSX.read_text(encoding="utf-8"),
-        EPISODES.read_text(encoding="utf-8"),
-        json.loads(STORYBOARDS.read_text(encoding="utf-8")),
-    )
+    errors = validate(ROOT_TSX.read_text(encoding="utf-8"), EPISODES.read_text(encoding="utf-8"), json.loads(STORYBOARDS.read_text(encoding="utf-8")))
     if errors:
         raise SystemExit("\\n".join(errors))
     print("Validated five Remotion pilots: 1080x1920, 30fps, 50 seconds, ten contiguous five-second shots each.")
