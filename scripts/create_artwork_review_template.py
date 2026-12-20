@@ -11,7 +11,7 @@ def build(manifest:dict, channel:str, root:Path)->dict:
     if len(assets)!=10: raise ValueError(f"{channel}: expected ten generated artwork assets, found {len(assets)}")
     reviews=[]
     for asset in sorted(assets,key=lambda a:str(a.get("shot_id",""))):
-        path=(root/asset["file"]).resolve()
+        path=(root/"artwork-review"/asset["file"]).resolve()
         if root.resolve() not in path.parents or not path.is_file(): raise ValueError(f"missing or unsafe artwork file: {asset.get('file')}")
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=asset.get("sha256"): raise ValueError(f"artwork hash mismatch: {asset.get('file')}")
