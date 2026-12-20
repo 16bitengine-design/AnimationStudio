@@ -76,6 +76,8 @@ jobs:
           test -s out/paper-boat-detour-01.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/engine-smoke-test.mp4
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/paper-boat-detour-01.mp4
+          duration=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/paper-boat-detour-01.mp4)
+          python -c "import sys; d=float(sys.argv[1]); assert 45.0 <= d <= 60.0, f'episode duration {d:.3f}s is outside 45–60 seconds'" "$duration"
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 out/paper-boat-detour-01.mp4
           ffmpeg -v error -i out/paper-boat-detour-01.mp4 -f null -
           ffmpeg -i out/paper-boat-detour-01.mp4 -af volumedetect -f null - 2>audio-levels.txt
