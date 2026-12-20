@@ -104,41 +104,46 @@ const Street:React.FC<{frame:number}> = ({frame}) => (
 );
 
 const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => {
-  // Uneven banks and a variable-width channel avoid a perfectly smooth, oval ribbon.
-  const spill = Array.from({length:12},(_,i)=>{
-    const x=((i*139+frame*(2.2+(i%3)*.35))%1160)-40;
+  const drift=(x:number,phase:number,amp:number)=>Math.sin(x*.014+phase)*amp+Math.sin(x*.031+phase*1.7)*amp*.38;
+  const spill=Array.from({length:9},(_,i)=>{
+    const x=((i*157+frame*(1.7+(i%3)*.28))%1160)-40;
     const side=i%2===0?-1:1;
-    const bankY=1160+Math.sin((x+frame*1.3)*.009)*15;
-    const y=bankY+side*(31+(i%4)*5)+Math.sin(frame*.13+i)*4;
-    const visible=(Math.sin(frame*.09+i*2.1)+1)/2;
-    return {x,y,visible,rx:2.2+(i%3)*.7};
+    const bank=1160+drift(x,1.1,13)+(x/1080)*9;
+    const y=bank+side*(34+(i%4)*6)+Math.sin(frame*.11+i)*3;
+    return {x,y,pulse:(Math.sin(frame*.075+i*2.4)+1)/2,r:2+(i%3)*.8};
   });
   return (
     <g>
-      {/* Dark, irregular gutter bed and a connected, uneven water surface. */}
-      <path d="M-25 1177 L55 1158 Q116 1142 177 1160 L245 1170 Q311 1140 378 1158 L455 1177 Q520 1150 590 1162 L660 1174 Q730 1144 797 1158 L870 1172 Q944 1148 1008 1160 L1105 1150 L1105 1210 L1010 1222 Q944 1207 870 1228 L797 1210 Q730 1230 660 1217 L590 1205 Q520 1225 455 1210 L378 1224 Q311 1206 245 1228 L177 1210 Q116 1228 55 1208 L-25 1224Z" fill="#101C26"/>
-      <path d="M-20 1171 L55 1154 Q116 1140 177 1156 L245 1165 Q311 1139 378 1154 L455 1171 Q520 1147 590 1158 L660 1168 Q730 1141 797 1154 L870 1167 Q944 1145 1008 1155 L1100 1148 L1100 1198 L1008 1207 Q944 1194 870 1213 L797 1199 Q730 1216 660 1205 L590 1193 Q520 1212 455 1198 L378 1210 Q311 1195 245 1214 L177 1198 Q116 1215 55 1196 L-20 1209Z" fill="#526C77"/>
-      <path d="M-20 1171 L55 1154 Q116 1140 177 1156 L245 1165 Q311 1139 378 1154 L455 1171 Q520 1147 590 1158 L660 1168 Q730 1141 797 1154 L870 1167 Q944 1145 1008 1155 L1100 1148 L1100 1198 L1008 1207 Q944 1194 870 1213 L797 1199 Q730 1216 660 1205 L590 1193 Q520 1212 455 1198 L378 1210 Q311 1195 245 1214 L177 1198 Q116 1215 55 1196 L-20 1209Z" fill={palette.water} opacity=".9"/>
-      {/* Broad, connected surface reflections; never repeated dash segments. */}
-      <path d={`M-20 ${1163+Math.sin(frame*.07)*2} Q170 ${1149+Math.sin(frame*.07+1)*3} 350 ${1161+Math.sin(frame*.07+2)*2} T700 ${1164+Math.sin(frame*.07+3)*3} T1100 ${1157+Math.sin(frame*.07+4)*2}`} fill="none" stroke="#A8E2E2" strokeWidth="5" strokeLinecap="round" opacity=".42"/>
-      <path d={`M-20 ${1190+Math.sin(frame*.055+1)*2} Q190 ${1201+Math.sin(frame*.055+2)*2} 380 ${1189+Math.sin(frame*.055+3)*2} T760 ${1194+Math.sin(frame*.055+4)*2} T1100 ${1185+Math.sin(frame*.055+5)*2}`} fill="none" stroke="#D2F0E8" strokeWidth="2.5" strokeLinecap="round" opacity=".34"/>
-      <g fill="#D7F4EF" opacity=".34">
-        {Array.from({length:7},(_,i)=>{
-          const x=((i*173+frame*(1.8+i*.12))%1190)-55;
-          const y=1174+Math.sin((x+frame*2)*.012)*13+(i%3)*5;
-          return <ellipse key={i} cx={x} cy={y} rx={13+(i%3)*4} ry="2.1"/>;
+      {/* Broken, irregular banks and exposed ground; not a paved channel or parallel rails. */}
+      <path d="M-45 1148 Q12 1128 56 1158 Q91 1181 143 1151 Q189 1127 226 1170 Q258 1200 309 1162 Q352 1129 399 1178 Q430 1210 478 1170 Q528 1130 571 1180 Q602 1210 650 1170 Q694 1132 740 1187 Q773 1220 818 1176 Q864 1138 905 1182 Q945 1215 990 1165 Q1042 1127 1118 1150 L1118 1230 Q1062 1200 1021 1235 Q980 1262 935 1218 Q894 1180 850 1228 Q807 1270 765 1220 Q722 1178 678 1228 Q635 1270 590 1217 Q545 1175 500 1225 Q455 1265 411 1217 Q365 1170 323 1220 Q278 1260 235 1210 Q190 1165 148 1205 Q98 1250 57 1200 Q12 1165 -45 1190Z" fill="#18242A"/>
+      {/* Water is an irregular pool following the ground, with changing banks and shallow eddies. */}
+      <path d="M-38 1155 Q13 1137 55 1164 Q92 1184 143 1158 Q188 1137 224 1176 Q259 1200 308 1169 Q352 1140 397 1184 Q432 1210 478 1177 Q526 1142 570 1185 Q604 1211 649 1178 Q694 1144 739 1191 Q773 1218 817 1183 Q861 1148 904 1189 Q945 1218 990 1173 Q1040 1140 1110 1158 L1110 1215 Q1060 1194 1021 1222 Q980 1248 935 1210 Q894 1180 850 1218 Q807 1253 765 1210 Q722 1178 678 1218 Q635 1250 590 1208 Q545 1175 500 1215 Q455 1248 411 1208 Q365 1170 323 1210 Q278 1244 235 1200 Q190 1165 148 1198 Q98 1233 57 1192 Q12 1165 -38 1178Z" fill={palette.water} opacity=".94"/>
+      {/* Natural muddy margins are interrupted by gravel, not continuous curb-like trim. */}
+      <g fill="#8B8976" opacity=".7">
+        {[[32,1153,10,4,-20],[112,1174,8,4,15],[202,1161,12,5,-12],[286,1190,9,4,22],[371,1174,11,5,-18],[455,1200,8,4,12],[548,1175,13,5,-8],[632,1200,9,4,24],[718,1180,12,5,-15],[803,1200,8,4,18],[891,1180,11,4,-20],[978,1196,9,4,12],[1060,1168,12,5,-10]].map((p,i)=><ellipse key={i} cx={p[0]} cy={p[1]} rx={p[2]} ry={p[3]} transform={`rotate(${p[4]} ${p[0]} ${p[1]})`}/> )}
+      </g>
+      {/* Small pools and eddies interrupt the surface without breaking the connected flow. */}
+      <g fill="none" stroke="#B9E6E2" strokeLinecap="round" opacity=".38">
+        {Array.from({length:6},(_,i)=>{
+          const x=((i*191+frame*1.7)%1120)-20;
+          const y=1176+drift(x,1.1,13)+(i%2?10:-7);
+          return <path key={i} d={`M${x} ${y} q12 -5 25 0 q8 3 17 -1`} strokeWidth={2+(i%2)*1.5}/>;
         })}
       </g>
-      {/* A few droplets escape the uneven banks and fall onto adjacent pavement. */}
-      <g fill="#A8E2E2">
-        {spill.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.rx} opacity={p.visible*.72}/>)}
+      <g fill="#D7F4EF" opacity=".3">
+        {Array.from({length:7},(_,i)=>{
+          const x=((i*163+frame*(1.5+i*.12))%1180)-40;
+          const y=1176+drift(x,1.1,13)+(i%3)*5;
+          return <ellipse key={i} cx={x} cy={y} rx={7+(i%3)*5} ry="1.8"/>;
+        })}
       </g>
-      <g fill="none" stroke="#BCE9E8" strokeLinecap="round" opacity=".48">
-        {spill.filter((p,i)=>i%3===0).map((p,i)=><path key={i} d={`M${p.x-2} ${p.y-8} l${3+i} 7`} strokeWidth="2.2"/>)}
+      {/* Occasional water escapes the bank at low spots and spatters onto the pavement. */}
+      <g fill="#A8E2E2">
+        {spill.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} opacity={p.pulse*.58}/>)}
       </g>
       <g transform="translate(850 1090)">
         <rect x="-76" y="-42" width="152" height="90" rx="12" fill="#182832" stroke="#87999E" strokeWidth="10"/>
-        {[-52,-17,18,53].map(x=><path key={x} d={`M${x} -35 V40`} stroke="#8EA1A6" strokeWidth="9"/>)}
+        {[-52,-17,18,53].map(x=><path key={x} d={`M${x} -35 V40`} stroke="#8EA1A6" strokeWidth="9"/> )}
         <path d="M-80 -8 H80" stroke="#8EA1A6" strokeWidth="9"/>
       </g>
     </g>
