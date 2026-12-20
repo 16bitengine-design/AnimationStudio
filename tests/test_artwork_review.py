@@ -28,6 +28,14 @@ class ArtworkReviewTests(unittest.TestCase):
     def test_incomplete_checklist_blocks(self):
         self.record["passes"][0]["checks"]={"storyboard_action_visible":"pass"}
         self.assertTrue(any("required checklist" in e for e in validate(self.record,self.root)))
+    def test_non_object_pass_is_rejected_without_crashing(self):
+        self.record["passes"][1] = None
+        errors = validate(self.record, self.root)
+        self.assertTrue(any("pass entry must be an object" in e for e in errors))
+
+    def test_non_object_review_is_rejected_without_crashing(self):
+        self.assertTrue(any("review record must be an object" in e for e in validate(None, self.root)))
+
     def test_low_score_blocks(self):
         self.record["passes"][0]["scores"][SCORES[0]]=3
         self.assertTrue(any("seven quality scores" in e for e in validate(self.record,self.root)))
