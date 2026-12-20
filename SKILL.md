@@ -34,7 +34,7 @@ Each world must have its own topic library, exclusions, creative rules, episode 
 
 ## Episode format and creative quality
 
-Required duration: every episode must run between 30 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; target 50–55 seconds unless the story naturally needs another duration. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
+Required duration: every episode must run between 45 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; target 50–55 seconds unless the story naturally needs another duration. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
 
 Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
 
@@ -71,7 +71,7 @@ For each selected topic, track these stages explicitly:
 
 An episode is deliverable only when all applicable checks pass:
 
-- Correct 9:16 output and a duration of 30–60 seconds inclusive, playable container, valid streams, expected frame rate/resolution, and non-zero file size. Storyboard timestamps and final encoded duration must agree within the documented frame-rounding tolerance.
+- Correct 9:16 output and a duration of 45–60 seconds inclusive, playable container, valid streams, expected frame rate/resolution, and non-zero file size. Storyboard timestamps and final encoded duration must agree within the documented frame-rounding tolerance.
 - No black/blank/corrupt frames, missing assets, unintended freezes, abrupt audio defects, clipping, or audio/video sync errors.
 - A real audio stream is present and non-silent; scene-specific effects and ambience are audible at the intended moments. A video with no sound effects when the story requires them fails creative QA even if it technically contains an audio stream.
 - Audio timing is checked against visible actions (impacts, movement, environmental changes, and emotional payoff); no generic soundtrack may substitute for meaningful sound design.
