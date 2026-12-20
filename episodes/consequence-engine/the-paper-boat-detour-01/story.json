@@ -194,5 +194,14 @@
     "essential_plot_is_visual": true,
     "test_notes": "The separate boat journey and the gradual natural runoff are shown independently. The plant's soil becomes wet before the delayed recovery; the boat never causes the water to reach it."
   },
-  "duration_seconds": 48
+  "duration_seconds": 48,
+  "visual_bible": {
+    "art_direction": "Premium handcrafted dimensional 2D animation with a miniature-film sensibility: painterly illustrated backgrounds, sculpted paper and plant forms, tactile surfaces, subtle 2.5D depth, cinematic composition and restrained stylisation. The world should feel like a beautifully art-directed rainy street corner, never a flat icon scene or generic vector diagram.",
+    "environment": "A believable intimate urban street corner after heavy rain: dark textured asphalt with tiny aggregate, uneven stone curb, shallow gutter, a cast-iron storm drain, hairline pavement cracks, distant softly blurred shopfronts and warm window reflections. Keep the gutter, pavement slope and seedling geography consistent across shots. The plant grows from one distinct pavement crack away from the drain.",
+    "palette": "Deep blue-green rainy shadows, slate and charcoal wet pavement, cool silver rain highlights, muted moss greens, and one warm amber paper boat as the main accent. The final flower adds a delicate blush-pink accent. Preserve natural contrast and avoid oversaturation.",
+    "lighting": "Overcast soft skylight with directional rain streak highlights, reflective pools catching pale sky, subtle warm practical glow from distant windows, dimensional contact shadows, gentle atmospheric haze and a gradual warmer lift only as the flower opens. Avoid flat uniform lighting.",
+    "materials": "Wet granular asphalt, worn rough stone, dark cast iron with fine rust, translucent shallow water with broken reflections, folded fibrous amber paper with visible creases and softened damp edges, damp earth, delicate veined leaves and soft flower petals.",
+    "hero_subjects": "One small origami paper boat folded from warm amber paper, with a crisp triangular bow, visible folded side planes and a slightly softened damp lower edge; one tiny fragile seedling with a thin curved stem, two broad drooping leaves at the start and a closed flower bud that opens only at the end. Keep their silhouettes, scale and colours stable in every appearance.",
+    "continuity_anchors": "The paper boat is always the same amber folded origami boat and never blocks or redirects the gutter. The seedling remains in the same pavement crack, begins visibly wilted, and only recovers after the soil around its roots becomes damp and time passes. Rain falls diagonally in a consistent direction. The street, drain and curb maintain the same material and geography. Boat movement and plant-side runoff are independent story threads."
+  }
 }
