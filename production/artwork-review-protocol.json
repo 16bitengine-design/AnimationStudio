@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "status": "mandatory_release_gate",
+  "scope": "every generated, sourced, edited, or regenerated artwork image, individually",
+  "principle": "Generation success is never artwork approval. Review the exact file hash and shot-specific requirements before moving to any downstream stage.",
+  "required_passes": [
+    {
+      "pass": 1,
+      "id": "brief_compliance",
+      "checks": [
+        "Exact storyboard shot and action are visible, not merely implied",
+        "Every named story-critical object is present and recognisable",
+        "No unrequested substitute, missing object, or distracting addition",
+        "Camera, framing and focal action match the shot's intended meaning"
+      ]
+    },
+    {
+      "pass": 2,
+      "id": "technical_and_visual_quality",
+      "checks": [
+        "Image decodes and meets required dimensions, format and colour mode",
+        "Inspect at 100% for malformed details, artifacts, blur, halos, banding and compression defects",
+        "Inspect at phone size for instant action readability",
+        "Check lighting, colour, contrast, silhouette separation, anatomy and physical coherence"
+      ]
+    },
+    {
+      "pass": 3,
+      "id": "continuity_and_episode_fit",
+      "checks": [
+        "Compare against approved episode anchor and previous/next shot",
+        "Character, clothing, proportions, props, environment, geography and physical state remain consistent",
+        "Lighting direction, weather, palette and visual language remain coherent",
+        "Image fulfils the channel's distinct visual identity"
+      ]
+    },
+    {
+      "pass": 4,
+      "id": "post_repair_final_confirmation",
+      "checks": [
+        "Re-open and inspect the exact final file after all repairs/regeneration",
+        "Repeat brief compliance, technical/visual and continuity checks",
+        "Re-score all seven quality dimensions; every score is at least 4/5",
+        "Confirm no critical defect remains and record the exact final SHA-256"
+      ]
+    }
+  ],
+  "scoring": {
+    "scale": "1_to_5",
+    "dimensions": [
+      "story_action_clarity",
+      "object_accuracy",
+      "detail_and_edge_quality",
+      "lighting_and_color",
+      "composition_and_phone_readability",
+      "anatomy_and_physical_coherence",
+      "continuity"
+    ],
+    "minimum_each": 4
+  },
+  "failure_policy": [
+    "Any failed check blocks the image and all downstream stages that depend on it.",
+    "Repair or regenerate the image; never silently waive a defect.",
+    "Any changed file hash invalidates all previous review passes and requires the complete four-pass review again.",
+    "A reviewer must record findings, scores, timestamp and exact file SHA-256 for each pass.",
+    "Rights/licence review is a separate mandatory approval and cannot be inferred from visual approval.",
+    "An episode cannot enter animation/integration until every required image is approved and rights-cleared."
+  ],
+  "review_record_schema": {
+    "channel": "registered channel slug",
+    "shot_id": "two-digit shot identifier",
+    "file": "repository-relative artwork path",
+    "sha256": "exact final file SHA-256",
+    "passes": [
+      {
+        "pass_id": "one required pass id",
+        "reviewer": "human reviewer identity or accountable review role",
+        "reviewed_at_utc": "ISO-8601 timestamp",
+        "file_sha256": "must match current file hash",
+        "checks": {
+          "check_name": "pass or fail"
+        },
+        "scores": {
+          "each_of_seven_dimensions": "integer 1-5"
+        },
+        "critical_defects": [],
+        "findings": "specific observations and repairs"
+      }
+    ],
+    "rights_review": {
+      "reviewed": false,
+      "commercial_use_approved": false,
+      "licence_evidence": "required evidence reference"
+    },
+    "final_status": "approved only when all four passes and rights review pass"
+  }
+}
