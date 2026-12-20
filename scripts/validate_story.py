@@ -35,8 +35,8 @@ def validate_story(story: dict) -> list[str]:
         errors.append("logline must be 20–240 characters.")
 
     declared = story["duration_seconds"]
-    if not isinstance(declared, (int, float)) or not 30 <= declared <= 60:
-        errors.append("duration_seconds must be between 30 and 60 seconds.")
+    if not isinstance(declared, (int, float)) or not 45 <= declared <= 60:
+        errors.append("duration_seconds must be between 45 and 60 seconds.")
 
     visual_bible = story["visual_bible"]
     visual_fields = ("art_direction", "environment", "palette", "lighting", "materials", "hero_subjects", "continuity_anchors")
@@ -87,8 +87,8 @@ def validate_story(story: dict) -> list[str]:
             expected_start = end
         if shots and isinstance(shots[-1], dict) and isinstance(shots[-1].get("end_seconds"), (int, float)):
             duration = shots[-1]["end_seconds"]
-            if not 30 <= duration <= 60:
-                errors.append(f"Total story duration must be 30–60 seconds; found {duration:g}s.")
+            if not 45 <= duration <= 60:
+                errors.append(f"Total story duration must be 45–60 seconds; found {duration:g}s.")
             declared_duration = story.get("duration_seconds")
             if not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001:
                 errors.append("duration_seconds must match the final shot end timestamp.")
