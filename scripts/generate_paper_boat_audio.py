@@ -11,7 +11,7 @@ import wave
 from pathlib import Path
 
 RATE = 24000
-DURATION = 36.0
+DURATION = 48.0
 TOTAL = int(RATE * DURATION)
 rng = random.Random(240519)
 samples = [0.0] * TOTAL
@@ -56,26 +56,26 @@ def stream_gain(t):
 add_noise(2, 25, 0.14, smooth=0.28, modulation=stream_gain)
 
 # Boat movement: light paper creak and two distinct contacts with the obstruction.
-add_noise(5.8, 10.5, 0.075, smooth=0.78)
+add_noise(7.8, 13.5, 0.075, smooth=0.78)
 # Short, unmistakable paper flicks and wet contact splashes around the impact.
-add_noise(8.9, 9.2, 0.12, smooth=0.18)
-add_noise(9.35, 9.8, 0.16, smooth=0.22)
-add_noise(10.0, 10.35, 0.09, smooth=0.35)
-add_tone(9.35, 145, 0.30, 0.23, decay=11, slide=-48)
-add_tone(9.58, 480, 0.16, 0.14, decay=18)
+add_noise(11.9, 12.2, 0.12, smooth=0.18)
+add_noise(12.35, 12.8, 0.16, smooth=0.22)
+add_noise(13.0, 13.35, 0.09, smooth=0.35)
+add_tone(12.35, 145, 0.30, 0.23, decay=11, slide=-48)
+add_tone(12.58, 480, 0.16, 0.14, decay=18)
 # Water spilling over the curb and travelling along the pavement seam.
-add_noise(15, 27, 0.15, smooth=0.28,
-          modulation=lambda t: min(1.0, max(0.0, (t - 15) / 2)) * (0.85 if t < 24 else 0.35))
-add_tone(18.05, 155, 0.28, 0.11, decay=9, slide=35)
+add_noise(20, 36, 0.15, smooth=0.28,
+          modulation=lambda t: min(1.0, max(0.0, (t - 20) / 2)) * (0.85 if t < 34 else 0.35))
+add_tone(24.05, 155, 0.28, 0.11, decay=9, slide=35)
 # Drops arriving at the dry soil and a small, close splash.
-add_noise(25.5, 30.5, 0.095, smooth=0.35)
-add_noise(26.0, 26.7, 0.13, smooth=0.12)
-add_noise(28.8, 29.5, 0.11, smooth=0.16)
-for t in [26.0, 26.35, 27.1, 28.0, 29.2]:
+add_noise(34.0, 40.5, 0.095, smooth=0.35)
+add_noise(34.5, 35.2, 0.13, smooth=0.12)
+add_noise(37.3, 38.0, 0.11, smooth=0.16)
+for t in [34.5, 34.85, 35.6, 36.5, 37.7]:
     add_drop(t, 0.10)
 # Gentle original chime as the flower opens; no recognisable existing melody.
 for offset, freq, amp in [(0, 784, .10), (.12, 988, .085), (.25, 1175, .075), (.42, 1568, .055)]:
-    add_tone(31.0 + offset, freq, 1.5, amp, decay=2.4)
+    add_tone(43.0 + offset, freq, 1.5, amp, decay=2.4)
 
 # Fade the complete mix at the head and tail; keep peaks safely below clipping.
 fade_in = int(0.35 * RATE)
