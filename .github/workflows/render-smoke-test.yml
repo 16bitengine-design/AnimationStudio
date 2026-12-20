@@ -8,7 +8,7 @@ on:
       - "episodes/**"
       - "scripts/validate_story.py"
       - "scripts/generate_shot_references.py"
-      - "scripts/generate_paper_boat_audio.py"
+      - "scripts/generate_paper_boat_audio.py"\n      - "scripts/validate_shot_references.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
 
@@ -41,7 +41,7 @@ jobs:
             --story episodes/consequence-engine/the-paper-boat-detour-01/story.json \
             --output video/out/storyboard-references
 
-      - name: Set up Node.js
+      - name: Install image validation dependency\n        run: python -m pip install --disable-pip-version-check Pillow==11.3.0\n\n      - name: Validate generated storyboard artwork\n        run: |\n          python scripts/validate_shot_references.py \\\n            --story episodes/consequence-engine/the-paper-boat-detour-01/story.json \\\n            --manifest video/out/storyboard-references/reference-manifest.json\n\n      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
