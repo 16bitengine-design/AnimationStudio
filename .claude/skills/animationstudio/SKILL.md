@@ -201,6 +201,20 @@ A story must show the physical evidence that connects each important cause to it
 
 A technically valid render fails creative QA when a causal action is ambiguous, a flow reads as the wrong object, or the payoff appears before its cause.
 
+## Independent natural processes and causal attribution (mandatory)
+
+Do not invent a causal relationship merely because two events occur in the same scene or story. For every important outcome, identify its actual cause and show the evidence for that cause. Treat unrelated events as independent story threads unless the story explicitly establishes a real interaction.
+
+- Do not attribute a natural process to a nearby character, prop, obstruction, or event without a visible and logically valid causal chain.
+- In the Paper Boat Detour episode, the paper boat is an incidental object carried by the existing gutter current. It does not block or redirect the gutter, create a new water route, or cause water to reach the plant.
+- The plant receives water through natural rainfall and runoff following the pavement's slope over time. Show the gradual environmental process and the destination-side accumulation; do not use the boat as its cause.
+- Show delayed biological or environmental consequences only after the relevant material has arrived and sufficient story time has passed. Avoid instant recovery that implies an incorrect mechanism.
+- Separate parallel story threads with framing, edits, and continuity notes. Their coexistence in one location is not proof that one causes the other.
+- Automated story validation must require explicit causal-chain records for essential outcomes, with cause, evidence shots, effect, and result evidence. It must also support explicit independence rules for parallel events. Validation checks documentation and references only; human review must still judge whether the causal logic is truthful and understandable.
+- For flowing water, show believable surface movement and local accumulation without inventing a narrow permanent connector. A sequence of shots may establish the natural route over time; never use a visual shortcut that misrepresents what caused the flow.
+
+A story fails creative QA if it falsely assigns causation, even when every individual animation looks plausible.
+
 ## Skill and implementation stay in sync (mandatory)
 
 The AnimationStudio skill is the production system's living operating contract. Every improvement discovered during planning, coding, rendering, inspection, user feedback, or QA must be reflected in this skill whenever it changes or clarifies how the studio should work.
