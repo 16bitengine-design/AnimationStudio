@@ -343,3 +343,26 @@ Generated concept/reference images are not production artwork. The render workfl
 
 The Pollinations Classic anonymous endpoint is rejected as a production-art source for the Paper Boat episode because the inspected results were near-duplicate, semantically unrelated indoor-corridor images. Do not automatically call it for production renders. Its old reference-generation script may remain available for isolated experiments, but it must never satisfy the production-artwork gate. Re-evaluate a provider only after its output is demonstrably relevant, distinct, sufficiently detailed, legally usable, and reliably available at $0.
 
+## Audience-proven visual benchmarking: imitate techniques, build original IP
+
+AnimationStudio must benchmark its visual craft against animation channels and studios with sustained, exceptionally high audience reach, including channels that achieve hundreds of millions of monthly views where reliable public measurement supports that claim. This is a permanent studio-wide requirement across all five channels, not an optional mood-board exercise or a one-episode reference.
+
+Maintain a living visual-benchmark research file. Select relevant high-performing channels by format and audience (short-form 3D storytelling, character-led comedy, visual explainers, non-verbal comedy, cinematic animated series, and other relevant formats). Prefer official creator/studio material, YouTube/Google publications, and reputable measurement sources. Record the measurement period and distinguish verified channel-reported figures from third-party estimates. Do not treat subscriber totals or lifetime views as monthly views.
+
+For each benchmark, inspect actual videos and document transferable craft techniques:
+- first-second visual hook and immediate readability on a phone;
+- strong silhouette, instantly readable subject and expressive posing;
+- character/prop design, appeal and continuity;
+- clear focal hierarchy, deliberate composition, depth and rich environments;
+- purposeful camera movement, staging, timing, anticipation and visual payoff;
+- fluid, convincing motion, secondary action, particles, weather, lighting and material response;
+- colour scripting, contrast, palette discipline and shot-to-shot visual rhythm;
+- transitions, visual surprises, emotional communication and memorable endings;
+- thumbnail readability and a distinctive, consistent channel identity.
+
+Convert observations into measurable production rules, shot-design checks, reusable renderer capabilities and quality gates. Evaluate what works for the specific channel and episode; do not blindly combine incompatible styles or chase trends that weaken story clarity.
+
+Originality and rights are mandatory. Emulate principles and craft—not another creator's exact character designs, assets, scripts, shot sequences, branding, signature compositions or other protected expression. Build original characters, worlds, art direction and storytelling identities for each AnimationStudio channel. Benchmarking must raise quality, not make the channels look like copies.
+
+A visual-benchmark report must include reference channel/video links, why each is relevant, the observed technique, how AnimationStudio can adapt it originally, and a testable acceptance criterion. Refresh the benchmark library periodically as audience patterns and successful formats evolve. No publishing is authorised by this requirement.
+
