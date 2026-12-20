@@ -295,3 +295,16 @@ The Remotion output must translate the episode visual bible into the moving imag
 Procedural SVG/CSS details are acceptable under the $0 constraint only when they create a deliberate, polished visual result. Do not mistake adding speckles, gradients or more shapes for genuine art direction. A scene still fails if its subject, action, environment or material reads as a crude placeholder.
 
 For every renderer change, render a representative clip and inspect the actual frames/contact sheet at phone size. Automated render success proves only that the code rendered. It does not prove that the visual treatment is attractive, coherent, expressive or clear. Record technical status separately from creative approval.
+
+
+## Continuous weather coverage (mandatory)
+
+When a scene depicts steady rain or another continuous weather event, the effect must cover the entire visible camera frame consistently for the full duration of the shot. Do not use a sparse, repeating particle pattern that creates obvious empty bands, dry corners, or moments when the weather appears to stop.
+
+- Build rainfall from multiple independently staggered depth layers with varied streak lengths, thickness, opacity, and believable speed. Distribute particles across the full frame and wrap them continuously so coverage does not reveal periodic gaps.
+- Maintain a clear, consistent direction and continuous replenishment as particles leave the frame. Natural variation in individual drops is welcome; conspicuous gaps in overall coverage are not.
+- Keep screen-space rainfall independent of camera tracking and world-space movement unless a deliberate interaction is required. Check coverage after every camera crop, zoom, and aspect-ratio change.
+- Avoid making rain an opaque uniform curtain. It should read as dense, continuous rainfall with depth and variation while preserving visibility of important subjects and actions.
+- Add an automated coverage check where practical, but inspect representative frames and moving footage at phone size. A particle-count increase alone does not prove continuous visual coverage.
+
+A shot fails weather QA if a viewer sees obvious empty patches, dry bands, inconsistent direction, or rain that appears attached to a moving object or camera-tracked environment.
