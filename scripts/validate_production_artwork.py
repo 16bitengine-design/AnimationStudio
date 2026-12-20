@@ -8,6 +8,8 @@ import re
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 
 def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list[str]:
     story = json.loads(story_path.read_text(encoding="utf-8"))
@@ -43,8 +45,21 @@ def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list
             errors.append(f"{shot_id}: production artwork file is reused; provide shot-specific artwork.")
         else:
             seen_files.add(filename)
-            if not (manifest_path.parent / filename).is_file():
+            image_path = manifest_path.parent / filename
+            if not image_path.is_file():
                 errors.append(f"{shot_id}: production artwork file does not exist: {filename}.")
+            else:
+                try:
+                    with Image.open(image_path) as image:
+                        image.verify()
+                    with Image.open(image_path) as image:
+                        if image.width < 432 or image.height < 768:
+                            errors.append(
+                                f"{shot_id}: artwork is {image.width}x{image.height}; "
+                                "minimum is 432x768."
+                            )
+                except Exception as exc:
+                    errors.append(f"{shot_id}: production artwork is not a valid image: {exc}")
         if item.get("consumed_by_renderer") is not True:
             errors.append(f"{shot_id}: artwork is not confirmed as consumed by the final renderer.")
         if not isinstance(asset_path, str) or not asset_path.strip():
