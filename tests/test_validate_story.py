@@ -77,7 +77,17 @@ class StoryValidationTests(unittest.TestCase):
         story["shots"][-1]["end_seconds"] = 50
         errors = validate_story(story)
         self.assertTrue(any("no gaps or overlaps" in e for e in errors))
-        self.assertTrue(any("30–45 seconds" in e for e in errors))
+        self.assertTrue(any("30–60 seconds" in e for e in errors))
+
+    def test_50_second_story_passes(self):
+        story = valid_story()
+        story["shots"][-1]["end_seconds"] = 50
+        self.assertEqual(validate_story(story), [])
+
+    def test_61_second_story_fails(self):
+        story = valid_story()
+        story["shots"][-1]["end_seconds"] = 61
+        self.assertTrue(any("30–60 seconds" in e for e in validate_story(story)))
 
     def test_mute_test_is_mandatory(self):
         story = valid_story()
