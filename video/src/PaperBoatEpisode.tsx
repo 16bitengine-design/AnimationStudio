@@ -103,28 +103,47 @@ const Street:React.FC<{frame:number}> = ({frame}) => (
   </g>
 );
 
-const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
-  <g>
-    {/* One uninterrupted water body: motion is carried by subtle surface highlights, not segmented dashes. */}
-    <path d="M0 1180 Q280 1135 540 1170 T1080 1145" fill="none" stroke="#101C26" strokeWidth="90"/>
-    <path d="M0 1170 Q280 1125 540 1160 T1080 1135" fill="none" stroke="#526C77" strokeWidth="58"/>
-    <path d="M0 1164 Q280 1120 540 1154 T1080 1129" fill="none" stroke={palette.water} strokeWidth={25+flow*10} strokeLinecap="round" opacity=".92"/>
-    <path d={`M-30 ${1152+Math.sin(frame*.07)*2} Q250 ${1112+Math.sin(frame*.07+1)*3} 540 ${1146+Math.sin(frame*.07+2)*2} T1110 ${1121+Math.sin(frame*.07+3)*3}`} fill="none" stroke="#A8E2E2" strokeWidth="5" strokeLinecap="round" opacity=".42"/>
-    <path d={`M-20 ${1171+Math.sin(frame*.055+1)*2} Q260 ${1131+Math.sin(frame*.055+2)*2} 540 ${1165+Math.sin(frame*.055+3)*2} T1100 ${1140+Math.sin(frame*.055+4)*2}`} fill="none" stroke="#D2F0E8" strokeWidth="2.5" strokeLinecap="round" opacity=".34"/>
-    <g fill="none" stroke="#D7F4EF" strokeLinecap="round" opacity=".36">
-      {Array.from({length:7},(_,i)=>{
-        const x=((i*173+frame*(1.8+i*.12))%1190)-55;
-        const y=1146+Math.sin((x+frame*2)*.012)*13+(i%3)*7;
-        return <path key={i} d={`M${x} ${y} q18 -4 38 0`} strokeWidth={2+(i%2)}/>;
-      })}
+const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => {
+  // Uneven banks and a variable-width channel avoid a perfectly smooth, oval ribbon.
+  const spill = Array.from({length:12},(_,i)=>{
+    const x=((i*139+frame*(2.2+(i%3)*.35))%1160)-40;
+    const side=i%2===0?-1:1;
+    const bankY=1160+Math.sin((x+frame*1.3)*.009)*15;
+    const y=bankY+side*(31+(i%4)*5)+Math.sin(frame*.13+i)*4;
+    const visible=(Math.sin(frame*.09+i*2.1)+1)/2;
+    return {x,y,visible,rx:2.2+(i%3)*.7};
+  });
+  return (
+    <g>
+      {/* Dark, irregular gutter bed and a connected, uneven water surface. */}
+      <path d="M-25 1177 L55 1158 Q116 1142 177 1160 L245 1170 Q311 1140 378 1158 L455 1177 Q520 1150 590 1162 L660 1174 Q730 1144 797 1158 L870 1172 Q944 1148 1008 1160 L1105 1150 L1105 1210 L1010 1222 Q944 1207 870 1228 L797 1210 Q730 1230 660 1217 L590 1205 Q520 1225 455 1210 L378 1224 Q311 1206 245 1228 L177 1210 Q116 1228 55 1208 L-25 1224Z" fill="#101C26"/>
+      <path d="M-20 1171 L55 1154 Q116 1140 177 1156 L245 1165 Q311 1139 378 1154 L455 1171 Q520 1147 590 1158 L660 1168 Q730 1141 797 1154 L870 1167 Q944 1145 1008 1155 L1100 1148 L1100 1198 L1008 1207 Q944 1194 870 1213 L797 1199 Q730 1216 660 1205 L590 1193 Q520 1212 455 1198 L378 1210 Q311 1195 245 1214 L177 1198 Q116 1215 55 1196 L-20 1209Z" fill="#526C77"/>
+      <path d="M-20 1171 L55 1154 Q116 1140 177 1156 L245 1165 Q311 1139 378 1154 L455 1171 Q520 1147 590 1158 L660 1168 Q730 1141 797 1154 L870 1167 Q944 1145 1008 1155 L1100 1148 L1100 1198 L1008 1207 Q944 1194 870 1213 L797 1199 Q730 1216 660 1205 L590 1193 Q520 1212 455 1198 L378 1210 Q311 1195 245 1214 L177 1198 Q116 1215 55 1196 L-20 1209Z" fill={palette.water} opacity=".9"/>
+      {/* Broad, connected surface reflections; never repeated dash segments. */}
+      <path d={`M-20 ${1163+Math.sin(frame*.07)*2} Q170 ${1149+Math.sin(frame*.07+1)*3} 350 ${1161+Math.sin(frame*.07+2)*2} T700 ${1164+Math.sin(frame*.07+3)*3} T1100 ${1157+Math.sin(frame*.07+4)*2}`} fill="none" stroke="#A8E2E2" strokeWidth="5" strokeLinecap="round" opacity=".42"/>
+      <path d={`M-20 ${1190+Math.sin(frame*.055+1)*2} Q190 ${1201+Math.sin(frame*.055+2)*2} 380 ${1189+Math.sin(frame*.055+3)*2} T760 ${1194+Math.sin(frame*.055+4)*2} T1100 ${1185+Math.sin(frame*.055+5)*2}`} fill="none" stroke="#D2F0E8" strokeWidth="2.5" strokeLinecap="round" opacity=".34"/>
+      <g fill="#D7F4EF" opacity=".34">
+        {Array.from({length:7},(_,i)=>{
+          const x=((i*173+frame*(1.8+i*.12))%1190)-55;
+          const y=1174+Math.sin((x+frame*2)*.012)*13+(i%3)*5;
+          return <ellipse key={i} cx={x} cy={y} rx={13+(i%3)*4} ry="2.1"/>;
+        })}
+      </g>
+      {/* A few droplets escape the uneven banks and fall onto adjacent pavement. */}
+      <g fill="#A8E2E2">
+        {spill.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.rx} opacity={p.visible*.72}/>)}
+      </g>
+      <g fill="none" stroke="#BCE9E8" strokeLinecap="round" opacity=".48">
+        {spill.filter((p,i)=>i%3===0).map((p,i)=><path key={i} d={`M${p.x-2} ${p.y-8} l${3+i} 7`} strokeWidth="2.2"/>)}
+      </g>
+      <g transform="translate(850 1090)">
+        <rect x="-76" y="-42" width="152" height="90" rx="12" fill="#182832" stroke="#87999E" strokeWidth="10"/>
+        {[-52,-17,18,53].map(x=><path key={x} d={`M${x} -35 V40`} stroke="#8EA1A6" strokeWidth="9"/>)}
+        <path d="M-80 -8 H80" stroke="#8EA1A6" strokeWidth="9"/>
+      </g>
     </g>
-    <g transform="translate(850 1090)">
-      <rect x="-76" y="-42" width="152" height="90" rx="12" fill="#182832" stroke="#87999E" strokeWidth="10"/>
-      {[-52,-17,18,53].map(x=><path key={x} d={`M${x} -35 V40`} stroke="#8EA1A6" strokeWidth="9"/>)}
-      <path d="M-80 -8 H80" stroke="#8EA1A6" strokeWidth="9"/>
-    </g>
-  </g>
-);
+  );
+};
 
 const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[540,1325,1.0],[540,1325,1.0],[540,1325,1.0],[540,1390,1.12],[390,1500,1.55],[390,1500,1.8],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
 const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,frame}) => {
