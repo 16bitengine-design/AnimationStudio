@@ -429,3 +429,63 @@ For each experiment, record the hypothesis, the one variable changed, audience/s
 ### Research-to-code rule
 
 Every accepted competitive insight must be linked to its source and translated into a reusable studio rule, prompt, schema field, validator, thumbnail/storyboard check, renderer capability or analytics record where technically appropriate. Keep hypotheses labelled until tested. Refresh the playbook periodically; preserve dated snapshots and source windows. The canonical root skill and Claude Code mirror must remain synchronised, and CI must validate both.
+
+
+## Premium cinematic production direction (user-approved, mandatory)
+
+**Approved direction:** pursue premium cinematic animation using the best reliable free technologies available, with a cloud-first workflow, a strict USD $0 operating ceiling, and five independently recognisable channel identities.
+
+This is a quality ambition, not permission to claim photorealism, studio-grade 3D, or a capability that the current free pipeline cannot actually deliver. The production system must choose the strongest achievable visual treatment and disclose any quality gap. Never silently downgrade to crude placeholder geometry, unrelated stock/generated images, or a slideshow.
+
+### Studio-wide technical foundation; channel-specific creative output
+
+Build one maintainable shared production engine for reusable capabilities: asset validation and manifests, scene graph, 2D/2.5D compositing, camera controls, depth/parallax, lighting and shadows, motion/effects, audio synchronisation, rendering, contact sheets, and QA. These shared capabilities must not impose a common art style.
+
+Keep separate per-channel visual bibles, palettes, material/texture language, shape and silhouette rules, environment design, character/prop libraries, camera grammar, motion principles, transition language, sound identity, and thumbnail composition. A viewer should be able to distinguish the channel from the visual treatment even before reading its name. Episode-specific art direction may vary inside its channel identity when the story justifies it.
+
+### Cinematic craft requirements
+
+- **Composition:** establish a clear focal subject, foreground/midground/background separation, deliberate negative space, readable silhouettes, and purposeful shot scale. Avoid clutter and accidental tangencies.
+- **Environment:** use coherent geography, designed set dressing, material variation, atmospheric depth, and continuity between camera angles. No empty generic backdrops where the story requires a believable world.
+- **Lighting:** motivate key, fill, rim, practical, ambient, and atmospheric light from the scene. Preserve subject separation and exposure continuity; use contrast to guide attention and emotion rather than decoration.
+- **Camera:** plan establishing, medium, close, insert, tracking, reveal, and transition shots intentionally. Camera motion must be smooth, motivated, independently controlled from world animation, and never obscure the action.
+- **Motion:** use anticipation, follow-through, easing, weight, contact, deformation, secondary motion, and believable timing where appropriate. Effects and moving objects must obey the episode's spatial and physical rules.
+- **Continuity:** preserve character/prop identity, proportions, scale, screen direction, geography, lighting, weather, and state changes across shots. Record asset IDs and continuity constraints in the shot/asset manifest.
+- **Effects:** rain, water, smoke, fire, dust, cloth, particles, reflections, and impacts must be continuous and scene-appropriate. No unexplained gaps, looping seams, frozen overlays, or effects that drift independently of their intended coordinate space.
+- **Sound-image relationship:** synchronise designed sound effects, ambience, and music to visible actions and emotional turns. The story must remain understandable when muted.
+- **Edit:** every shot must be used, every transition must be intentional, and the complete 45–60-second timeline must have no unintended gaps or overlaps.
+
+### $0 cloud-first technology selection gate
+
+Before adding a tool, model, renderer, asset provider, font, audio library, or hosted service, verify and record:
+1. It can be used at no monetary cost for this project's intended automated and commercial use.
+2. It does not require a paid trial, credit purchase, subscription, or payment method that may incur charges.
+3. Its licence permits the intended output and redistribution; attribution and restrictions are recorded.
+4. Its free quota, concurrency, storage, bandwidth/egress, runtime, and rate limits are sufficient for the proposed workflow.
+5. It works in the supported cloud environment and does not require the user's local GPU or a heavyweight local setup.
+6. It can be tested with a representative asset/shot before being accepted as a production dependency.
+
+Record provider, product/model/version, evidence URL, access date, licence, quota, known limits, and test outcome. A free GitHub Actions runner is not a promise of unlimited or suitable video rendering. Never call a paid endpoint or consume credits to test a hypothesis. If a reliable free source for a required asset type is not found, keep that asset stage blocked and research alternatives; do not substitute irrelevant or low-quality output.
+
+### Artwork and scene acceptance
+
+Every production shot must reference approved, episode-specific artwork or a procedurally authored asset that genuinely meets the channel's visual standard. Each asset record must include a stable ID, intended shots, source/creation method, dimensions, licence/provenance, channel identity, continuity notes, approval status, and renderer integration status.
+
+Reject repeated near-duplicate images used to fake shot variety; generic images unrelated to the storyboard; crude geometric placeholders presented as finished artwork; character or environment design drift; visible seams, stretching, accidental cropping, empty gaps, and mismatched perspective; and unapproved reference images. A reference or moodboard is not a production asset. A successful render is not proof that its artwork is good.
+
+### Required visual review
+
+For every candidate episode, produce and inspect the rendered video at normal playback speed and phone-size scale; a timecoded shot/contact sheet; selected full-resolution frames for detail, lighting, and continuity; a shot-usage report proving every storyboard shot appears in the final render; an effects continuity report for effects intended to run continuously; and separate technical QA and creative QA results.
+
+Creative review must assess story clarity, focal hierarchy, visual polish, channel identity, continuity, motion, camera, lighting, effects, and sound synchronisation. Record defects by timestamp and shot ID, repair them, rerender, and reinspect. Do not approve based only on screenshots, metadata, a successful CI run, or the existence of an MP4.
+
+### Implementation priority
+
+1. Audit the current renderer, artwork gate, manifests, and free cloud execution constraints; document what exists versus what is missing.
+2. Complete and approve five channel visual bibles without merging their creative identities.
+3. Solve and test a reliable $0 artwork pipeline with representative shot-specific assets.
+4. Upgrade the shared engine only where an actual storyboard/asset test demonstrates a need.
+5. Rebuild and review the Paper Boat demonstration as the first end-to-end quality test for consequence-engine; do not treat it as approved until the user can clearly understand and accept the visuals and sound.
+6. Only after the first episode passes, adapt the proven shared capabilities to the remaining four channels.
+
+The user's approved direction does not relax any existing constraints: 45–60 seconds inclusive, vertical 9:16, original concepts and expression, cloud-first, USD $0, no public publishing, and no rollout to the other four demonstration episodes before the first one passes review.
