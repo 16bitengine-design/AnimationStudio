@@ -123,12 +123,15 @@ def validate_manifest(data: dict) -> list[str]:
                 expected_shots = {f"{shot:02d}" for shot in range(1, 11)}
                 seen_shots = set()
                 for review in reviews:
+                    if not isinstance(review, dict):
+                        errors.append(f"Episode {index}: each artwork review record must be an object.")
+                        continue
                     errors.extend(f"Episode {index} artwork: {message}" for message in validate_artwork_review(review, ROOT))
                     if review.get("channel") != channel:
                         errors.append(f"Episode {index}: artwork review channel does not match target channel.")
                     seen_shots.add(str(review.get("shot_id", "")).zfill(2))
-                if seen_shots != expected_shots:
-                    errors.append(f"Episode {index}: artwork reviews must cover shots 01 through 10 exactly.")
+                if seen_shots != expected_shots or len(seen_shots) != len(reviews):
+                    errors.append(f"Episode {index}: artwork reviews must cover shots 01 through 10 exactly once, without duplicates.")
         except (ValueError, OSError, json.JSONDecodeError, TypeError) as exc:
             errors.append(f"Episode {index}: artwork review gate failed: {exc}")
         title = episode.get("title", "")
