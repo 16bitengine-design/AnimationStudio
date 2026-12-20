@@ -6,7 +6,10 @@ from pathlib import Path
 PASS_IDS=["brief_compliance","technical_and_visual_quality","continuity_and_episode_fit","post_repair_final_confirmation"]
 SCORES=["story_action_clarity","object_accuracy","detail_and_edge_quality","lighting_and_color","composition_and_phone_readability","anatomy_and_physical_coherence","continuity"]
 
-def build(manifest:dict, channel:str, root:Path)->dict:
+def build(manifest:dict, channel:str, root:Path, story:dict)->dict:
+    pilot=next((item for item in story.get("pilots",[]) if item.get("channel")==channel),None)
+    if pilot is None: raise ValueError(f"{channel}: storyboard pilot not found")
+    shot_specs={str(item[0]).zfill(2):{"action":item[2],"visual_requirement":item[3]} for item in pilot.get("shots",[])}
     assets=[a for a in manifest.get("assets",[]) if a.get("channel")==channel]
     if len(assets)!=10: raise ValueError(f"{channel}: expected ten generated artwork assets, found {len(assets)}")
     reviews=[]
@@ -15,8 +18,8 @@ def build(manifest:dict, channel:str, root:Path)->dict:
         if root.resolve() not in path.parents or not path.is_file(): raise ValueError(f"missing or unsafe artwork file: {asset.get('file')}")
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=asset.get("sha256"): raise ValueError(f"artwork hash mismatch: {asset.get('file')}")
-        reviews.append({"channel":channel,"shot_id":str(asset["shot_id"]).zfill(2),"file":str(path.relative_to(root.resolve())),"sha256":digest,
-          "passes":[{"pass_id":pid,"reviewer":"","reviewed_at_utc":"","file_sha256":digest,"checks":{},"scores":{},"critical_defects":[],"findings":""} for pid in PASS_IDS],
+        reviews.append({"channel":channel,"episode_title":pilot.get("title",""),"shot_id":str(asset["shot_id"]).zfill(2),"storyboard_action":shot_specs.get(str(asset["shot_id"]).zfill(2),{}).get("action",""),"storyboard_visual_requirement":shot_specs.get(str(asset["shot_id"]).zfill(2),{}).get("visual_requirement",""),"file":str(path.relative_to(root.resolve())),"sha256":digest,
+          "passes":[{"pass_id":pid,"reviewer":"","reviewed_at_utc":"","file_sha256":digest,"checks":{check:"pending" for check in ({"brief_compliance":["storyboard_action_visible","all_named_objects_present","shot_purpose_and_framing_match","no_unrequested_story_elements"],"technical_and_visual_quality":["1080x1920_rgb_jpeg_verified","100_percent_detail_and_edges_checked","phone_size_readability_checked","lighting_color_and_physical_coherence_checked","no_generation_artifacts_or_text"],"continuity_and_episode_fit":["episode_anchor_match_checked","adjacent_shot_continuity_checked","character_prop_environment_consistency_checked","channel_visual_identity_checked"],"post_repair_final_confirmation":["final_file_reopened_and_rechecked","all_prior_defects_resolved","final_scores_confirmed","final_hash_matches_all_reviews"]}[pid])},"scores":{},"critical_defects":[],"findings":""} for pid in PASS_IDS],
           "rights_review":{"reviewed":False,"commercial_use_approved":False,"licence_evidence":""},"final_status":"pending_review"})
     return {"status":"template_only_not_approved","channel":channel,"reviews":reviews}
 
@@ -25,10 +28,12 @@ def main():
     p.add_argument("--manifest",type=Path,default=Path("artwork-review/review-manifest.json"))
     p.add_argument("--channel",required=True,choices=["consequence-engine","feelings-have-physics","civilizations-of-the-impossible","living-blueprint","the-unseen-connection"])
     p.add_argument("--root",type=Path,default=Path("."))
+    p.add_argument("--story",type=Path,default=Path("production/inspection-pilot-storyboards.json"))
     p.add_argument("--output",type=Path)
     a=p.parse_args()
     data=json.loads(a.manifest.read_text(encoding="utf-8"))
-    result=build(data,a.channel,a.root.resolve())
+    story=json.loads(a.story.read_text(encoding="utf-8"))
+    result=build(data,a.channel,a.root.resolve(),story)
     output=a.output or a.root/"artwork-review"/a.channel/"review-record-template.json"
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,indent=2)+"\\n",encoding="utf-8")
