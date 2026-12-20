@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Validate a per-image four-pass artwork review record before integration."""
+from __future__ import annotations
+import argparse, hashlib, json
+from pathlib import Path
+
+PASS_IDS = ["brief_compliance", "technical_and_visual_quality", "continuity_and_episode_fit", "post_repair_final_confirmation"]
+SCORES = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
+
+def validate(record: dict, root: Path) -> list[str]:
+    errors=[]
+    for field in ("channel","shot_id","file","sha256","passes","rights_review","final_status"):
+        if field not in record: errors.append(f"missing required field: {field}")
+    if errors: return errors
+    path=(root / record["file"]).resolve()
+    if root.resolve() not in path.parents or not path.is_file():
+        return [f"artwork file missing or outside root: {record['file']}"]
+    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != record["sha256"]: errors.append("current artwork SHA-256 does not match reviewed file")
+    passes=record["passes"]
+    if not isinstance(passes,list) or len(passes)!=4:
+        errors.append("exactly four documented review passes are required")
+        passes=[]
+    seen=[]
+    for item in passes:
+        pid=item.get("pass_id")
+        seen.append(pid)
+        if pid not in PASS_IDS: errors.append(f"unknown review pass: {pid}")
+        if not item.get("reviewer") or not item.get("reviewed_at_utc"): errors.append(f"{pid}: reviewer and UTC timestamp required")
+        if item.get("file_sha256") != digest: errors.append(f"{pid}: review hash does not match current artwork")
+        checks=item.get("checks")
+        if not isinstance(checks,dict) or not checks or any(v != "pass" for v in checks.values()):
+            errors.append(f"{pid}: every recorded check must pass")
+        scores=item.get("scores")
+        if not isinstance(scores,dict) or any(not isinstance(scores.get(k),int) or scores[k] < 4 or scores[k] > 5 for k in SCORES):
+            errors.append(f"{pid}: all seven quality scores must be integers from 4 to 5")
+        if item.get("critical_defects") != []: errors.append(f"{pid}: critical defects must be empty")
+        if not item.get("findings"): errors.append(f"{pid}: findings/inspection notes are required")
+    if seen != PASS_IDS: errors.append("review passes must appear exactly once and in required order")
+    rights=record["rights_review"]
+    if not isinstance(rights,dict) or rights.get("reviewed") is not True or rights.get("commercial_use_approved") is not True or not rights.get("licence_evidence"):
+        errors.append("separate documented commercial-use rights approval is required")
+    if record["final_status"] != "approved": errors.append("final_status must be approved")
+    return errors
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("review_record",type=Path)
+    parser.add_argument("--root",type=Path,default=Path("."))
+    args=parser.parse_args()
+    records=json.loads(args.review_record.read_text(encoding="utf-8"))
+    if isinstance(records,dict): records=records.get("reviews",[])
+    if not isinstance(records,list) or not records: raise SystemExit("review record must contain a non-empty reviews array")
+    errors=[]
+    for i,record in enumerate(records):
+        errors.extend(f"review {i+1}: {e}" for e in validate(record,args.root))
+    if errors: raise SystemExit("\\n".join(errors))
+    print(f"Validated {len(records)} artwork review records: four passes, current hashes and rights approvals.")
+
+if __name__=="__main__": main()
