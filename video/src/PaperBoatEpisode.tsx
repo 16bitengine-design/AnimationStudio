@@ -89,8 +89,7 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
       {shot>=6 && <g>
-        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#438C98" strokeWidth={shot>=8?13:8} strokeLinecap="round" fill="none" opacity=".78"/>
-        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#B7F4EB" strokeWidth="2.5" strokeLinecap="round" fill="none" strokeDasharray="3 27" strokeDashoffset={-frame*5} opacity=".7"/>
+        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#438C98" strokeWidth={shot>=8?6:4} strokeLinecap="round" fill="none" opacity=".52"/>
         <g fill="#438C98" opacity=".72">
           <path d="M824 1190 q20 -10 28 7 q-2 17 -20 18 q-18 -5 -8 -25Z"/>
           <path d="M760 1262 q25 -12 34 5 q-5 20 -27 19 q-18 -7 -7 -24Z"/>
