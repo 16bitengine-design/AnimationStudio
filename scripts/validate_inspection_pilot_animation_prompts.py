@@ -22,8 +22,8 @@ def validate(story, prompts):
     entries = prompts.get("shots", [])
     actual = [(x.get("channel"), x.get("shot_id"), x.get("time_range_seconds")) for x in entries]
     errors = []
-    if len(entries) != 50 or set(actual) != expected or len(actual) != len(set(actual)):
-        errors.append("animation prompts must cover exactly the 50 unique storyboard shots and timings")
+    if len(entries) != len(expected) or set(actual) != expected or len(actual) != len(set(actual)):
+        errors.append(f"animation prompts must cover exactly the {len(expected)} unique storyboard shots and timings")
     contract = prompts.get("generation_contract", {})
     if contract.get("each_image_gets_its_own_video_prompt") is not True:
         errors.append("each image must have its own image-to-video prompt")
