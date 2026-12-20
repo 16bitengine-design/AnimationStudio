@@ -17,7 +17,7 @@ class ShotReferenceTests(unittest.TestCase):
         self.assertIn("tower folds its wings", prompt)
         self.assertIn("Low-angle wide shot", prompt)
         self.assertIn("red beacon on the left", prompt)
-        self.assertIn("vertical 9:16", prompt)
+        self.assertIn("Vertical portrait 9:16", prompt)
 
     def test_prompt_uses_visual_bible_and_art_direction(self):
         prompt = build_prompt(
@@ -65,7 +65,7 @@ class ShotReferenceTests(unittest.TestCase):
 
     def test_image_types_are_detected_by_signature(self):
         self.assertEqual(image_extension("image/jpeg", b"\xff\xd8\xffdata"), ".jpg")
-        self.assertEqual(image_extension("image/png", b"\x89PNG\r\n\x1adata"), ".png")
+        self.assertEqual(image_extension("image/png", b"\x89PNG\r\n\x1a\ndata"), ".png")
         self.assertEqual(image_extension("image/webp", b"RIFFxxxxWEBPdata"), ".webp")
 
     def test_non_image_response_is_rejected(self):
