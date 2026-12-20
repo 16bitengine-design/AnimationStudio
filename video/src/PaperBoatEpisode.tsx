@@ -90,16 +90,26 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
       {shot>=6 && <g>
-        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500" stroke="#438C98" strokeWidth={shot>=8?15:10} strokeLinecap="round" fill="none" strokeDasharray="24 17" strokeDashoffset={-frame*4} opacity=".92"/>
-        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500" stroke="#B7F4EB" strokeWidth="3" strokeLinecap="round" fill="none" strokeDasharray="5 23" strokeDashoffset={-frame*6} opacity=".9"/>
-        <g fill="#438C98" opacity=".55">
-          <ellipse cx="815" cy="1246" rx="19" ry="8" transform="rotate(-24 815 1246)"/>
-          <ellipse cx="720" cy="1314" rx="24" ry="7" transform="rotate(-28 720 1314)"/>
-          <ellipse cx="625" cy="1378" rx="20" ry="7" transform="rotate(-24 625 1378)"/>
-          <ellipse cx="520" cy="1444" rx="22" ry="8" transform="rotate(-20 520 1444)"/>
-          <ellipse cx="390" cy="1507" rx={shot>=9?64:40} ry={shot>=9?13:9}/>
+        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#438C98" strokeWidth={shot>=8?13:8} strokeLinecap="round" fill="none" opacity=".78"/>
+        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#B7F4EB" strokeWidth="2.5" strokeLinecap="round" fill="none" strokeDasharray="3 27" strokeDashoffset={-frame*5} opacity=".7"/>
+        <g fill="#438C98" opacity=".72">
+          <path d="M824 1190 q20 -10 28 7 q-2 17 -20 18 q-18 -5 -8 -25Z"/>
+          <path d="M760 1262 q25 -12 34 5 q-5 20 -27 19 q-18 -7 -7 -24Z"/>
+          <path d="M688 1320 q24 -11 32 5 q-4 18 -25 19 q-18 -6 -7 -24Z"/>
+          <path d="M610 1380 q22 -10 30 6 q-3 18 -24 18 q-18 -6 -6 -24Z"/>
+          <path d="M520 1440 q25 -12 34 5 q-4 20 -28 20 q-17 -7 -6 -25Z"/>
+          <path d="M420 1484 q26 -10 38 7 q-4 18 -28 19 q-19 -6 -10 -26Z"/>
+          <path d="M360 1508 q28 -12 48 2 q8 12 -8 20 q-29 6 -45 -7 q-8 -8 5 -15Z"/>
         </g>
-        <path d="M835 1170 q18 8 4 22 M790 1250 q18 8 2 24 M700 1340 q18 7 0 20 M600 1400 q16 7 0 18 M480 1470 q12 5 0 15" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".85"/>
+        <g fill="none" stroke="#D4FFF4" strokeWidth="3" strokeLinecap="round" opacity=".82">
+          <path d="M824 1195 q9 -7 15 -2"/>
+          <path d="M755 1267 q10 -7 17 -3"/>
+          <path d="M680 1325 q9 -6 15 -2"/>
+          <path d="M604 1385 q9 -6 15 -2"/>
+          <path d="M515 1445 q9 -6 16 -2"/>
+          <path d="M410 1492 q9 -6 15 -2"/>
+        </g>
+        <ellipse cx="390" cy="1510" rx={shot>=9?70:42} ry={shot>=9?16:10} fill="#438C98" opacity=".72"/>        <path d="M835 1170 q18 8 4 22 M790 1250 q18 8 2 24 M700 1340 q18 7 0 20 M600 1400 q16 7 0 18 M480 1470 q12 5 0 15" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".85"/>
       </g>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-8*p:0}/></g>
       
