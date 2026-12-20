@@ -1,0 +1,814 @@
+{
+  "version": 1,
+  "status": "50_shot_artwork_briefs_ready_no_assets_approved",
+  "asset_count": 50,
+  "global_rules": [
+    "One distinct final image for every shot; do not reuse a single image across shots.",
+    "Original episode-specific artwork; no reference-only images or crude geometric placeholders.",
+    "Maintain character, prop, location, lighting and palette continuity within each episode.",
+    "Record source, creator, licence, commercial-use permission, rights review and SHA-256 for every asset.",
+    "Do not render or approve any pilot until every shot asset is integrated and verified."
+  ],
+  "shots": [
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "01",
+      "time_range_seconds": "0-5",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "Establish a miniature riverside town under heavy rain; the stream is visibly rising toward the lowest street. A single oversized wooden domino stands beside a gutter.",
+      "continuity_requirement": "Rising water and domino in one readable composition.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: Establish a miniature riverside town under heavy rain; the stream is visibly rising toward the lowest street. A single oversized wooden domino stands beside a gutter. Preserve this continuity requirement: Rising water and domino in one readable composition. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-01.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "02",
+      "time_range_seconds": "5-10",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "A gust and trickle of water tip the domino; it falls toward a second domino balanced on the gutter edge.",
+      "continuity_requirement": "Show contact and transfer of motion clearly.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: A gust and trickle of water tip the domino; it falls toward a second domino balanced on the gutter edge. Preserve this continuity requirement: Show contact and transfer of motion clearly. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-02.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "03",
+      "time_range_seconds": "10-15",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "The second domino strikes a rusty lever; close-up shows the lever rotate down and a jammed drain grate shudder.",
+      "continuity_requirement": "The lever is physically connected to the grate mechanism.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: The second domino strikes a rusty lever; close-up shows the lever rotate down and a jammed drain grate shudder. Preserve this continuity requirement: The lever is physically connected to the grate mechanism. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-03.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "04",
+      "time_range_seconds": "15-20",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "The grate lifts; trapped leaves and branches surge out with the water.",
+      "continuity_requirement": "The obstruction exits the drain; flow visibly increases.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: The grate lifts; trapped leaves and branches surge out with the water. Preserve this continuity requirement: The obstruction exits the drain; flow visibly increases. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-04.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "05",
+      "time_range_seconds": "20-25",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "Camera tracks the water racing through a stone channel toward a closed sluice gate.",
+      "continuity_requirement": "Continuous direction of flow, no teleporting water.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: Camera tracks the water racing through a stone channel toward a closed sluice gate. Preserve this continuity requirement: Continuous direction of flow, no teleporting water. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-05.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "06",
+      "time_range_seconds": "25-30",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "A floating branch catches the sluice release ring and pulls it; the gate begins to rise.",
+      "continuity_requirement": "Branch-to-ring contact is shown before gate movement.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: A floating branch catches the sluice release ring and pulls it; the gate begins to rise. Preserve this continuity requirement: Branch-to-ring contact is shown before gate movement. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-06.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "07",
+      "time_range_seconds": "30-35",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "The opened sluice redirects the torrent into a broad empty retention basin outside town.",
+      "continuity_requirement": "Show the diverted stream splitting away from houses.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: The opened sluice redirects the torrent into a broad empty retention basin outside town. Preserve this continuity requirement: Show the diverted stream splitting away from houses. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-07.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "08",
+      "time_range_seconds": "35-40",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "The water level on the town street stops climbing; residents open doors and look toward the now-still threshold.",
+      "continuity_requirement": "Clear before/after waterline comparison.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: The water level on the town street stops climbing; residents open doors and look toward the now-still threshold. Preserve this continuity requirement: Clear before/after waterline comparison. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-08.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "09",
+      "time_range_seconds": "40-45",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "The basin fills; a small island of dry ground remains around a tiny workshop and its child-sized repair tools.",
+      "continuity_requirement": "A visible cost: the workshop's lower storage room is flooded.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: The basin fills; a small island of dry ground remains around a tiny workshop and its child-sized repair tools. Preserve this continuity requirement: A visible cost: the workshop's lower storage room is flooded. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-09.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "consequence-engine",
+      "episode_title": "The Domino That Stopped a Flood",
+      "shot_id": "10",
+      "time_range_seconds": "45-50",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "scene_action": "Close-up of the fallen domino: its painted maker-mark matches the missing emblem on the repaired sluice lever; pull back to show the child watching the saved town and flooded workshop.",
+      "continuity_requirement": "Resolve the causal chain and reveal the unintended cost without text.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Domino That Stopped a Flood\". cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves. Depict this exact shot action: Close-up of the fallen domino: its painted maker-mark matches the missing emblem on the repaired sluice lever; pull back to show the child watching the saved town and flooded workshop. Preserve this continuity requirement: Resolve the causal chain and reveal the unintended cost without text. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-10.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "01",
+      "time_range_seconds": "0-5",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "A calm, warmly lit room. Protagonist notices a plain envelope on the table; a tiny charcoal-coloured floating knot appears above it.",
+      "continuity_requirement": "The knot is small and tied visually to the envelope.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: A calm, warmly lit room. Protagonist notices a plain envelope on the table; a tiny charcoal-coloured floating knot appears above it. Preserve this continuity requirement: The knot is small and tied visually to the envelope. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-01.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "02",
+      "time_range_seconds": "5-10",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Protagonist turns away and busies themself; the knot grows to the size of a fist and follows at shoulder height.",
+      "continuity_requirement": "Avoidance visibly feeds its growth.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Protagonist turns away and busies themself; the knot grows to the size of a fist and follows at shoulder height. Preserve this continuity requirement: Avoidance visibly feeds its growth. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-02.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "03",
+      "time_range_seconds": "10-15",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Protagonist tries to read, eat and rest; the knot expands each time the envelope enters view.",
+      "continuity_requirement": "Three quick readable actions; knot grows consistently.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Protagonist tries to read, eat and rest; the knot expands each time the envelope enters view. Preserve this continuity requirement: Three quick readable actions; knot grows consistently. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-03.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "04",
+      "time_range_seconds": "15-20",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "The room subtly compresses as the knot swells to torso size; protagonist's posture folds inward.",
+      "continuity_requirement": "Use room scale and body language, not text.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: The room subtly compresses as the knot swells to torso size; protagonist's posture folds inward. Preserve this continuity requirement: Use room scale and body language, not text. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-04.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "05",
+      "time_range_seconds": "20-25",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "The knot becomes room-sized, blocking the window light; protagonist is squeezed into a narrow patch of floor.",
+      "continuity_requirement": "Peak emotional pressure; keep protagonist visible.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: The knot becomes room-sized, blocking the window light; protagonist is squeezed into a narrow patch of floor. Preserve this continuity requirement: Peak emotional pressure; keep protagonist visible. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-05.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "06",
+      "time_range_seconds": "25-30",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "A friend knocks and enters; the knot looms between them, but the friend calmly sits nearby without touching it.",
+      "continuity_requirement": "A second person provides presence, not a magical fix.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: A friend knocks and enters; the knot looms between them, but the friend calmly sits nearby without touching it. Preserve this continuity requirement: A second person provides presence, not a magical fix. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-06.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "07",
+      "time_range_seconds": "30-35",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Protagonist takes the envelope, hands trembling; the friend stays beside them as they open it.",
+      "continuity_requirement": "The action of facing the worry begins.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Protagonist takes the envelope, hands trembling; the friend stays beside them as they open it. Preserve this continuity requirement: The action of facing the worry begins. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-07.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "08",
+      "time_range_seconds": "35-40",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Inside is a simple appointment rescheduling card with a new date symbol; the protagonist's shoulders relax as the knot shrinks to a small bundle.",
+      "continuity_requirement": "The worry is real but manageable; no legible text required.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Inside is a simple appointment rescheduling card with a new date symbol; the protagonist's shoulders relax as the knot shrinks to a small bundle. Preserve this continuity requirement: The worry is real but manageable; no legible text required. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-08.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "09",
+      "time_range_seconds": "40-45",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Protagonist and friend place the small knot on the table and gently untangle it into soft threads.",
+      "continuity_requirement": "Sharing and understanding reduce its power.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Protagonist and friend place the small knot on the table and gently untangle it into soft threads. Preserve this continuity requirement: Sharing and understanding reduce its power. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-09.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_title": "The Worry That Filled the Room",
+      "shot_id": "10",
+      "time_range_seconds": "45-50",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "scene_action": "Threads drift into warm window light; protagonist and friend sit together in the now-spacious room, envelope open on the table.",
+      "continuity_requirement": "End on connection and restored space.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Worry That Filled the Room\". expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist. Depict this exact shot action: Threads drift into warm window light; protagonist and friend sit together in the now-spacious room, envelope open on the table. Preserve this continuity requirement: End on connection and restored space. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-10.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "01",
+      "time_range_seconds": "0-5",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Wide reveal: a colossal ring-shaped city on articulated crawler legs travels across a frozen plain beneath a narrow golden band of sunlight.",
+      "continuity_requirement": "Establish city scale, frozen world and moving light band.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Wide reveal: a colossal ring-shaped city on articulated crawler legs travels across a frozen plain beneath a narrow golden band of sunlight. Preserve this continuity requirement: Establish city scale, frozen world and moving light band. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-01.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "02",
+      "time_range_seconds": "5-10",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Camera glides over districts: sunlit gardens glow while the trailing outer district begins slipping into blue shadow.",
+      "continuity_requirement": "Show why the city tracks the sunlight.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Camera glides over districts: sunlit gardens glow while the trailing outer district begins slipping into blue shadow. Preserve this continuity requirement: Show why the city tracks the sunlight. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-02.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "03",
+      "time_range_seconds": "10-15",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "A district council locks its massive wheel-brakes; the district stops while the main city continues forward.",
+      "continuity_requirement": "Make the brake mechanism visible.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: A district council locks its massive wheel-brakes; the district stops while the main city continues forward. Preserve this continuity requirement: Make the brake mechanism visible. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-03.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "04",
+      "time_range_seconds": "15-20",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "The district falls outside the sunlight band; glass roofs frost over and garden leaves droop.",
+      "continuity_requirement": "Direct physical consequence of leaving the light.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: The district falls outside the sunlight band; glass roofs frost over and garden leaves droop. Preserve this continuity requirement: Direct physical consequence of leaving the light. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-04.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "05",
+      "time_range_seconds": "20-25",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Solar towers dim one by one; a great heat conduit running from the city to the district cools and darkens.",
+      "continuity_requirement": "One connected system communicates dependence.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Solar towers dim one by one; a great heat conduit running from the city to the district cools and darkens. Preserve this continuity requirement: One connected system communicates dependence. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-05.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "06",
+      "time_range_seconds": "25-30",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Inside the district, residents gather around a failing greenhouse; frost creeps across the inner glass.",
+      "continuity_requirement": "Human scale emotional stakes.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Inside the district, residents gather around a failing greenhouse; frost creeps across the inner glass. Preserve this continuity requirement: Human scale emotional stakes. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-06.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "07",
+      "time_range_seconds": "30-35",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "A child notices the main city's golden reflection moving across a distant ice ridge and points toward the light band.",
+      "continuity_requirement": "A visual clue that escape is possible.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: A child notices the main city's golden reflection moving across a distant ice ridge and points toward the light band. Preserve this continuity requirement: A visual clue that escape is possible. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-07.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "08",
+      "time_range_seconds": "35-40",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Workers release the wheel-brakes; huge gears engage and the district begins rolling after the city.",
+      "continuity_requirement": "Show brake release, gear engagement and movement.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Workers release the wheel-brakes; huge gears engage and the district begins rolling after the city. Preserve this continuity requirement: Show brake release, gear engagement and movement. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-08.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "09",
+      "time_range_seconds": "40-45",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "The district re-enters the golden band; frost retreats from glass and the heat conduit glows again.",
+      "continuity_requirement": "Clear reversal of the earlier consequences.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: The district re-enters the golden band; frost retreats from glass and the heat conduit glows again. Preserve this continuity requirement: Clear reversal of the earlier consequences. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-09.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_title": "The City That Followed the Sun",
+      "shot_id": "10",
+      "time_range_seconds": "45-50",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "scene_action": "Pull back to the full city moving as one across the frozen world, its warm districts forming a luminous ring in the darkness.",
+      "continuity_requirement": "Reveal the city travels to survive, not for spectacle alone.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The City That Followed the Sun\". monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves. Depict this exact shot action: Pull back to the full city moving as one across the frozen world, its warm districts forming a luminous ring in the darkness. Preserve this continuity requirement: Reveal the city travels to survive, not for spectacle alone. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-10.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "01",
+      "time_range_seconds": "0-5",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "A traveller reaches a ravine; the old bridge is broken and the opposite path is visible beyond the gap.",
+      "continuity_requirement": "Establish destination and obstacle in one wide view.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: A traveller reaches a ravine; the old bridge is broken and the opposite path is visible beyond the gap. Preserve this continuity requirement: Establish destination and obstacle in one wide view. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-01.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "02",
+      "time_range_seconds": "5-10",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "Close-up: traveller finds a metal locking pin beside a foundation socket with a matching empty slot.",
+      "continuity_requirement": "Make pin and socket visibly compatible.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: Close-up: traveller finds a metal locking pin beside a foundation socket with a matching empty slot. Preserve this continuity requirement: Make pin and socket visibly compatible. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-02.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "03",
+      "time_range_seconds": "10-15",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "Pin slides into socket; internal gears rotate behind a cutaway panel and a counterweight drops inside the cliff.",
+      "continuity_requirement": "Show input, gear motion and stored energy.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: Pin slides into socket; internal gears rotate behind a cutaway panel and a counterweight drops inside the cliff. Preserve this continuity requirement: Show input, gear motion and stored energy. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-03.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "04",
+      "time_range_seconds": "15-20",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "A first timber-and-metal bridge segment swings out on a large hinge from the near cliff.",
+      "continuity_requirement": "One clear pivot axis; no floating parts.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: A first timber-and-metal bridge segment swings out on a large hinge from the near cliff. Preserve this continuity requirement: One clear pivot axis; no floating parts. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-04.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "05",
+      "time_range_seconds": "20-25",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "A second segment telescopes from the far cliff, guided by rails and rollers.",
+      "continuity_requirement": "Show rails, rollers and direction of travel.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: A second segment telescopes from the far cliff, guided by rails and rollers. Preserve this continuity requirement: Show rails, rollers and direction of travel. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-05.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "06",
+      "time_range_seconds": "25-30",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "The two segments meet; interlocking teeth align and a central locking bolt slides across.",
+      "continuity_requirement": "Close-up of alignment and lock engagement.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: The two segments meet; interlocking teeth align and a central locking bolt slides across. Preserve this continuity requirement: Close-up of alignment and lock engagement. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-06.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "07",
+      "time_range_seconds": "30-35",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "Side view: tension cables unspool from anchor drums and tighten beneath the bridge.",
+      "continuity_requirement": "Cable ends remain attached to visible anchors.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: Side view: tension cables unspool from anchor drums and tighten beneath the bridge. Preserve this continuity requirement: Cable ends remain attached to visible anchors. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-07.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "08",
+      "time_range_seconds": "35-40",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "The bridge settles; supports brace against rock and a load indicator needle steadies in the safe zone without readable text.",
+      "continuity_requirement": "Mechanical stability shown visually.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: The bridge settles; supports brace against rock and a load indicator needle steadies in the safe zone without readable text. Preserve this continuity requirement: Mechanical stability shown visually. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-08.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "09",
+      "time_range_seconds": "40-45",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "Traveller places one foot on the bridge, pauses, then transfers weight; the deck flexes slightly and returns.",
+      "continuity_requirement": "Credible load test, no exaggerated bounce.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: Traveller places one foot on the bridge, pauses, then transfers weight; the deck flexes slightly and returns. Preserve this continuity requirement: Credible load test, no exaggerated bounce. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-09.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_title": "The Bridge That Built Itself",
+      "shot_id": "10",
+      "time_range_seconds": "45-50",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "scene_action": "Traveller crosses as the camera pulls wide to show the complete bridge spanning the ravine, every support and cable in place.",
+      "continuity_requirement": "Complete transformation and purpose clearly resolved.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Bridge That Built Itself\". premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly. Depict this exact shot action: Traveller crosses as the camera pulls wide to show the complete bridge spanning the ravine, every support and cable in place. Preserve this continuity requirement: Complete transformation and purpose clearly resolved. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-10.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "01",
+      "time_range_seconds": "0-5",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "Empty moonlit street. A long human shadow slides around a corner while no person is visible.",
+      "continuity_requirement": "Immediate impossible event; keep street empty.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: Empty moonlit street. A long human shadow slides around a corner while no person is visible. Preserve this continuity requirement: Immediate impossible event; keep street empty. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-01.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "02",
+      "time_range_seconds": "5-10",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "The shadow stops beside a red scarf lying on the wet stones, then points toward a nearby gate.",
+      "continuity_requirement": "First clue: scarf.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: The shadow stops beside a red scarf lying on the wet stones, then points toward a nearby gate. Preserve this continuity requirement: First clue: scarf. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-02.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "03",
+      "time_range_seconds": "10-15",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "A girl enters, finds the scarf and recognises it; she looks from scarf to the gate.",
+      "continuity_requirement": "Establish personal connection through recognition.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: A girl enters, finds the scarf and recognises it; she looks from scarf to the gate. Preserve this continuity requirement: Establish personal connection through recognition. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-03.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "04",
+      "time_range_seconds": "15-20",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "The shadow stretches beneath the locked gate and curls around its latch, but no body appears.",
+      "continuity_requirement": "Second clue: the gate is the barrier.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: The shadow stretches beneath the locked gate and curls around its latch, but no body appears. Preserve this continuity requirement: Second clue: the gate is the barrier. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-04.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "05",
+      "time_range_seconds": "20-25",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "The girl tries the gate; it will not open. The shadow retreats toward a puddle reflecting a warm upstairs light.",
+      "continuity_requirement": "Action and clue direct the next move.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: The girl tries the gate; it will not open. The shadow retreats toward a puddle reflecting a warm upstairs light. Preserve this continuity requirement: Action and clue direct the next move. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-05.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "06",
+      "time_range_seconds": "25-30",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "In the puddle reflection, a tiny lantern flashes twice in an upstairs window; the real window is hidden from the street by the roofline.",
+      "continuity_requirement": "Third clue: reflection reveals what direct view cannot.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: In the puddle reflection, a tiny lantern flashes twice in an upstairs window; the real window is hidden from the street by the roofline. Preserve this continuity requirement: Third clue: reflection reveals what direct view cannot. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-06.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "07",
+      "time_range_seconds": "30-35",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "The girl follows the reflected direction to a narrow side passage and discovers a small opening behind the gate.",
+      "continuity_requirement": "Show route from clue to physical location.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: The girl follows the reflected direction to a narrow side passage and discovers a small opening behind the gate. Preserve this continuity requirement: Show route from clue to physical location. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-07.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "08",
+      "time_range_seconds": "35-40",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "A lantern appears through the opening; a hand reaches out and retrieves the red scarf.",
+      "continuity_requirement": "Reveal the missing person is nearby.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: A lantern appears through the opening; a hand reaches out and retrieves the red scarf. Preserve this continuity requirement: Reveal the missing person is nearby. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-08.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "09",
+      "time_range_seconds": "40-45",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "The gate opens from inside; grandfather steps into the moonlight and his body finally aligns with the long shadow.",
+      "continuity_requirement": "Explain the shadow's owner and early arrival.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: The gate opens from inside; grandfather steps into the moonlight and his body finally aligns with the long shadow. Preserve this continuity requirement: Explain the shadow's owner and early arrival. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-09.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_title": "The Shadow That Arrived First",
+      "shot_id": "10",
+      "time_range_seconds": "45-50",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "scene_action": "Girl and grandfather embrace; the lantern glow joins their shadows on the wet street as the camera rises.",
+      "continuity_requirement": "Resolve all three clues in one warm image.",
+      "artwork_direction": "Create a finished, original, episode-specific cinematic 9:16 scene illustration for \"The Shadow That Arrived First\". stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing. Depict this exact shot action: Girl and grandfather embrace; the lantern glow joins their shadows on the wet street as the camera rises. Preserve this continuity requirement: Resolve all three clues in one warm image. Compose for clear action readability on a phone, with a strong focal subject, deliberate foreground/midground/background depth, coherent lighting, tactile material detail and no typography, captions, logos, watermarks, storyboard panels or placeholder shapes. Maintain character, prop, architecture and palette continuity with the other shots in this episode.",
+      "required_asset": "shot-10.png",
+      "minimum_dimensions": {
+        "width": 1080,
+        "height": 1920
+      },
+      "status": "brief_ready_artwork_not_created"
+    }
+  ]
+}
