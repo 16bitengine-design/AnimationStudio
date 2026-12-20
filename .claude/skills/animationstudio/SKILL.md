@@ -226,3 +226,17 @@ The AnimationStudio skill is the production system's living operating contract. 
 - **Validation:** add or update tests and workflow checks for requirements that can be tested automatically. Where a requirement needs human visual or audio judgement, state that limitation and retain a human review gate; do not turn a written assertion into a fake automated pass.
 - **Change evidence:** include the updated skill file(s), relevant implementation, and tests in the same commit where possible. In completion reports, identify what changed in the skill and whether the corresponding implementation and tests have actually passed.
 - **No silent exceptions:** if a change cannot be reflected in the skill or validated yet, record it as a documented blocker or temporary exception with a reason and follow-up condition.
+
+
+## Readable progression of shallow surface water (mandatory)
+
+When rainwater gradually crosses pavement or another open surface, the progression must be visible at normal phone viewing size. Do not rely on tiny, low-contrast puddle marks that can be mistaken for stains or texture.
+
+- Establish the wetting process in successive shots: first scattered shallow wet areas, then broader irregular patches that spread and locally merge, and finally visible accumulation where the water naturally reaches its destination.
+- Give shallow water readable surface cues: soft reflective highlights, irregular boundaries, subtle ripples, changing width, and local depth/colour variation. Keep highlights and edges consistent with the scene lighting.
+- Make each stage materially more visible than the previous one without drawing a narrow continuous ribbon, pipe, hose, or artificial channel.
+- Frame the relevant pavement and destination together when necessary, and hold the progression long enough for the viewer to register it. Camera framing must support, not obscure, the natural route.
+- Test at phone-size scale and in a contact sheet. If the water reads as isolated decorative spots, increase its area, contrast, edge definition, or continuity across successive shots—not by inventing a false connector.
+- Do not show the receiving plant or object changing until water visibly arrives and interacts with it.
+
+A technically rendered water effect fails creative QA if a viewer cannot distinguish the intended gradual surface flow from random marks or unrelated puddles.
