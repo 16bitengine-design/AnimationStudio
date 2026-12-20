@@ -182,3 +182,15 @@ Camera movement and scene animation must be designed, controlled, and rendered a
 - **Rendering architecture:** separate layers or render passes logically; use independent render processes only when technically useful and affordable. The rule requires independent control and compositing, not needless duplicate renders or extra cost.
 
 A scene fails visual QA if camera motion unintentionally changes the direction, speed, coverage, or apparent attachment of another animation layer. This rule applies to all five channels and every rendering approach.
+
+## Skill and implementation stay in sync (mandatory)
+
+The AnimationStudio skill is the production system's living operating contract. Every improvement discovered during planning, coding, rendering, inspection, user feedback, or QA must be reflected in this skill whenever it changes or clarifies how the studio should work.
+
+- **Update the skill with the implementation:** when a new production rule, visual principle, camera/animation constraint, sound requirement, workflow behaviour, QA gate, recovery rule, or budget constraint is adopted, update this skill in the same change set as the relevant code/configuration whenever practical. Do not leave the implementation ahead of its documented rules.
+- **Skill-first for new work:** before implementing a material pipeline change, check the skill for the governing requirement. If the requirement is missing or ambiguous, update the skill first or in the same change before treating the implementation as complete.
+- **Keep both directions aligned:** when code changes reveal that a written rule is incomplete, impractical, or technically inaccurate, revise the rule and document the reason. Never preserve outdated instructions merely for consistency.
+- **Claude Code entrypoint:** maintain `.claude/skills/animationstudio/SKILL.md` as the Claude Code project skill entrypoint. Keep its production instructions synchronised with the repository-root `SKILL.md`; the root file remains the canonical full studio specification. Do not allow the two copies to drift.
+- **Validation:** add or update tests and workflow checks for requirements that can be tested automatically. Where a requirement needs human visual or audio judgement, state that limitation and retain a human review gate; do not turn a written assertion into a fake automated pass.
+- **Change evidence:** include the updated skill file(s), relevant implementation, and tests in the same commit where possible. In completion reports, identify what changed in the skill and whether the corresponding implementation and tests have actually passed.
+- **No silent exceptions:** if a change cannot be reflected in the skill or validated yet, record it as a documented blocker or temporary exception with a reason and follow-up condition.
