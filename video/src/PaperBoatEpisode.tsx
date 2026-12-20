@@ -72,7 +72,7 @@ const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
   </g>
 );
 
-const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[850,1120,1.32],[850,1150,1.5],[620,1340,1.28],[600,1340,1.25],[390,1500,1.55],[390,1500,1.8],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
+const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[540,1325,1.0],[540,1325,1.0],[540,1325,1.0],[540,1390,1.12],[390,1500,1.55],[390,1500,1.8],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
 const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,frame}) => {
   const p=smooth(local,0,89);
   const boatX=[170,280,430,520,650,790,965,965,965,965,965,965][shot];
@@ -90,10 +90,23 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {/* The boat passes the drain independently; no leaf or obstruction redirects runoff. */}
       {/* Runoff is shown only as local surface wetness and pools near the plant.
           No continuous river-to-plant ribbon or connector is drawn; the boat is unrelated. */}
-      {shot>=5 && <g opacity={smooth(local,0,65)*.22}>
-        <path d="M145 1284 Q184 1268 226 1282 Q252 1298 220 1314 Q174 1320 145 1284Z" fill="#438C98"/>
-        <path d="M510 1328 Q552 1304 590 1326 Q612 1350 576 1364 Q530 1364 510 1328Z" fill="#438C98"/>
-        <path d="M760 1268 Q802 1250 836 1272 Q850 1296 816 1308 Q776 1302 760 1268Z" fill="#438C98"/>
+      {/* Rain runoff advances through separate shallow patches over time, never a continuous channel. */}
+      {shot>=5 && <g opacity={smooth(local,0,70)*.9}>
+        {shot>=5 && <g opacity={shot===5?1:.48}>
+          <path d="M95 1210 Q132 1188 171 1206 Q195 1227 160 1243 Q112 1247 95 1210Z" fill="#438C98" opacity=".58"/>
+          <path d="M405 1232 Q450 1208 489 1230 Q510 1253 475 1267 Q429 1268 405 1232Z" fill="#438C98" opacity=".54"/>
+          <path d="M755 1205 Q794 1186 829 1207 Q849 1228 817 1244 Q774 1241 755 1205Z" fill="#438C98" opacity=".52"/>
+        </g>}
+        {shot>=6 && <g opacity={shot===6?1:.58}>
+          <path d="M190 1310 Q230 1287 270 1309 Q291 1332 256 1349 Q211 1348 190 1310Z" fill="#438C98" opacity=".64"/>
+          <path d="M500 1338 Q540 1315 580 1337 Q601 1360 565 1376 Q521 1375 500 1338Z" fill="#438C98" opacity=".62"/>
+          <path d="M780 1300 Q819 1280 852 1300 Q870 1322 838 1338 Q797 1337 780 1300Z" fill="#438C98" opacity=".58"/>
+        </g>}
+        {shot>=7 && <g opacity={shot===7?1:.72}>
+          <path d="M275 1400 Q312 1378 347 1398 Q366 1420 335 1436 Q294 1436 275 1400Z" fill="#438C98" opacity=".7"/>
+          <path d="M390 1418 Q430 1395 465 1417 Q483 1440 450 1454 Q409 1453 390 1418Z" fill="#438C98" opacity=".68"/>
+          <path d="M500 1390 Q536 1370 570 1391 Q588 1413 557 1428 Q518 1426 500 1390Z" fill="#438C98" opacity=".62"/>
+        </g>}
       </g>}
       {shot>=8 && <g opacity={smooth(local,0,55)}>
         <ellipse cx="390" cy="1512" rx="78" ry="24" fill="#438C98" opacity=".72" transform="rotate(-8 390 1512)"/>
