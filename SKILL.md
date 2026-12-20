@@ -333,3 +333,9 @@ The episode storyboard JSON is the source of truth for shot order, start/end tim
 
 A layered compositor is infrastructure, not a visual-quality shortcut. It does not make primitive vector artwork premium by itself. Each depth plane must contain approved, story-relevant artwork with coherent continuity and material detail. Do not treat an image reference as a production asset unless the renderer actually consumes it. If the $0 artwork route produces irrelevant, corrupt, undersized, or repeated images, block the asset stage and report the limitation; do not silently fall back to crude geometric substitutes.
 
+## Production artwork gate and provider rejection record
+
+Generated concept/reference images are not production artwork. The render workflow must run the strict production-artwork gate before generating audio or rendering. Every storyboard shot needs its own valid, sufficiently large artwork file; each file must be loaded by the Remotion renderer through `staticFile()`, and the manifest must identify the approved integration. A reference-only manifest or empty production-artwork list must block the episode render. A blocked render is preferable to delivering a placeholder video.
+
+The Pollinations Classic anonymous endpoint is rejected as a production-art source for the Paper Boat episode because the inspected results were near-duplicate, semantically unrelated indoor-corridor images. Do not automatically call it for production renders. Its old reference-generation script may remain available for isolated experiments, but it must never satisfy the production-artwork gate. Re-evaluate a provider only after its output is demonstrably relevant, distinct, sufficiently detailed, legally usable, and reliably available at $0.
+
