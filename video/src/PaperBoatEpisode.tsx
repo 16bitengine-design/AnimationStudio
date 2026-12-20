@@ -88,27 +88,22 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       <Gutter frame={frame} flow={waterFlow}/>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(${560+22*p} 1100) rotate(${-54*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
-      {shot>=6 && <g>
-        {/* Broad, shallow sheet of overflow with broken edges and pools. No narrow connector. */}
-        <path d="M842 1108 C884 1122 894 1160 876 1190 C862 1218 844 1234 832 1254 C814 1282 790 1296 772 1320 C748 1352 724 1362 704 1384 C680 1410 650 1420 628 1442 C600 1470 570 1480 542 1500 C510 1520 482 1540 448 1550 C414 1562 382 1555 356 1538 C340 1524 352 1496 376 1482 C404 1464 432 1456 458 1434 C486 1412 512 1398 538 1376 C566 1352 590 1334 614 1308 C640 1282 664 1266 686 1240 C710 1214 736 1198 758 1174 C780 1150 806 1120 842 1108 Z" fill="#438C98" opacity={shot>=8?.7:.56}/>
-        <path d="M846 1122 C866 1140 874 1168 856 1194 C840 1220 820 1240 808 1260 C788 1288 766 1308 746 1332 C720 1360 698 1380 676 1400 C650 1424 624 1442 600 1462 C572 1486 542 1502 514 1520 C486 1538 458 1548 430 1550" fill="none" stroke="#79D2D0" strokeWidth="18" strokeLinecap="round" opacity=".48"/>
-        <g fill="#438C98" opacity=".78">
-          <ellipse cx="850" cy="1178" rx="54" ry="30" transform="rotate(-24 850 1178)"/>
-          <ellipse cx="790" cy="1260" rx="62" ry="34" transform="rotate(-35 790 1260)"/>
-          <ellipse cx="710" cy="1340" rx="70" ry="38" transform="rotate(-32 710 1340)"/>
-          <ellipse cx="625" cy="1415" rx="72" ry="40" transform="rotate(-30 625 1415)"/>
-          <ellipse cx="535" cy="1485" rx="78" ry="42" transform="rotate(-25 535 1485)"/>
-          <ellipse cx="430" cy="1520" rx="94" ry="44" transform="rotate(-12 430 1520)"/>
-          <ellipse cx="390" cy="1510" rx={shot>=9?112:76} ry={shot>=9?38:26}/>
+      {/* Runoff is shown only as local surface wetness and pools near the plant.
+          No continuous river-to-plant ribbon or connector is drawn; the boat is unrelated. */}
+      {shot>=5 && <g opacity={smooth(local,0,65)*.22}>
+        <path d="M120 1288 Q250 1274 370 1294 T620 1304" fill="none" stroke="#8BC8C5" strokeWidth="7" strokeLinecap="round" strokeDasharray="18 31"/>
+        <path d="M710 1268 Q790 1260 880 1282" fill="none" stroke="#8BC8C5" strokeWidth="5" strokeLinecap="round" strokeDasharray="11 27"/>
+      </g>}
+      {shot>=8 && <g opacity={smooth(local,0,55)}>
+        <ellipse cx="390" cy="1512" rx="78" ry="24" fill="#438C98" opacity=".72" transform="rotate(-8 390 1512)"/>
+        <ellipse cx="344" cy="1494" rx="34" ry="14" fill="#438C98" opacity=".58" transform="rotate(12 344 1494)"/>
+        <ellipse cx="438" cy="1530" rx="42" ry="17" fill="#438C98" opacity=".62" transform="rotate(-16 438 1530)"/>
+        <g fill="none" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" opacity=".7">
+          <path d="M350 1500 q14 -8 26 -2 M400 1520 q16 -9 29 -2 M370 1530 q10 -5 19 -2"/>
         </g>
-        <g fill="none" stroke="#D4FFF4" strokeWidth="5" strokeLinecap="round" opacity=".72">
-          <path d="M820 1170 q18 -14 34 -6 M766 1250 q20 -14 38 -5 M690 1330 q18 -13 36 -4 M606 1400 q22 -12 38 -4 M512 1472 q20 -12 38 -3 M414 1500 q18 -8 34 -2"/>
-          <path d="M800 1290 q-8 15 -22 18 M650 1445 q-10 16 -26 18 M470 1540 q-12 8 -24 4"/>
-        </g>
-        <g fill="#B9F5ED" opacity=".5">
-          <circle cx={820+Math.sin(frame*.12)*18} cy={1200+Math.cos(frame*.1)*9} r="5"/>
-          <circle cx={690+Math.sin(frame*.1)*16} cy={1350+Math.cos(frame*.08)*10} r="6"/>
-          <circle cx={540+Math.sin(frame*.09)*18} cy={1460+Math.cos(frame*.11)*8} r="5"/>
+        <g fill="#B9F5ED" opacity=".55">
+          <circle cx={365+Math.sin(frame*.12)*8} cy={1502+Math.cos(frame*.1)*4} r="4"/>
+          <circle cx={420+Math.sin(frame*.1)*7} cy={1520+Math.cos(frame*.08)*5} r="4"/>
         </g>
       </g>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-16*p:0}/></g>
