@@ -72,6 +72,27 @@ These figures are third-party estimates derived from public YouTube view counter
 
 A separate AIR Media-Tech overview dated December 2026 reports large lifetime-view totals for channels including Zack D. Films, Alan Becker, Kurzgesagt, TED-Ed, and Pencilmation, but those are lifetime totals, not monthly reach: https://air.io/en/trending/10-most-popular-animation-channels-on-youtube-in-2026. Do not use lifetime totals to imply monthly performance.
 
+## Refreshed public-view measurements (20 December 2026)
+
+The earlier broad monthly estimates are superseded by the more explicit dated vidIQ snapshots below. These are third-party estimates based on public YouTube counters; vidIQ notes that format splits can be estimated rather than directly observed. They are not private creator analytics.
+
+| Channel | Measurement window | Public views gained | Source detail |
+|---|---|---:|---|
+| [Animadinhos](https://www.youtube.com/@animadinhosoficial) | 28 days ending 19 Dec 2026 | **1.14B** | vidIQ reports 4.65B lifetime views, 136 videos, 2 uploads in the 28-day window and an average 40.84M views/day. Its page explicitly warns that long-form/Shorts splits include estimates from monthly format proportions. Latest upload listed: PANETONE (12 Dec 2026), 15M views in its first 6 days 12 hours at snapshot. Source: https://vidiq.com/youtube-stats/channel/@animadinhosoficial/ |
+| [Super Simple Songs](https://www.youtube.com/@supersimplesongs) | 28 days ending 18 Dec 2026 | **573.64M** | vidIQ reports 47.4M subscribers, 65.76B lifetime views, 910 videos and 100K subscriber gain in the same 28-day window. Independent Social Blade snapshot shows about 602M over 30 days ending 19 Dec; treat as a cross-check, not an identical window. Sources: https://vidiq.com/youtube-stats/channel/@supersimplesongs/about/ ; https://socialblade.com/youtube/handle/SuperSimpleSongs |
+
+These updated figures replace the previous 869.6M and 548.3M directory estimates. The Animadinhos 1.14B number is a 28-day estimate, not a guaranteed monthly calendar total. Super Simple's 573.64M is likewise a 28-day estimate. Do not present either as official channel analytics.
+
+## Confirmed video candidates and format caveat
+
+- **Alan Becker — [The Dark Age - Animator vs. Animation 14](https://www.youtube.com/watch?v=QCZjNqtnGmM):** published 7 Nov 2026; YouTube search metadata showed about 25.45M views at retrieval. The official description credits a broad 2D animation team, 3D contributors, background painters, sound effects, music, editing and thumbnail artists. This is a strong production-craft reference, but its roughly 18-minute runtime (reported by channel listings) is not directly comparable to our 45–60-second format. Sources: https://www.youtube.com/watch?v=QCZjNqtnGmM ; https://xn--gnant-bsa.org/channel/UCbKWv2x9t6u8yZoB3KcPtnw
+- **Alan Becker — [Animation vs. Sonic](https://www.youtube.com/@alanbecker):** channel listings showed a 15:59 runtime and about 5.9M views two days after sharing (retrieved 20 Dec 2026). Use as a wordless visual-storytelling reference, not as a duration template. Source: https://xn--gnant-bsa.org/channel/UCbKWv2x9t6u8yZoB3KcPtnw
+- **Animadinhos — [CELULAR DO VOVÔ](https://www.youtube.com/watch?v=xRHbU6YRgZk):** public tracker reports roughly 319M lifetime views and a 2:45 runtime. Its description presents a simple, repeatable visual/music premise. Treat it as a high-scale children's animation reference; do not infer shot timing without direct footage review. Sources: https://vidiq.com/youtube-stats/channel/@animadinhosoficial/ ; https://subsrank.com/video/xRHbU6YRgZk
+- **Super Simple Songs — [This Is The Way](https://www.youtube.com/@supersimplesongs):** public channel directory reports approximately 2.58B lifetime views and a 2:19 runtime. **Five Little Ducks** is listed at approximately 1.97B lifetime views and 2:54. These are long-running nursery-song catalogue assets, not 45–60-second narrative episodes. Source: https://stats.videoamigo.com/channel-directory/supersimplesongs.amigo
+- **Kurzgesagt — [You Will Only Like Half of This Video](https://www.youtube.com/watch?v=PXbVn-f_wuM):** published 20 Oct 2026; 5.9M views at retrieved snapshot; 3:34 runtime. The page says the video is researched, illustrated and animated by humans. Source: https://www.youtube-drop.com/en/video/PXbVn-f_wuM/
+
+**Important limitation:** source metadata and descriptions identify candidates, runtime, view counts and credited production roles. They do not establish shot-by-shot visual findings. No exact visual technique, camera move, transition or pacing pattern should be called "observed" until someone reviews the moving footage and records timestamps. Static thumbnails and descriptions are not substitutes for video inspection.
+
 ## What the reach evidence does and does not tell us
 
 - The strongest monthly-view examples currently identified are children's 2D animation/music channels. Their audience, runtime, repeat viewing, catalogue depth, language, and distribution differ from AnimationStudio's 45–60-second wordless story format. Treat them as visual-production and audience-scale references, not directly comparable competitors.
