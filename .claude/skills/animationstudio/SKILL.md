@@ -71,6 +71,20 @@ For each selected topic, track these stages explicitly:
 11. **Quality assurance:** run automated technical checks and a visual/story review. Reject failures; repair and rerun checks.
 12. **Delivery:** retain final video, thumbnail, metadata, source/licence records, storyboard, QA report, and production manifest. Do not publish.
 
+## Mandatory per-image animation and audio prompts
+
+For every storyboard still image, create and validate a separate image-to-video prompt before attempting animation. A still image is source material, never a finished shot. Each shot must also have its own synchronised sound-effects prompt, music prompt, audio-mix instructions, environmental-motion instructions, camera direction, and continuity links to adjacent shots.
+
+- Animate the actual subjects, props, and environment inside the image with temporally coherent movement, believable physics, contact, inertia, secondary motion, and stable identity.
+- Camera movement, zoom, parallax, transitions, or a Ken Burns effect alone do not count as animation and must never be accepted as a live video clip.
+- Prompts must preserve the original image's characters, objects, composition, palette, geography, and visual identity; prohibit morphing, flicker, warping, unexplained appearances, and impossible motion.
+- Sound effects must correspond to visible actions at the correct moments. Music must be original, shot-specific in emotional direction, and designed to connect seamlessly across adjacent shots. Continuous ambience (for example rain) must not stop or restart at shot boundaries.
+- Generate and review each image-to-video clip and its audio independently, then assemble the clips in storyboard order. The final episode must remain understandable when muted.
+- Do not claim a clip or audio exists merely because a prompt exists. Record prompt-ready, generated, inspected, approved, or blocked as distinct states.
+- Under the $0 rule, do not invoke paid image-to-video or audio generation services, paid credits, or services that can incur charges. If no suitable free service is verified, mark media generation blocked and report the blocker; do not silently substitute a slideshow.
+
+The initial pilot prompt manifest is `production/inspection-pilot-animation-prompts.json`; it must contain one complete prompt bundle for each of the 50 storyboard shots. Validate it with `scripts/validate_inspection_pilot_animation_prompts.py`.
+
 ## Quality gates
 
 An episode is deliverable only when all applicable checks pass:
