@@ -18,16 +18,24 @@ const PaperBoat:React.FC<{x:number;y:number;scale?:number;tilt?:number}> = ({x,y
 );
 
 const Seedling:React.FC<{x:number;y:number;growth:number}> = ({x,y,growth}) => {
-  const lift=growth*46;
+  const lift=growth*48;
+  const leftTipY=-4-lift*.8;
+  const rightTipY=-14-lift*.95;
   return <g transform={`translate(${x} ${y})`}>
-    <path d="M-65 20 Q0 4 68 20 L55 52 Q0 64 -55 52 Z" fill={palette.soil}/>
-    <path d="M0 17 Q-3 -18 4 -70" fill="none" stroke="#789B63" strokeWidth="13" strokeLinecap="round"/>
-    <path d={`M1 -32 Q-72 ${-52-lift*.35} -74 ${-24-lift*.4} Q-36 ${-1-lift*.3} 1 -17 Z`} fill="#6F9C68" stroke="#3D684F" strokeWidth="5"/>
-    <path d={`M4 -54 Q67 ${-93-lift*.6} 79 ${-57-lift*.7} Q62 ${-26-lift*.5} 5 -38 Z`} fill="#8DB875" stroke="#4E7B59" strokeWidth="5"/>
-    <path d="M-3 -33 Q-40 -28 -64 -24 M5 -53 Q45 -67 72 -57" stroke="#C0D69A" strokeWidth="4" fill="none"/>
-    {growth>0.38 && <g transform={`translate(5 ${-88-lift}) scale(${Math.min(1,Math.max(.12,(growth-.25)*1.35))})`}>
+    <ellipse cx="0" cy="40" rx="78" ry="18" fill="#171E1B" opacity=".42"/>
+    <path d="M-65 16 Q-18 1 68 17 L57 53 Q0 66 -56 51Z" fill="#49382F" stroke="#241F1B" strokeWidth="5"/>
+    <path d="M-51 24 Q-8 10 50 24" fill="none" stroke="#8C6D50" strokeWidth="5" opacity=".65"/>
+    <path d="M-37 43 Q-12 29 18 39 M20 47 Q37 34 48 40" fill="none" stroke="#2A2822" strokeWidth="4" opacity=".7"/>
+    <path d={`M0 17 Q-9 -14 3 -69`} fill="none" stroke="#547A4C" strokeWidth="15" strokeLinecap="round"/>
+    <path d="M0 -23 Q-20 -33 -35 -51" fill="none" stroke="#6F985A" strokeWidth="8" strokeLinecap="round"/>
+    <path d={`M1 -30 Q-58 ${leftTipY-24} -91 ${leftTipY} Q-57 ${leftTipY+25} 1 -17 Z`} fill="#64885A" stroke="#385B43" strokeWidth="5"/>
+    <path d={`M4 -52 Q62 ${rightTipY-32} 91 ${rightTipY} Q66 ${rightTipY+30} 5 -36 Z`} fill="#7D9F68" stroke="#466B4D" strokeWidth="5"/>
+    <path d={`M-2 -29 Q-44 ${leftTipY-14} -78 ${leftTipY} M5 -51 Q48 ${rightTipY-18} 78 ${rightTipY}`} fill="none" stroke="#B4CC8A" strokeWidth="4" strokeLinecap="round"/>
+    <path d="M-5 -66 Q-16 -91 -4 -109" fill="none" stroke="#648A55" strokeWidth="7" strokeLinecap="round"/>
+    {growth>0.38 && <g transform={`translate(4 ${-103-lift}) scale(${Math.min(1,Math.max(.12,(growth-.25)*1.35))})`}>
       {Array.from({length:6},(_,i)=><ellipse key={i} cx="0" cy="-22" rx="13" ry="25" fill={palette.flower} stroke="#B77C9B" strokeWidth="2" transform={`rotate(${i*60})`}/>)}
       <circle r="13" fill="#F4D36C"/>
+      <circle r="4" fill="#FFF0A8"/>
     </g>}
   </g>;
 };
@@ -42,20 +50,43 @@ const Rain:React.FC<{frame:number}> = ({frame}) => <g fill="none" stroke="#B7DCE
 
 const Street:React.FC<{frame:number}> = ({frame}) => (
   <g>
-    <rect width={W} height={H} fill="#111E2A"/>
-    <path d="M0 0 H1080 V1920 H0Z" fill="#263845"/>
-    <path d="M0 0 H1080 V470 Q830 510 600 480 T0 500Z" fill="#1A2B38"/>
-    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="#344752"/>
-    <path d="M0 1110 Q260 1065 510 1095 T1080 1080" fill="none" stroke="#A1AEB0" strokeWidth="28"/>
-    <path d="M0 1140 Q260 1095 510 1125 T1080 1110" fill="none" stroke="#667A82" strokeWidth="8"/>
-    <path d="M0 0 H1080 V430 Q790 465 540 445 T0 455Z" fill="#172936"/>
-    <path d="M0 455 Q330 430 600 458 T1080 440" fill="none" stroke="#526671" strokeWidth="8"/>
-    <g opacity=".3" fill="#A8BBC0">
-      {Array.from({length:9},(_,i)=><rect key={i} x={40+i*125} y={80+(i%3)*22} width="56" height="210" rx="5"/>)}
+    <rect width={W} height={H} fill="url(#streetAtmosphere)"/>
+    <path d="M0 0 H1080 V930 Q810 1000 540 955 T0 960Z" fill="#172A37"/>
+    <g opacity=".95">
+      <path d="M0 95 L0 455 L210 455 L210 150 L166 150 L166 95Z" fill="#263C48"/>
+      <path d="M210 185 L210 452 L440 452 L440 110 L390 110 L390 185Z" fill="#304653"/>
+      <path d="M440 65 L440 452 L710 452 L710 120 L650 120 L650 65Z" fill="#223A48"/>
+      <path d="M710 155 L710 450 L1080 450 L1080 60 L1010 60 L1010 155Z" fill="#2D414B"/>
+      <path d="M0 435 Q280 410 540 444 T1080 420 V500 Q780 535 540 500 T0 520Z" fill="#182A35"/>
     </g>
-    <path d="M0 1180 Q250 1138 500 1170 T1080 1150" fill="none" stroke="#172B36" strokeWidth="26"/>
-    <path d="M0 1200 Q250 1158 500 1190 T1080 1170" fill="none" stroke="#8E9DA0" strokeWidth="6"/>
-    <path d="M0 1280 Q270 1230 520 1265 T1080 1240" fill="none" stroke="#182A34" strokeWidth="8"/>
+    <g fill="#F4C982" opacity=".66">
+      {Array.from({length:18},(_,i)=><rect key={i} x={28+(i%6)*176} y={145+Math.floor(i/6)*92} width="68" height="44" rx="4" opacity={.25+(i%3)*.16}/>)}
+    </g>
+    <g fill="#0D1B26" opacity=".8">
+      {Array.from({length:18},(_,i)=><rect key={i} x={34+(i%6)*176} y={151+Math.floor(i/6)*92} width="56" height="32" rx="2"/>)}
+    </g>
+    <g fill="#B8D9D6" opacity=".24">
+      {Array.from({length:18},(_,i)=><rect key={i} x={38+(i%6)*176} y={155+Math.floor(i/6)*92} width="48" height="23" rx="2"/>)}
+    </g>
+    <path d="M0 470 Q280 442 540 470 T1080 450" fill="none" stroke="#657C85" strokeWidth="7"/>
+    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltBase)"/>\n    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltGrain)" opacity=".85"/>
+    <path d="M0 1110 Q260 1065 510 1095 T1080 1080" fill="none" stroke="#A9B5B3" strokeWidth="30" opacity=".75"/>
+    <path d="M0 1112 Q260 1067 510 1097 T1080 1082" fill="none" stroke="#D0D5CC" strokeWidth="5" opacity=".7"/>
+    <path d="M0 1140 Q260 1095 510 1125 T1080 1110" fill="none" stroke="#667B82" strokeWidth="9"/>
+    <g fill="none" stroke="#A5B7B6" strokeWidth="3" opacity=".22">
+      <path d="M80 1320 l90 -8 M260 1405 l110 -16 M650 1340 l120 8 M850 1490 l140 -20 M140 1630 l170 14 M510 1740 l120 -10"/>
+      <path d="M35 1510 l64 -6 M390 1570 l82 12 M720 1690 l100 -13"/>
+    </g>
+    <g fill="#9CB1B4" opacity=".22">
+      {Array.from({length:85},(_,i)=><circle key={i} cx={(i*137)%1080} cy={1260+((i*83)%650)} r={1+(i%3)*.8}/>)}
+    </g>
+    <g opacity=".26" fill="none" stroke="#B8D2D3" strokeWidth="5" strokeLinecap="round">
+      {Array.from({length:12},(_,i)=><path key={i} d={`M${i*95-20} ${1215+(i%4)*95} q28 -12 58 -3`} />)}
+    </g>
+    <path d="M0 0 H1080 V1920 H0Z" fill="url(#edgeShade)" opacity=".26"/>
+    <g opacity=".2" fill="#C4E0DF">
+      <path d={`M0 ${520+Math.sin(frame*.02)*8} Q250 500 470 525 T1080 510`} fill="none" stroke="#C4E0DF" strokeWidth="3"/>
+    </g>
   </g>
 );
 
@@ -150,7 +181,7 @@ export const PaperBoatEpisode:React.FC = () => {
     <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
       <rect width={W} height={H} fill={palette.night}/>
       <defs>
-        <radialGradient id="vignette"><stop offset="45%" stopColor="#07121B" stopOpacity="0"/><stop offset="100%" stopColor="#07121B" stopOpacity=".72"/></radialGradient>
+        <linearGradient id="streetAtmosphere" x1="0" y1="0" x2="0.9" y2="1"><stop stopColor="#314B58"/><stop offset=".48" stopColor="#263B47"/><stop offset="1" stopColor="#172B36"/></linearGradient>\n        <linearGradient id="asphaltBase" x1="0" y1="0" x2="0.1" y2="1"><stop stopColor="#465A62"/><stop offset=".35" stopColor="#334852"/><stop offset="1" stopColor="#1D303B"/></linearGradient>\n        <linearGradient id="edgeShade" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#07131C" stopOpacity=".7"/><stop offset=".5" stopColor="#07131C" stopOpacity="0"/><stop offset="1" stopColor="#07131C" stopOpacity=".55"/></linearGradient>\n        <pattern id="asphaltGrain" width="42" height="38" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1.5" fill="#B7C4C2" opacity=".18"/><circle cx="24" cy="29" r="1.2" fill="#0B1C25" opacity=".3"/><path d="M12 20 l7 -2 M33 7 l4 1" stroke="#B4C5C2" strokeWidth="1" opacity=".13"/></pattern>\n        <radialGradient id="vignette"><stop offset="45%" stopColor="#07121B" stopOpacity="0"/><stop offset="100%" stopColor="#07121B" stopOpacity=".72"/></radialGradient>
         <linearGradient id="waterGlow" x1="0" x2="1"><stop stopColor="#A6F3E9"/><stop offset="1" stopColor="#3A9EBA"/></linearGradient>
       </defs>
       <g transform={`translate(540 960) scale(${scale}) translate(-540 -960)`}>
