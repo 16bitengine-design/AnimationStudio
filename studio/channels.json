@@ -1,32 +1,57 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "public_channel_names_assigned": false,
   "publishing_enabled": false,
   "channels": [
     {
       "id": "consequence-engine",
       "concept": "Small actions trigger surprising, intelligible chains of consequences.",
-      "library": "topics/consequence-engine.json"
+      "library": "topics/consequence-engine.json",
+      "visual_profile": {
+        "identity": "Cinematic, tactile cause-and-effect storytelling",
+        "priorities": ["spatial continuity", "readable props", "impact framing", "tracking and close-up shots", "visible causal links"],
+        "per_episode_style": "Choose polished 2D, dimensional 2D/2.5D, or 3D-inspired treatment according to story needs and verified free production capability."
+      }
     },
     {
       "id": "feelings-have-physics",
       "concept": "Emotions visibly transform the physical world and its rules.",
-      "library": "topics/feelings-have-physics.json"
+      "library": "topics/feelings-have-physics.json",
+      "visual_profile": {
+        "identity": "Expressive, imaginative, surreal visual storytelling",
+        "priorities": ["emotion-led colour and lighting", "transforming environments", "expressive movement", "symbolic visual metaphors"],
+        "per_episode_style": "Choose the visual language that makes the emotional transformation immediately readable; realism is optional."
+      }
     },
     {
       "id": "civilizations-of-the-impossible",
       "concept": "Societies adapt and evolve within strange or impossible physical environments.",
-      "library": "topics/civilizations-of-the-impossible.json"
+      "library": "topics/civilizations-of-the-impossible.json",
+      "visual_profile": {
+        "identity": "Immersive speculative world-building",
+        "priorities": ["environmental scale", "geography", "architecture", "ecology", "atmospheric depth", "visible social adaptation"],
+        "per_episode_style": "Choose 2D, 2.5D, or 3D-inspired presentation according to the world and verified free production capability."
+      }
     },
     {
       "id": "living-blueprint",
       "concept": "Buildings, machines, and structures build, repair, and transform themselves.",
-      "library": "topics/living-blueprint.json"
+      "library": "topics/living-blueprint.json",
+      "visual_profile": {
+        "identity": "Detailed, precise, satisfying mechanical and architectural transformation",
+        "priorities": ["mechanical readability", "material detail", "assembly order", "sectional views", "controlled motion"],
+        "per_episode_style": "Use technical close-ups and clear spatial explanations; choose the dimensionality that best reveals the mechanism."
+      }
     },
     {
       "id": "the-unseen-connection",
       "concept": "Apparently unrelated people, objects, and events are linked by an unfolding mystery.",
-      "library": "topics/the-unseen-connection.json"
+      "library": "topics/the-unseen-connection.json",
+      "visual_profile": {
+        "identity": "Atmospheric mystery and visual discovery",
+        "priorities": ["controlled reveals", "visual motifs", "clue inserts", "lighting contrast", "meaningful framing", "dramatic but legible transitions"],
+        "per_episode_style": "Select a coherent visual language that builds curiosity and makes the final connection understandable."
+      }
     }
   ],
   "global_constraints": {
@@ -34,11 +59,9 @@
     "cloud_first": true,
     "local_machine_ram_gb": 4,
     "shorts_format": "9:16",
-    "target_duration_seconds": [
-      30,
-      45
-    ],
+    "target_duration_seconds": [30, 45],
     "wordless_storytelling": true,
-    "automatic_publication": false
+    "automatic_publication": false,
+    "visual_style_policy": "channel_specific_and_episode_adaptive"
   }
 }
