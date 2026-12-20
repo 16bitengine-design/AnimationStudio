@@ -307,3 +307,20 @@ When a scene depicts steady rain or another continuous weather event, the effect
 - Add an automated coverage check where practical, but inspect representative frames and moving footage at phone size. A particle-count increase alone does not prove continuous visual coverage.
 
 A shot fails weather QA if a viewer sees obvious empty patches, dry bands, inconsistent direction, or rain that appears attached to a moving object or camera-tracked environment.
+
+## Studio-wide visual production standard: illustrated, layered, animated
+
+The current procedural-SVG scene approach is a prototype, not the target visual standard. Do not mistake more SVG detail, extra particles, gradients, or denser geometry for premium visual production.
+
+Every final episode must use a deliberate, authored visual-art pipeline:
+- **Illustrated scene artwork is the visual foundation.** Build richly art-directed environments and subject artwork with tactile materials, coherent lighting, atmospheric depth, strong silhouettes, and a clear focal hierarchy. Procedural vector geometry may support diagrams, graphic accents, masks, or effects; it must not be the dominant visual language for cinematic scenes.
+- **Separate visual layers by function.** Where the story requires it, prepare background/environment, midground, foreground, hero subjects, props, and effects as independently controllable layers. Preserve occlusion, contact shadows, scale, perspective, and lighting across layers.
+- **Animate the actual story.** Hero subjects and meaningful props must move, react, deform, or transform when the storyboard calls for it. Use Remotion for purposeful motion, camera movement, parallax, lighting changes, rain, water, particles, and transitions. Do not pass off a still image with a slow zoom as a fully animated scene.
+- **Use generated shot artwork in the final composition when it is intended as production art.** A storyboard reference that is never consumed by the renderer is planning-only and must be labelled as such. Do not spend time generating a full set of images and then silently discard them. Every production asset must be mapped to a rendered scene or explicitly marked reference-only with a documented reason.
+- **Continuity is designed, not hoped for.** Reuse approved subject/environment assets or maintain explicit visual anchors and review continuity between shots. Text prompts alone do not guarantee consistent character identity.
+- **No primitive-shape substitution.** Do not approximate a detailed boat, plant, face, building, machine, or natural environment with a few basic polygons and call it finished artwork. Replace temporary placeholders before an episode can pass visual QA.
+- **No visual-quality claims from source code alone.** Render the actual video, inspect a contact sheet and representative full-resolution frames, and review motion at playback speed. Evaluate texture, depth, composition, silhouette, material response, subject consistency, shot variety, and emotional readability.
+- **Quality gate:** if a reviewer can reasonably describe the episode as plain vector shapes, clip art, a slideshow, or a set of unrelated stills, reject it for visual rework. Do not progress to the other four channel demos until the first episode passes this gate.
+- **$0 constraint remains absolute.** Prefer original artwork created with genuinely free, verified tooling and free GitHub-hosted processing. If a richer asset workflow cannot be delivered within the verified free limits, report the blocker and propose a smaller compliant approach; never quietly call a paid API or consume paid credits.
+
+A visual improvement that is accepted for one episode becomes a reusable studio-level component, asset rule, validation check, or production standard where applicable. Keep this canonical specification and the Claude skill mirror synchronized in the same change set.
