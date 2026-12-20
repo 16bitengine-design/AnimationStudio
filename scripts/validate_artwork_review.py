@@ -5,6 +5,12 @@ import argparse, hashlib, json
 from pathlib import Path
 
 PASS_IDS = ["brief_compliance", "technical_and_visual_quality", "continuity_and_episode_fit", "post_repair_final_confirmation"]
+PASS_CHECKS = {
+    "brief_compliance": ["storyboard_action_visible", "all_named_objects_present", "shot_purpose_and_framing_match", "no_unrequested_story_elements"],
+    "technical_and_visual_quality": ["1080x1920_rgb_jpeg_verified", "100_percent_detail_and_edges_checked", "phone_size_readability_checked", "lighting_color_and_physical_coherence_checked", "no_generation_artifacts_or_text"],
+    "continuity_and_episode_fit": ["episode_anchor_match_checked", "adjacent_shot_continuity_checked", "character_prop_environment_consistency_checked", "channel_visual_identity_checked"],
+    "post_repair_final_confirmation": ["final_file_reopened_and_rechecked", "all_prior_defects_resolved", "final_scores_confirmed", "final_hash_matches_all_reviews"],
+}
 SCORES = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
 
 def validate(record: dict, root: Path) -> list[str]:
@@ -29,8 +35,8 @@ def validate(record: dict, root: Path) -> list[str]:
         if not item.get("reviewer") or not item.get("reviewed_at_utc"): errors.append(f"{pid}: reviewer and UTC timestamp required")
         if item.get("file_sha256") != digest: errors.append(f"{pid}: review hash does not match current artwork")
         checks=item.get("checks")
-        if not isinstance(checks,dict) or not checks or any(v != "pass" for v in checks.values()):
-            errors.append(f"{pid}: every recorded check must pass")
+        if not isinstance(checks,dict) or set(checks) != set(PASS_CHECKS.get(pid, [])) or any(v != "pass" for v in checks.values()):
+            errors.append(f"{pid}: all required checklist items must be present and marked pass")
         scores=item.get("scores")
         if not isinstance(scores,dict) or any(not isinstance(scores.get(k),int) or scores[k] < 4 or scores[k] > 5 for k in SCORES):
             errors.append(f"{pid}: all seven quality scores must be integers from 4 to 5")
