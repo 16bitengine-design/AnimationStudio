@@ -62,6 +62,11 @@ jobs:
         working-directory: video
         run: npm run render:smoke
 
+      - name: Install FFmpeg verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+
       - name: Verify internal smoke-test video
         working-directory: video
         run: |
