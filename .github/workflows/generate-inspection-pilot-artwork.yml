@@ -3,12 +3,23 @@ name: Generate inspection pilot artwork (review only)
 on:
   workflow_dispatch:
     inputs:
-      limit:
-        description: Maximum number of new shot images to generate
+      channel:
+        description: The single episode to generate artwork for
         required: true
-        default: "5"
+        default: consequence-engine
         type: choice
-        options: ["1", "5", "10", "25", "50"]
+        options: [consequence-engine, feelings-have-physics, civilizations-of-the-impossible, living-blueprint, the-unseen-connection]
+      limit:
+        description: Maximum number of new shot images for this episode
+        required: true
+        default: "10"
+        type: choice
+        options: ["1", "5", "10"]
+      replace_channel_assets:
+        description: Regenerate this episode from shot 1, replacing its prior review images
+        required: true
+        default: true
+        type: boolean
       previous_run_id:
         description: Optional earlier artwork workflow run ID to resume from
         required: false
@@ -47,10 +58,17 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          REPLACE_CHANNEL_ASSETS: ${{ inputs.replace_channel_assets }}
         run: |
+          REPLACE_ARGS=""
+          if [ "$REPLACE_CHANNEL_ASSETS" = "true" ]; then
+            REPLACE_ARGS="--replace-channel"
+          fi
           python scripts/generate_inspection_pilot_artwork.py \
             --limit "${{ inputs.limit }}" \
+            --channel "${{ inputs.channel }}" \
             --resume-existing \
+            $REPLACE_ARGS \
             --output artwork-review
 
       - name: Upload generated artwork and review manifest
