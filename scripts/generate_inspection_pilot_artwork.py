@@ -77,8 +77,19 @@ def decode_response(data: bytes, content_type: str) -> bytes:
 
 def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
              account: str, token: str) -> bytes:
+    # Reinforce exact shot action so the model does not return a generic mood image.
+    reinforced_prompt = (
+        "Create one finished cinematic storyboard frame, not a poster or mood board. "
+        "The exact physical action and named objects in the shot description are the "
+        "main subject and must be plainly visible. Do not replace them with a generic "
+        "scene, symbolic substitute, unrelated character portrait, or establishing view. "
+        "Keep the camera close enough that the action is readable on a phone screen. "
+        "Preserve the episode visual design and continuity shown in supplied references. "
+        "No typography, captions, logos, watermarks, borders, panels or collage. "
+        "SHOT DESCRIPTION: " + prompt
+    )
     fields = {
-        "prompt": prompt + " Maintain the same established visual design and art direction as the supplied reference images. Do not add text.",
+        "prompt": reinforced_prompt,
         "width": str(WIDTH),
         "height": str(HEIGHT),
         "seed": str(seed),
