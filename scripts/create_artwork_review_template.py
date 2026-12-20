@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Create an explicitly unapproved four-pass review template for generated artwork."""
+import argparse, hashlib, json
+from pathlib import Path
+
+PASS_IDS=["brief_compliance","technical_and_visual_quality","continuity_and_episode_fit","post_repair_final_confirmation"]
+SCORES=["story_action_clarity","object_accuracy","detail_and_edge_quality","lighting_and_color","composition_and_phone_readability","anatomy_and_physical_coherence","continuity"]
+
+def build(manifest:dict, channel:str, root:Path)->dict:
+    assets=[a for a in manifest.get("assets",[]) if a.get("channel")==channel]
+    if len(assets)!=10: raise ValueError(f"{channel}: expected ten generated artwork assets, found {len(assets)}")
+    reviews=[]
+    for asset in sorted(assets,key=lambda a:str(a.get("shot_id",""))):
+        path=(root/asset["file"]).resolve()
+        if root.resolve() not in path.parents or not path.is_file(): raise ValueError(f"missing or unsafe artwork file: {asset.get('file')}")
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest!=asset.get("sha256"): raise ValueError(f"artwork hash mismatch: {asset.get('file')}")
+        reviews.append({"channel":channel,"shot_id":str(asset["shot_id"]).zfill(2),"file":str(path.relative_to(root.resolve())),"sha256":digest,
+          "passes":[{"pass_id":pid,"reviewer":"","reviewed_at_utc":"","file_sha256":digest,"checks":{},"scores":{},"critical_defects":[],"findings":""} for pid in PASS_IDS],
+          "rights_review":{"reviewed":False,"commercial_use_approved":False,"licence_evidence":""},"final_status":"pending_review"})
+    return {"status":"template_only_not_approved","channel":channel,"reviews":reviews}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--manifest",type=Path,default=Path("artwork-review/review-manifest.json"))
+    p.add_argument("--channel",required=True,choices=["consequence-engine","feelings-have-physics","civilizations-of-the-impossible","living-blueprint","the-unseen-connection"])
+    p.add_argument("--root",type=Path,default=Path("."))
+    p.add_argument("--output",type=Path)
+    a=p.parse_args()
+    data=json.loads(a.manifest.read_text(encoding="utf-8"))
+    result=build(data,a.channel,a.root.resolve())
+    output=a.output or a.root/"artwork-review"/a.channel/"review-record-template.json"
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(json.dumps(result,indent=2)+"\\n",encoding="utf-8")
+    print(f"Created unapproved review template for ten {a.channel} images: {output}")
+
+if __name__=="__main__": main()
