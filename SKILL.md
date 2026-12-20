@@ -253,3 +253,25 @@ A generated reference is not a final production asset and is not evidence of ani
 ## Episode duration standard (mandatory)
 
 Every finished episode must be between **45 and 60 seconds inclusive**. The preferred target is **50–55 seconds**, but story needs take priority over hitting the midpoint. Never pad a shorter story with filler. The storyboard's timestamped shots must cover the selected duration without unintended gaps or overlaps, and the rendered file must match that duration within frame-rounding tolerance. Apply this rule consistently to all five channels, episode manifests, reference-image generation, Remotion compositions, render verification, and delivery QA. Reject episodes shorter than 45 seconds or longer than 60 seconds.
+
+
+## Rich visual design and shot-prompt standard (mandatory)
+
+A shot prompt must be a miniature art-direction brief, not a generic sentence that merely repeats the action. Before generating references, define a persistent episode visual bible with:
+
+- **Art direction:** chosen medium and rendering language, level of stylisation, shape language, visual influences described in generic terms (never imitation of a living artist), and the intended finish.
+- **World/environment:** geography, architecture, foreground/midground/background, scale, weather, spatial relationships, and recurring location details.
+- **Hero subjects:** distinctive character and prop silhouettes, proportions, colours, materials, identifying features, and emotional/physical state.
+- **Palette and lighting:** named dominant/accent colours, contrast, light source, direction, softness, reflections, shadow character, and any deliberate progression.
+- **Material language:** surface-specific detail such as paper fibres, worn metal, stone grain, glass refraction, fabric weave, skin, foliage, or water.
+- **Continuity anchors:** immutable identifying features and spatial facts that every shot must preserve.
+
+Every shot prompt must combine the visual bible with the shot's action, story context, timestamp, composition, camera, transition context, and shot-specific continuity notes. Specify a single readable moment, clear focal hierarchy, designed depth, tactile surfaces, intentional lighting, and a strong silhouette. Include exclusions for generic clip art, primitive placeholder geometry, empty backgrounds, clutter, text, panels, watermarks, and inconsistent designs.
+
+Do not use adjectives such as "beautiful", "rich", or "cinematic" as substitutes for concrete art direction. Describe what makes the image visually rich: the actual environment, subject design, material response, lighting, composition, and atmosphere. Keep the main subject large enough to read on a phone.
+
+A text-only image endpoint cannot guarantee identical character or prop identity across independent generations. Reuse the same visual-bible descriptions and inspect the full reference board; record this limitation honestly. Do not claim reference conditioning or character consistency unless the provider actually supports it and the workflow verifies it.
+
+**References are not the finished animation.** A generated still is a planning guide, not proof that the renderer can reproduce its detail or animate it. The animation pipeline must translate approved visual direction into layered environments, foreground/midground/background depth, moving subjects, material-aware effects, deliberate camera moves, lighting and compositing. Never satisfy the quality gate by placing static reference images on screen with simple pans and zooms. If the renderer cannot yet deliver the visual treatment, mark that gap as blocked and improve the renderer before producing more episodes.
+
+Creative review must judge the actual rendered video at phone size, not just prompt wording or reference stills. Reject flat placeholder scenes, generic repeated compositions, weak material detail, lifeless movement, inconsistent subjects, and shots that do not communicate their intended action. A more elaborate prompt is an improvement to planning only; it is not evidence of a richer final video.
