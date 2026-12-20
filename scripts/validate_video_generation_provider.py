@@ -49,7 +49,7 @@ def main():
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     errors = validate(config)
     if errors:
-        raise SystemExit("\\n".join(errors))
+        raise SystemExit("\n".join(errors))
     print("Video-generation provider gate is valid; current provider decision remains fail-closed.")
 
 
