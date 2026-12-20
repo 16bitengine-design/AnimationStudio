@@ -38,7 +38,7 @@ Each world must have its own topic library, exclusions, creative rules, episode 
 
 ## Episode format and creative quality
 
-Required duration: every episode must run between 30 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; 36 seconds is an example, not a fixed target. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
+Required duration: every episode must run between 45 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; target 50–55 seconds unless the story naturally needs another duration. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
 
 Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
 
@@ -75,7 +75,7 @@ For each selected topic, track these stages explicitly:
 
 An episode is deliverable only when all applicable checks pass:
 
-- Correct 9:16 output and a duration of 30–60 seconds inclusive, playable container, valid streams, expected frame rate/resolution, and non-zero file size. Storyboard timestamps and final encoded duration must agree within the documented frame-rounding tolerance.
+- Correct 9:16 output and a duration of 45–60 seconds inclusive, playable container, valid streams, expected frame rate/resolution, and non-zero file size. Storyboard timestamps and final encoded duration must agree within the documented frame-rounding tolerance.
 - No black/blank/corrupt frames, missing assets, unintended freezes, abrupt audio defects, clipping, or audio/video sync errors.
 - A real audio stream is present and non-silent; scene-specific effects and ambience are audible at the intended moments. A video with no sound effects when the story requires them fails creative QA even if it technically contains an audio stream.
 - Audio timing is checked against visible actions (impacts, movement, environmental changes, and emotional payoff); no generic soundtrack may substitute for meaningful sound design.
@@ -252,3 +252,8 @@ The repository may use the Pollinations Classic anonymous image endpoint as an o
 No API key, paid credit, subscription, GPU, or local installation may be required. Never call authenticated or paid model routes, never fall back to a paid provider, and never buy or top up credits. If the anonymous route is unavailable, rate-limited beyond bounded retries, changes its terms, or returns non-image content, fail the stage clearly and preserve the story for retry. Check current provider documentation before depending on this route; free limits and availability can change.
 
 A generated reference is not a final production asset and is not evidence of animation quality. The reference-generation stage must complete before shot animation starts. Review images at phone size; reject generic, incoherent, duplicate, or continuity-breaking references and revise prompts before animation.
+
+
+## Episode duration standard (mandatory)
+
+Every finished episode must be between **45 and 60 seconds inclusive**. The preferred target is **50–55 seconds**, but story needs take priority over hitting the midpoint. Never pad a shorter story with filler. The storyboard's timestamped shots must cover the selected duration without unintended gaps or overlaps, and the rendered file must match that duration within frame-rounding tolerance. Apply this rule consistently to all five channels, episode manifests, reference-image generation, Remotion compositions, render verification, and delivery QA. Reject episodes shorter than 45 seconds or longer than 60 seconds.
