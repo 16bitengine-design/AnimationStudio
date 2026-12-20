@@ -59,6 +59,10 @@ jobs:
         working-directory: video
         run: npm install --no-audit --no-fund
 
+      - name: Type-check the shared animation engine
+        working-directory: video
+        run: npm run typecheck
+
       - name: Generate original episode sound effects
         run: python scripts/generate_paper_boat_audio.py
 
