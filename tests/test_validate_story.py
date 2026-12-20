@@ -94,7 +94,7 @@ class StoryValidationTests(unittest.TestCase):
     def test_shot_gap_and_duration_fail(self):
         story = valid_story()
         story["shots"][4]["start_seconds"] = 20.5
-        story["shots"][-1]["end_seconds"] = 44
+        story["shots"][-1]["end_seconds"] = 29
         errors = validate_story(story)
         self.assertTrue(any("no gaps or overlaps" in e for e in errors))
         self.assertTrue(any("30–60 seconds" in e for e in errors))
