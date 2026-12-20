@@ -1,4 +1,6 @@
 import importlib.util
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +21,7 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.video = MODULE.ROOT / "out" / "test-video.mp4"
         self.thumbnail = MODULE.ROOT / "out" / "test-thumbnail.jpg"
+        self.review_files = []
         self.video.parent.mkdir(exist_ok=True)
         self.video.write_bytes(b"mocked video bytes")
         Image.new("RGB", (1080, 1920), (40, 50, 60)).save(self.thumbnail, format="JPEG")
@@ -40,6 +43,23 @@ class DailyDeliveryPackageTests(unittest.TestCase):
 
     def episode(self, channel):
         title = "The Domino That Stopped a Flood"
+        digest = hashlib.sha256(self.video.read_bytes()).hexdigest()
+        pass_ids = ["brief_compliance", "technical_and_visual_quality", "continuity_and_episode_fit", "post_repair_final_confirmation"]
+        scores = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
+        reviews = []
+        for shot in range(1, 11):
+            reviews.append({
+                "channel": channel, "shot_id": f"{shot:02d}", "file": "out/test-video.mp4", "sha256": digest,
+                "passes": [{"pass_id": pid, "reviewer": "reviewer", "reviewed_at_utc": "2026-12-20T10:00:00Z",
+                    "file_sha256": digest, "checks": {"brief": "pass", "visual": "pass"},
+                    "scores": {key: 4 for key in scores}, "critical_defects": [], "findings": "Checked."} for pid in pass_ids],
+                "rights_review": {"reviewed": True, "commercial_use_approved": True, "licence_evidence": "test evidence"},
+                "final_status": "approved"
+            })
+        review_path = MODULE.ROOT / "out" / f"test-review-{channel}.json"
+        review_path.write_text(json.dumps({"reviews": reviews}), encoding="utf-8")
+        self.review_files.append(review_path)
+        self.addCleanup(lambda path=review_path: path.unlink(missing_ok=True))
         return {
             "target_channel_id": channel,
             "target_channel_name": MODULE.CHANNEL_NAMES[channel],
@@ -52,6 +72,7 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             "comment": "Which small action would you have taken?",
             "video_file": "out/test-video.mp4",
             "thumbnail_file": "out/test-thumbnail.jpg",
+            "artwork_review_file": f"out/test-review-{channel}.json",
         }
 
     def test_three_distinct_ready_episodes_pass(self):
@@ -73,6 +94,11 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             errors = MODULE.validate_manifest(data)
         self.probe_patch.start()
         self.assertTrue(any("ffprobe could not verify" in error for error in errors))
+
+    def test_missing_artwork_review_is_blocked(self):
+        data = {"delivery_status": "ready", "production_date": "2026-12-20", "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]]}
+        data["episodes"][0]["artwork_review_file"] = "out/nonexistent-review.json"
+        self.assertTrue(any("artwork review gate failed" in e for e in MODULE.validate_manifest(data)))
 
     def test_unapproved_episode_is_blocked(self):
         data = {
