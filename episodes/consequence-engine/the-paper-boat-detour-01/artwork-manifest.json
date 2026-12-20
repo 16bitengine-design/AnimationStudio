@@ -1,0 +1,16 @@
+{
+  "episode_id": "the-paper-boat-detour-01",
+  "asset_role": "production_artwork_manifest",
+  "production_artwork_status": "blocked_no_reliable_free_art_source",
+  "provider_status": {
+    "pollinations_classic": "rejected_for_production",
+    "reason": "The generated shot references were near-duplicates and depicted an unrelated indoor corridor instead of the storyboarded rainy street. They are not production assets."
+  },
+  "production_artwork": [],
+  "references": [],
+  "notes": [
+    "Do not substitute reference images for final scene artwork.",
+    "Do not render the episode from primitive placeholder geometry while production artwork is unavailable.",
+    "Resume rendering only after shot-specific artwork is approved, stored here, and loaded by the Remotion renderer."
+  ]
+}
