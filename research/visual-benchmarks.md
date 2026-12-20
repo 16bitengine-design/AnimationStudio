@@ -59,6 +59,37 @@ For every benchmark video reviewed, record:
 - The thumbnail communicates the actual episode and remains legible at small size.
 - The rendered episode is inspected as moving footage and as a contact sheet before any quality approval.
 
+
+
+## Verified high-reach monthly-view benchmarks (20 December 2026)
+
+These figures are third-party estimates derived from public YouTube view counters, not creator-provided private analytics. They are included as scale indicators, not a ranking of artistic quality. Exact channel identity, measurement window, and method matter.
+
+| Channel | Reported reach | Window / date | Qualification | Source |
+|---|---:|---|---|---|
+| Animadinhos (@animadinhosoficial) | ~869.6M views/month | Digital Maker AI snapshot dated 20 Dec 2026; its displayed monthly estimate is not clearly defined as a rolling 30-day window | 2D animated Portuguese-language children's songs/adventures; source reports 136 videos and ~2 uploads/month. Third-party estimate; unusually high growth in the tracked total-view snapshots warrants caution. | https://digitalmaker.ai/faceless-channels/animadinhos |
+| Super Simple Songs (@SuperSimpleSongs) | ~548.3M views/month | Digital Maker AI snapshot dated 20 Dec 2026 | 2D animated children's music/learning; third-party estimate. Cross-check: vidIQ reported 567.99M over 28 days as of 19 Dec 2026 and 552.67M for November 2026. | https://digitalmaker.ai/faceless-channels/super-simple-songs-kids-songs ; https://vidiq.com/youtube-stats/channel/@supersimplesongs/ |
+
+A separate AIR Media-Tech overview dated December 2026 reports large lifetime-view totals for channels including Zack D. Films, Alan Becker, Kurzgesagt, TED-Ed, and Pencilmation, but those are lifetime totals, not monthly reach: https://air.io/en/trending/10-most-popular-animation-channels-on-youtube-in-2026. Do not use lifetime totals to imply monthly performance.
+
+## What the reach evidence does and does not tell us
+
+- The strongest monthly-view examples currently identified are children's 2D animation/music channels. Their audience, runtime, repeat viewing, catalogue depth, language, and distribution differ from AnimationStudio's 30–60-second wordless story format. Treat them as visual-production and audience-scale references, not directly comparable competitors.
+- Super Simple Songs is a useful benchmark for visual clarity, repeatable character/world design, musical timing, high-contrast readable staging, and recognisable recurring motifs. Animadinhos is a useful lead for colourful 2D environment/character animation and a compact catalogue with very high reported reach. These are hypotheses to validate by watching actual videos, not completed shot-level findings.
+- Alan Becker remains a strong benchmark for wordless visual storytelling and readable cause/effect; its channel description explicitly describes animations with no dialogue and humour/emotion. Recent channel listings include "The Dark Age - Animator vs. Animation 14" and "Animation vs. Sonic". Channel page: https://www.youtube.com/@alanbecker
+- Kurzgesagt remains a benchmark for art direction and designed visual systems; a recent video page describes its work as researched, illustrated and animated by humans. Example: https://www.youtube.com/watch?v=PXbVn-f_wuM
+- No shot-by-shot timestamps are claimed in this research entry. Actual frame-level review is still required before any specific camera move, transition, timing pattern, or animation technique is marked as observed.
+
+## Benchmark video inspection queue
+
+1. Alan Becker — "The Dark Age - Animator vs. Animation 14" (recent high-view wordless narrative; inspect staging, visual cause/effect, character acting, action readability, and emotional beats).
+2. Alan Becker — "Animation vs. Sonic" (inspect character identity, movement clarity, pacing, and action staging; avoid copying any character or sequence).
+3. Kurzgesagt — "You Will Only Like Half of This Video" (inspect art direction, palette, compositional hierarchy, scene transitions, and visual metaphor).
+4. Super Simple Songs — "This Is The Way" and "Five Little Ducks" (inspect repeatable character staging, visual rhythm, simple action loops, colour hierarchy, and child-readable silhouettes).
+5. Animadinhos — inspect the latest original 2D animated song/adventure and a historically high-view upload; record exact video URLs and timestamps after direct viewing.
+
+For each inspection, save 5–10 timecoded observations and one original adaptation per relevant AnimationStudio channel. Never label a hypothesis as an observed technique until the footage has been reviewed.
+
 ## Open research work
 
 - Verify monthly-view figures against stronger sources and exact measurement windows before ranking channels by monthly reach.
