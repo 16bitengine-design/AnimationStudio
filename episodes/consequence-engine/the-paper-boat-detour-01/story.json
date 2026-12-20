@@ -2,32 +2,32 @@
   "episode_id": "the-paper-boat-detour-01",
   "channel_id": "consequence-engine",
   "topic_id": "the-paper-boat-detour",
-  "logline": "A tiny paper boat redirects a rainwater stream through a blocked gutter and gives a thirsty pavement seedling one unexpected chance to bloom.",
+  "logline": "A paper boat drifts through a rainy gutter while, independently, rainwater slowly follows the street's natural slope and reaches a thirsty pavement seedling.",
   "beats": [
     {
       "name": "setup",
-      "visual_action": "A folded amber paper boat drifts through a rain-filled city gutter while a tiny seedling droops in a pavement crack.",
-      "audience_understands": "The boat and the thirsty plant share the same rainy street."
+      "visual_action": "A wide rainy street corner reveals a folded amber paper boat in the gutter and a tiny wilted seedling in a pavement crack.",
+      "audience_understands": "The boat and seedling occupy the same street, but their stories are separate."
     },
     {
       "name": "escalation",
-      "visual_action": "The boat catches a current and nudges a broad leaf that blocks the gutter channel.",
-      "audience_understands": "The boat physically changes the direction of the moving water."
+      "visual_action": "The paper boat drifts with the gutter current, turns in an eddy and eventually settles beside the drain.",
+      "audience_understands": "The boat is carried by the existing current; it does not redirect water toward the plant."
     },
     {
       "name": "complication",
-      "visual_action": "The redirected stream rushes toward a clogged drain while the seedling remains stranded above the dry curb.",
-      "audience_understands": "The first diversion seems to make the water problem worse."
+      "visual_action": "Rain continues over the sloping pavement; thin surface water gradually spreads downhill in the direction of the pavement's natural fall.",
+      "audience_understands": "Rainfall and the ground's slope move water independently of the boat."
     },
     {
       "name": "turning_point",
-      "visual_action": "The boat wedges beside the drain grate, splitting the stream into a narrow channel that runs toward the pavement crack.",
-      "audience_understands": "The boat creates a new route for the water."
+      "visual_action": "A time-passing sequence shows the pavement darkening in stages as runoff reaches the crack and slowly gathers around the seedling.",
+      "audience_understands": "The plant receives water through natural runoff over time, not because of the boat."
     },
     {
       "name": "payoff",
-      "visual_action": "A final ribbon of water reaches the seedling, its leaves lift, and a bright flower opens beside the resting boat.",
-      "audience_understands": "The tiny boat's chain reaction saves the plant."
+      "visual_action": "The soil around the roots becomes visibly wet; after time passes, the seedling lifts its leaves and its flower opens while the boat remains by the drain.",
+      "audience_understands": "Water reaching the roots precedes the plant's recovery; the boat is an independent visual thread."
     }
   ],
   "shots": [
@@ -35,127 +35,163 @@
       "shot_id": "shot-01",
       "start_seconds": 0,
       "end_seconds": 3,
-      "visual_action": "A wide rainy street corner reveals a gutter, a folded amber boat and a tiny drooping seedling in a pavement crack.",
+      "visual_action": "A wide rainy street corner reveals the gutter, the amber paper boat and a tiny drooping seedling in a pavement crack.",
       "camera": "Wide establishing view",
       "transition": "Slow push in",
-      "continuity_notes": "Rain direction and street layout remain consistent."
+      "continuity_notes": "The boat and plant are visible in the same environment but have no causal link."
     },
     {
       "shot_id": "shot-02",
       "start_seconds": 3,
       "end_seconds": 6,
-      "visual_action": "A close view follows the amber paper boat as it rocks into the moving gutter stream.",
+      "visual_action": "A low close-up follows the paper boat floating with the existing gutter current.",
       "camera": "Low tracking close-up",
       "transition": "Cut on boat movement",
-      "continuity_notes": "Boat remains folded from the same amber paper."
+      "continuity_notes": "The boat follows the current; it does not change the water's direction."
     },
     {
       "shot_id": "shot-03",
       "start_seconds": 6,
       "end_seconds": 9,
-      "visual_action": "The boat glides toward a broad fallen leaf that blocks the narrow gutter channel.",
+      "visual_action": "The boat turns gently in a small eddy near the drain and continues drifting.",
       "camera": "Low side tracking view",
       "transition": "Match cut",
-      "continuity_notes": "The leaf lies across the gutter ahead of the boat."
+      "continuity_notes": "No collision or blockage causes a change in the wider water flow."
     },
     {
       "shot_id": "shot-04",
       "start_seconds": 9,
       "end_seconds": 12,
-      "visual_action": "The boat's pointed bow nudges the leaf and pivots it away from the channel opening.",
+      "visual_action": "The boat settles against the safe edge beside the drain while the gutter current continues past it.",
       "camera": "Macro side view",
-      "transition": "Quick impact cut",
-      "continuity_notes": "Boat nose touches the leaf; leaf pivots rather than vanishes."
+      "transition": "Quiet cut",
+      "continuity_notes": "The boat is incidental; the current remains visibly independent."
     },
     {
       "shot_id": "shot-05",
       "start_seconds": 12,
       "end_seconds": 15,
-      "visual_action": "Water curls around the shifted leaf and surges toward a grate packed with wet debris.",
-      "camera": "Top-down gutter view",
-      "transition": "Flow-following pan",
-      "continuity_notes": "Water follows the newly opened path toward the grate."
+      "visual_action": "A separate wide view shows rain striking the sloped pavement and shallow runoff spreading naturally downhill.",
+      "camera": "High oblique pavement view",
+      "transition": "Cut to rainfall",
+      "continuity_notes": "The runoff is driven by rainfall and the ground's slope, not by the boat or drain."
     },
     {
       "shot_id": "shot-06",
       "start_seconds": 15,
       "end_seconds": 18,
-      "visual_action": "The grate backs up and a thin stream spills over the curb toward the pavement crack.",
-      "camera": "Low curb-level view",
-      "transition": "Whip pan with water",
-      "continuity_notes": "Overflow is caused by the blocked grate."
+      "visual_action": "Close surface details show irregular shallow water spreading and merging across the pavement, with no drawn channel.",
+      "camera": "Ground-level tracking detail",
+      "transition": "Flow-following cut",
+      "continuity_notes": "Water edges vary naturally; no narrow uniform line or hose-like connector appears."
     },
     {
       "shot_id": "shot-07",
       "start_seconds": 18,
       "end_seconds": 21,
-      "visual_action": "The boat catches against the grate edge and holds the leaf aside as water divides around it.",
-      "camera": "Tight three-quarter close-up",
-      "transition": "Impact hold then cut",
-      "continuity_notes": "Boat stays lodged at the grate; leaf remains displaced."
+      "visual_action": "A time-lapse view shows the pavement gradually darkening as rainfall and runoff continue over time.",
+      "camera": "Locked overhead time-lapse",
+      "transition": "Time-lapse dissolve",
+      "continuity_notes": "The change is gradual and environmental; the boat is not shown as its cause."
     },
     {
       "shot_id": "shot-08",
       "start_seconds": 21,
       "end_seconds": 24,
-      "visual_action": "A narrow ribbon of water escapes the gutter and snakes along the pavement seam.",
-      "camera": "Top-down tracking view",
-      "transition": "Follow the water",
-      "continuity_notes": "The stream traces one continuous crack toward the plant."
+      "visual_action": "At the pavement crack, separate shallow patches of runoff gather near the dry soil around the seedling.",
+      "camera": "Top-down close view",
+      "transition": "Cut to destination",
+      "continuity_notes": "The plant-side water is shown locally; no continuous river-to-plant connector is drawn."
     },
     {
       "shot_id": "shot-09",
       "start_seconds": 24,
       "end_seconds": 27,
-      "visual_action": "The seedling's curled leaves tremble as the first drops gather at the edge of its dry soil.",
+      "visual_action": "The first drops seep into the soil pocket; the soil begins darkening around the roots while the leaves remain wilted.",
       "camera": "Ground-level macro",
       "transition": "Slow push in",
-      "continuity_notes": "Plant is still wilted before the water arrives."
+      "continuity_notes": "The plant remains wilted until water has visibly reached its root area."
     },
     {
       "shot_id": "shot-10",
       "start_seconds": 27,
       "end_seconds": 30,
-      "visual_action": "Water reaches the crack and sinks into the small soil pocket around the seedling roots.",
+      "visual_action": "More time passes; the small soil pocket becomes evenly damp and a few tiny surface ripples fade.",
       "camera": "Macro on soil and roots",
-      "transition": "Soft dissolve",
-      "continuity_notes": "Water visibly darkens the soil around the roots."
+      "transition": "Soft time dissolve",
+      "continuity_notes": "Water absorption is visible before any plant recovery."
     },
     {
       "shot_id": "shot-11",
       "start_seconds": 30,
       "end_seconds": 33,
-      "visual_action": "The seedling slowly lifts its leaves and a closed flower bud rises above them.",
+      "visual_action": "After the passage of time, the seedling gradually lifts its leaves and a flower bud rises.",
       "camera": "Close-up with gentle tilt",
       "transition": "Match tilt upward",
-      "continuity_notes": "Plant recovery follows the water reaching its roots."
+      "continuity_notes": "Recovery follows the soil becoming wet; it is not an instant reaction."
     },
     {
       "shot_id": "shot-12",
       "start_seconds": 33,
       "end_seconds": 36,
-      "visual_action": "The flower opens in the rain as the paper boat rests beside the grate and the stream glimmers below.",
+      "visual_action": "The flower opens; in a separate background detail, the paper boat remains beside the drain as rain continues.",
       "camera": "Hero close-up",
       "transition": "Gentle pull back",
-      "continuity_notes": "Amber boat, opened leaf and blooming plant complete the causal chain."
+      "continuity_notes": "The plant's natural recovery and the boat's independent journey conclude side by side."
     }
   ],
   "continuity": [
     {
       "element": "Paper boat",
-      "rule": "The folded amber boat keeps the same shape and color; after lodging at the grate it remains there through the final shot."
+      "rule": "The folded amber boat keeps the same shape and colour, drifts with the gutter current and eventually rests beside the drain without redirecting runoff."
     },
     {
       "element": "Seedling",
-      "rule": "The seedling begins wilted in the pavement crack and only recovers after water visibly reaches its roots."
+      "rule": "The seedling begins wilted and only starts recovering after water has soaked the soil around its roots and time has passed."
     },
     {
-      "element": "Rain and gutter",
-      "rule": "Rain falls consistently and water follows the visible gutter, grate and pavement crack route."
+      "element": "Rain and runoff",
+      "rule": "Rain falls consistently; shallow runoff follows the pavement's natural slope over time. Its movement is independent of the boat."
+    }
+  ],
+  "causal_chains": [
+    {
+      "id": "natural-runoff-to-plant",
+      "cause": "Rain falls on the sloping pavement over time.",
+      "visible_evidence": [
+        "shot-05",
+        "shot-06",
+        "shot-07"
+      ],
+      "effect": "Runoff naturally reaches the pavement crack and gathers around the seedling.",
+      "effect_evidence": [
+        "shot-08",
+        "shot-09"
+      ],
+      "delayed_result": "The seedling recovers only after the soil around its roots becomes damp.",
+      "result_evidence": [
+        "shot-10",
+        "shot-11",
+        "shot-12"
+      ]
+    },
+    {
+      "id": "paper-boat-journey",
+      "cause": "The existing gutter current carries the paper boat.",
+      "visible_evidence": [
+        "shot-02",
+        "shot-03"
+      ],
+      "effect": "The boat drifts and settles beside the drain.",
+      "effect_evidence": [
+        "shot-04",
+        "shot-12"
+      ],
+      "independence_rule": "The boat does not block, redirect, create, or cause the runoff that reaches the plant."
     }
   ],
   "mute_test": {
     "essential_plot_is_visual": true,
-    "test_notes": "The boat's contact with the leaf, the grate blockage, the redirected water path and the plant's recovery are all shown through visible cause and effect without dialogue or captions."
+    "test_notes": "The separate boat journey and the gradual natural runoff are shown independently. The plant's soil becomes wet before the delayed recovery; the boat never causes the water to reach it."
   }
 }
