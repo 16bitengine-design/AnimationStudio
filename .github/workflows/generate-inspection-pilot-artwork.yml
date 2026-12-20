@@ -16,7 +16,7 @@ on:
         type: choice
         options: ["1", "5", "10"]
       replace_channel_assets:
-        description: Regenerate this episode from shot 1, replacing its prior review images
+        description: true starts over and replaces this episode images; for later batches set false and provide previous_run_id
         required: true
         default: true
         type: boolean
