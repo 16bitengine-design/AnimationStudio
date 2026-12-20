@@ -81,8 +81,8 @@ def validate_story(story: dict) -> list[str]:
         errors.append("causal_chains must document at least one essential cause-and-effect chain.")
     else:
         known_shots = {
-            shot.get("shot_id") for shot in shots
-            if isinstance(shots, list) and isinstance(shot, dict)
+            shot.get("shot_id") for shot in (shots if isinstance(shots, list) else [])
+            if isinstance(shot, dict)
         }
         seen_chain_ids: set[str] = set()
         for i, chain in enumerate(causal_chains, 1):
