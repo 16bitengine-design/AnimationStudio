@@ -22,6 +22,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "research/**"
+      - "production/**"
       - ".github/workflows/validate.yml"
   schedule:
     - cron: "0 3 */3 * *"
