@@ -68,7 +68,7 @@ def main():
     errors=[]
     for i,record in enumerate(records):
         errors.extend(f"review {i+1}: {e}" for e in validate(record,args.root))
-    if errors: raise SystemExit("\\n".join(errors))
+    if errors: raise SystemExit("\n".join(errors))
     print(f"Validated {len(records)} artwork review records: four passes, current hashes and rights approvals.")
 
 if __name__=="__main__": main()
