@@ -236,3 +236,15 @@ When rainwater gradually crosses pavement or another open surface, the progressi
 - Do not show the receiving plant or object changing until water visibly arrives and interacts with it.
 
 A technically rendered water effect fails creative QA if a viewer cannot distinguish the intended gradual surface flow from random marks or unrelated puddles.
+
+## Pre-animation shot reference images (mandatory)
+
+Before animating an episode, generate one visual reference image for every storyboard shot (or one per scene only when several shots share the same composition). Each prompt must use the episode premise, shot action, camera/framing, transition context, channel visual direction, and continuity constraints. References are planning guides: they do not replace the storyboard, approved character/environment assets, animation, or creative QA. Review the complete reference board for story readability, composition, visual continuity, and channel identity before animation begins. Do not blindly treat independently generated images as consistent character models.
+
+### $0 reference-image provider
+
+The repository may use the Pollinations Classic anonymous image endpoint as an optional free reference provider, subject to its published limits at the time of use. The current documented route allows one image per 45 seconds per IP and scales output within a 768×768 image area. Request portrait 432×768 references, pace requests at least 47 seconds apart, and keep a manifest of prompts, shot IDs, filenames, provider, and generation time. The generated references belong in a workflow artifact, not source control.
+
+No API key, paid credit, subscription, GPU, or local installation may be required. Never call authenticated or paid model routes, never fall back to a paid provider, and never buy or top up credits. If the anonymous route is unavailable, rate-limited beyond bounded retries, changes its terms, or returns non-image content, fail the stage clearly and preserve the story for retry. Check current provider documentation before depending on this route; free limits and availability can change.
+
+A generated reference is not a final production asset and is not evidence of animation quality. The reference-generation stage must complete before shot animation starts. Review images at phone size; reject generic, incoherent, duplicate, or continuity-breaking references and revise prompts before animation.
