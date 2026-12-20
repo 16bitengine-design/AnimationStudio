@@ -204,7 +204,7 @@
     },
     "duration_seconds": {
       "type": "number",
-      "minimum": 30,
+      "minimum": 45,
       "maximum": 60
     },
     "causal_chains": {
