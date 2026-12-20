@@ -9,7 +9,7 @@ on:
       - "schemas/**"
       - "scripts/**"
       - "tests/**"
-      - "research/sources.json"
+      - "research/**"
       - "SKILL.md"
       - ".claude/skills/animationstudio/SKILL.md"
       - ".github/workflows/validate.yml"
@@ -20,7 +20,7 @@ on:
       - "schemas/**"
       - "scripts/**"
       - "tests/**"
-      - "research/sources.json"
+      - "research/**"
       - ".github/workflows/validate.yml"
   schedule:
     - cron: "0 3 */3 * *"
