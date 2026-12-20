@@ -324,3 +324,12 @@ Every final episode must use a deliberate, authored visual-art pipeline:
 - **$0 constraint remains absolute.** Prefer original artwork created with genuinely free, verified tooling and free GitHub-hosted processing. If a richer asset workflow cannot be delivered within the verified free limits, report the blocker and propose a smaller compliant approach; never quietly call a paid API or consume paid credits.
 
 A visual improvement that is accepted for one episode becomes a reusable studio-level component, asset rule, validation check, or production standard where applicable. Keep this canonical specification and the Claude skill mirror synchronized in the same change set.
+
+## Shared layered 2.5D compositor and storyboard-driven timing
+
+The shared video engine must compose each scene from explicit depth planes (background, far environment, middle ground, hero subjects, foreground, and atmosphere/effects). Each plane may receive its own controlled parallax, camera drift, scale, lighting, and motion treatment. Keep the compositor generic and reusable across all five channels; creative assets, palettes, and shot direction remain episode-specific.
+
+The episode storyboard JSON is the source of truth for shot order, start/end times, and total duration. The Remotion composition duration and active-shot selection must derive from that data rather than duplicate hard-coded timing constants. Every storyboard shot must map to a rendered scene segment; the timeline must cover the full duration without gaps or overlaps. Add automated type-checking and timeline validation before rendering.
+
+A layered compositor is infrastructure, not a visual-quality shortcut. It does not make primitive vector artwork premium by itself. Each depth plane must contain approved, story-relevant artwork with coherent continuity and material detail. Do not treat an image reference as a production asset unless the renderer actually consumes it. If the $0 artwork route produces irrelevant, corrupt, undersized, or repeated images, block the asset stage and report the limitation; do not silently fall back to crude geometric substitutes.
+
