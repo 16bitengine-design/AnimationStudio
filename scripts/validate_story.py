@@ -20,7 +20,7 @@ def validate_story(story: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(story, dict):
         return ["Story plan must be a JSON object."]
-    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains"}
+    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible"}
     missing = sorted(required - set(story))
     if missing:
         errors.append("Missing fields: " + ", ".join(missing))
@@ -33,6 +33,16 @@ def validate_story(story: dict) -> list[str]:
         errors.append("topic_id must contain at least 3 characters.")
     if not isinstance(story["logline"], str) or not 20 <= len(story["logline"]) <= 240:
         errors.append("logline must be 20–240 characters.")
+
+    visual_bible = story["visual_bible"]
+    visual_fields = ("art_direction", "environment", "palette", "lighting", "materials", "hero_subjects", "continuity_anchors")
+    if not isinstance(visual_bible, dict):
+        errors.append("visual_bible must be an object describing the episode's visual identity.")
+    else:
+        for field in visual_fields:
+            value = visual_bible.get(field)
+            if not isinstance(value, str) or len(value.strip()) < 20:
+                errors.append(f"visual_bible.{field} must contain at least 20 characters.")
 
     beats = story["beats"]
     if not isinstance(beats, list) or len(beats) != 5:
@@ -75,6 +85,9 @@ def validate_story(story: dict) -> list[str]:
             duration = shots[-1]["end_seconds"]
             if not 45 <= duration <= 60:
                 errors.append(f"Total story duration must be 45–60 seconds; found {duration:g}s.")
+            declared_duration = story.get("duration_seconds")
+            if declared_duration is not None and (not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001):
+                errors.append("duration_seconds must match the final shot end timestamp.")
 
     causal_chains = story["causal_chains"]
     if not isinstance(causal_chains, list) or not causal_chains:
