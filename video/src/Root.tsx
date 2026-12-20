@@ -16,7 +16,7 @@ export const Root: React.FC = () => (
     <Composition
       id="PaperBoatDetour"
       component={PaperBoatEpisode}
-      durationInFrames={1080}
+      durationInFrames={1440}
       fps={30}
       width={1080}
       height={1920}
