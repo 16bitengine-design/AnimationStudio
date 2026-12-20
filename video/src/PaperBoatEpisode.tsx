@@ -73,6 +73,7 @@ const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
   </g>
 );
 
+const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[850,1120,1.32],[850,1150,1.5],[620,1340,1.28],[390,1500,1.55],[390,1500,1.8],[390,1500,1.55],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
 const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,frame}) => {
   const p=smooth(local,0,89);
   const boatX=[170,280,430,520,650,790,850,850,850,850,850,850][shot];
@@ -83,11 +84,12 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
   const plantGrowth=shot>=10?smooth(local,0,89):shot===9?smooth(local,55,89)*.18:0;
   return (
     <g>
+      <g transform={cameraForShot(shot)}>
       <Street frame={frame}/>
       <Gutter frame={frame} flow={waterFlow}/>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
-      {shot>=6 && shot<=8 && <path d={`M800 1160 Q730 1220 650 1280 T460 1370`} stroke={palette.water} strokeWidth={13+10*p} strokeLinecap="round" fill="none" strokeDasharray="30 18" strokeDashoffset={-frame*3}/>}
+      {shot>=6 && <g><path d="M850 1140 C835 1215 790 1260 730 1305 S625 1370 560 1415 S450 1460 390 1500" stroke="#183B48" strokeWidth="42" strokeLinecap="round" fill="none"/><path d="M850 1140 C835 1215 790 1260 730 1305 S625 1370 560 1415 S450 1460 390 1500" stroke={palette.water} strokeWidth={shot>=8?22:16} strokeLinecap="round" fill="none" strokeDasharray="34 18" strokeDashoffset={-frame*4}/><path d="M850 1140 C835 1215 790 1260 730 1305 S625 1370 560 1415 S450 1460 390 1500" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" fill="none" strokeDasharray="5 28" strokeDashoffset={frame*5}/></g>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-8*p:0}/></g>
       {shot>=7 && <g>
         <path d="M0 1480 Q200 1430 360 1450 T650 1420" fill="none" stroke="#4A6D73" strokeWidth="18" opacity=".8"/>
@@ -100,6 +102,7 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {shot>=9 && <g opacity={smooth(local,10,70)}><ellipse cx="390" cy="1515" rx={30+55*p} ry={8+7*p} fill="#4D9DA0" opacity=".8"/></g>}
       {shot>=10 && <g opacity={plantGrowth}><circle cx="396" cy="1385" r="34" fill="#F3C9D8" opacity=".18"/><circle cx="396" cy="1385" r="10" fill="#F5D77C"/></g>}
       <rect x="0" y="0" width="1080" height="1920" fill="url(#vignette)" opacity=".32"/>
+      </g>
     </g>
   );
 };
