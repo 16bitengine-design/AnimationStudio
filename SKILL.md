@@ -34,7 +34,7 @@ Each world must have its own topic library, exclusions, creative rules, episode 
 
 ## Episode format and creative quality
 
-Default target: short-form, wordless visual storytelling for YouTube Shorts, approximately 30–45 seconds, vertical 9:16. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
+Required duration: every episode must run between 30 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; 36 seconds is an example, not a fixed target. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
 
 Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
 
@@ -71,7 +71,7 @@ For each selected topic, track these stages explicitly:
 
 An episode is deliverable only when all applicable checks pass:
 
-- Correct 9:16 output, target duration, playable container, valid streams, expected frame rate/resolution, and non-zero file size.
+- Correct 9:16 output and a duration of 30–60 seconds inclusive, playable container, valid streams, expected frame rate/resolution, and non-zero file size. Storyboard timestamps and final encoded duration must agree within the documented frame-rounding tolerance.
 - No black/blank/corrupt frames, missing assets, unintended freezes, abrupt audio defects, clipping, or audio/video sync errors.
 - A real audio stream is present and non-silent; scene-specific effects and ambience are audible at the intended moments. A video with no sound effects when the story requires them fails creative QA even if it technically contains an audio stream.
 - Audio timing is checked against visible actions (impacts, movement, environmental changes, and emotional payoff); no generic soundtrack may substitute for meaningful sound design.
@@ -239,7 +239,7 @@ A technically rendered water effect fails creative QA if a viewer cannot disting
 
 ## Pre-animation shot reference images (mandatory)
 
-Before animating an episode, generate one visual reference image for every storyboard shot (or one per scene only when several shots share the same composition). Each prompt must use the episode premise, shot action, camera/framing, transition context, channel visual direction, and continuity constraints. References are planning guides: they do not replace the storyboard, approved character/environment assets, animation, or creative QA. Review the complete reference board for story readability, composition, visual continuity, and channel identity before animation begins. Do not blindly treat independently generated images as consistent character models.
+Before animating an episode, generate one visual reference image for every storyboard shot (or one per scene only when several shots share the same composition). Every shot must carry explicit start and end timestamps on the episode timeline; its reference image represents that shot's intended visual moment. Each prompt must use the episode premise, shot action, camera/framing, transition context, channel visual direction, and continuity constraints. References are planning guides: they do not replace the storyboard, approved character/environment assets, animation, or creative QA. Review the complete reference board for story readability, composition, visual continuity, and channel identity before animation begins. Do not blindly treat independently generated images as consistent character models.
 
 ### $0 reference-image provider
 
