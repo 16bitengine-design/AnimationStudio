@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {EngineSmokeTest} from './EngineSmokeTest';
 import {PaperBoatEpisode} from './PaperBoatEpisode';
+import paperBoatStory from '../../episodes/consequence-engine/the-paper-boat-detour-01/story.json';
 
 export const Root: React.FC = () => (
   <>
@@ -16,7 +17,7 @@ export const Root: React.FC = () => (
     <Composition
       id="PaperBoatDetour"
       component={PaperBoatEpisode}
-      durationInFrames={1440}
+      durationInFrames={paperBoatStory.duration_seconds * 30}
       fps={30}
       width={1080}
       height={1920}
