@@ -57,8 +57,12 @@ def validate_manifest(data: dict) -> list[str]:
         if channel in seen:
             errors.append(f"Episode {index}: daily package must not contain duplicate channel assignments.")
         seen.add(channel)
-        if episode.get("status") != "ready" or episode.get("quality_gate") != "passed":
-            errors.append(f"Episode {index}: episode must be ready and have a passed quality gate.")
+        if episode.get("status") != "ready":
+            errors.append(f"Episode {index}: episode must be marked ready.")
+        if episode.get("technical_qa") != "passed":
+            errors.append(f"Episode {index}: technical QA must pass.")
+        if episode.get("creative_qa") != "passed":
+            errors.append(f"Episode {index}: creative QA must pass.")
         title = episode.get("title", "")
         description = episode.get("description", "")
         hashtags = episode.get("hashtags", [])
