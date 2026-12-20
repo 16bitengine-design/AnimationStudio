@@ -55,6 +55,8 @@ jobs:
         run: python scripts/validate_inspection_pilots.py
       - name: Validate inspection pilot metadata and thumbnail briefs
         run: python scripts/validate_inspection_pilot_metadata.py
+      - name: Validate inspection pilot artwork briefs
+        run: python scripts/validate_inspection_pilot_artwork_briefs.py
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Report production-ready topic reserves
