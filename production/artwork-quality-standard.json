@@ -1,0 +1,72 @@
+{
+  "version": "1.0.0",
+  "standard_id": "animationstudio-crisp-cinematic-artwork",
+  "status": "mandatory_for_all_channels",
+  "budget_usd": 0,
+  "delivery_format": {
+    "aspect_ratio": "9:16",
+    "minimum_final_pixels": {
+      "width": 1080,
+      "height": 1920
+    },
+    "color_mode": "RGB",
+    "format": "JPEG",
+    "quality": 94,
+    "no_visible_upscaling_artifacts": true
+  },
+  "creative_rules": [
+    "Every frame must depict the exact storyboard action, not merely its mood or setting.",
+    "Named story-critical objects must be recognisable and correctly shaped; never substitute generic props.",
+    "The main action must read instantly on a phone screen at normal viewing size.",
+    "Use one dominant focal action, clear silhouette separation, readable foreground/midground/background depth and deliberate negative space.",
+    "Keep faces, hands, important mechanisms and story-critical objects unobstructed and inside safe frame margins.",
+    "Use detailed, believable materials, clean edges, controlled texture and intentional lighting; avoid muddy detail, noisy surfaces, accidental blur and oversharpening halos.",
+    "Use strong but natural contrast and a controlled palette; preserve highlight and shadow detail without crushed blacks or clipped highlights.",
+    "Avoid malformed anatomy, extra or fused fingers/limbs, duplicated objects, impossible joints, broken perspective, melted geometry, floating parts and physically impossible contact.",
+    "No text, pseudo-writing, captions, logos, watermarks, borders, panels, collage, UI or decorative typography in scene artwork.",
+    "Keep character identity, clothing, proportions, prop design, geography, lighting direction, weather and palette consistent across shots in the same episode.",
+    "Vary shot scale and camera angle to serve the action; do not repeat the same composition ten times.",
+    "Do not add attractive but story-irrelevant details that compete with the main action."
+  ],
+  "channel_rules": {
+    "consequence-engine": "Make cause-and-effect physically legible: contact points, direction of force, mechanism movement and resulting consequence must be visible.",
+    "feelings-have-physics": "Use expressive but restrained storybook imagery; emotional metaphors must visibly change scale, space, gravity, weather or movement while the protagonist remains emotionally readable.",
+    "civilizations-of-the-impossible": "Establish monumental scale and coherent world physics; architecture, light bands, terrain and machinery must show how the civilisation functions.",
+    "living-blueprint": "Show mechanically plausible assembly and transformation; parts must connect, align, lock and bear load in a readable sequence.",
+    "the-unseen-connection": "Control information and suspense; clues must be visible but not over-explained, and the reveal must be visually understandable."
+  },
+  "technical_checks": [
+    "Decode the image successfully and verify exact 1080x1920 final dimensions.",
+    "Verify RGB mode, non-zero file size and a valid SHA-256 digest.",
+    "Inspect at 100 percent for compression blocks, jagged edges, banding, halos, smearing and generated-image defects.",
+    "Inspect at phone display size to confirm the primary action and story-critical objects remain readable.",
+    "Check continuity against the approved episode anchor and adjacent shots."
+  ],
+  "human_review": {
+    "score_scale": "1_to_5",
+    "criteria": [
+      "story_action_clarity",
+      "object_accuracy",
+      "detail_and_edge_quality",
+      "lighting_and_color",
+      "composition_and_phone_readability",
+      "anatomy_and_physical_coherence",
+      "continuity"
+    ],
+    "minimum_each_score": 4,
+    "reject_if_any_critical_defect": true,
+    "critical_defects": [
+      "wrong_or_missing_story_object",
+      "action_not_visible",
+      "malformed_subject_or_mechanism",
+      "unreadable_phone_scale",
+      "continuity_break",
+      "visible_generation_artifact",
+      "text_or_watermark"
+    ],
+    "reviewer_approval_required": true,
+    "rights_approval_is_separate": true
+  },
+  "upscaling_policy": "Upscaling to 1080x1920 does not create missing detail. Record source dimensions honestly; reject soft or visibly interpolated results. Prefer native high-resolution generation when supported within the verified free quota.",
+  "release_gate": "No image may be integrated into Remotion until all technical checks pass, every human-review criterion scores at least 4/5, no critical defect remains, continuity is approved, and rights review is separately complete."
+}
