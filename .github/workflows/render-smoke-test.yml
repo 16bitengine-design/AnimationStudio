@@ -56,9 +56,9 @@ jobs:
         id: production_artwork_gate
         continue-on-error: true
         run: |
-          python scripts/validate_production_artwork.py \\
-            --story episodes/consequence-engine/the-paper-boat-detour-01/story.json \\
-            --manifest episodes/consequence-engine/the-paper-boat-detour-01/artwork-manifest.json \\
+          python scripts/validate_production_artwork.py \
+            --story episodes/consequence-engine/the-paper-boat-detour-01/story.json \
+            --manifest episodes/consequence-engine/the-paper-boat-detour-01/artwork-manifest.json \
             --renderer video/src/PaperBoatEpisode.tsx
 
       - name: Generate original episode sound effects
