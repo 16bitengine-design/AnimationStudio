@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Require every storyboard shot to use approved artwork in the final renderer."""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list[str]:
+    story = json.loads(story_path.read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    renderer = renderer_path.read_text(encoding="utf-8")
+    shots = story.get("shots", [])
+    artwork = manifest.get("production_artwork", [])
+    errors: list[str] = []
+
+    if not isinstance(artwork, list) or len(artwork) != len(shots):
+        errors.append(
+            "Production artwork must contain exactly one renderer-consumed asset entry "
+            "for every storyboard shot; reference-only images do not qualify."
+        )
+        return errors
+
+    expected_ids = [shot.get("shot_id") for shot in shots]
+    actual_ids = [item.get("shot_id") for item in artwork if isinstance(item, dict)]
+    if actual_ids != expected_ids:
+        errors.append("Production artwork entries must match every storyboard shot in exact order.")
+
+    seen_files: set[str] = set()
+    for item in artwork:
+        if not isinstance(item, dict):
+            errors.append("Every production artwork entry must be an object.")
+            continue
+        shot_id = str(item.get("shot_id", "unknown"))
+        filename = item.get("file")
+        asset_path = item.get("renderer_asset_path")
+        if not isinstance(filename, str) or not filename:
+            errors.append(f"{shot_id}: production artwork is missing its file.")
+        elif filename in seen_files:
+            errors.append(f"{shot_id}: production artwork file is reused; provide shot-specific artwork.")
+        else:
+            seen_files.add(filename)
+            if not (manifest_path.parent / filename).is_file():
+                errors.append(f"{shot_id}: production artwork file does not exist: {filename}.")
+        if item.get("consumed_by_renderer") is not True:
+            errors.append(f"{shot_id}: artwork is not confirmed as consumed by the final renderer.")
+        if not isinstance(asset_path, str) or not asset_path.strip():
+            errors.append(f"{shot_id}: renderer_asset_path is required.")
+        else:
+            escaped = re.escape(asset_path)
+            if not re.search(r"staticFile\\(['\"]" + escaped + r"['\"]\\)", renderer):
+                errors.append(
+                    f"{shot_id}: renderer source does not load {asset_path!r} through staticFile()."
+                )
+
+    if manifest.get("production_artwork_status") != "approved_and_integrated":
+        errors.append("Production artwork status must be approved_and_integrated before rendering.")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--story", required=True, type=Path)
+    parser.add_argument("--manifest", required=True, type=Path)
+    parser.add_argument("--renderer", required=True, type=Path)
+    args = parser.parse_args()
+    try:
+        errors = validate(args.story, args.manifest, args.renderer)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"PRODUCTION ARTWORK VALIDATION ERROR: {exc}", file=sys.stderr)
+        return 2
+    if errors:
+        print("Production artwork gate blocked rendering:")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+    print("Production artwork gate passed: all storyboard shots use integrated artwork.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
