@@ -14,6 +14,7 @@ import sys
 import zipfile
 
 from PIL import Image
+from scripts.validate_artwork_review import validate as validate_artwork_review
 from datetime import datetime
 from pathlib import Path
 
@@ -111,6 +112,25 @@ def validate_manifest(data: dict) -> list[str]:
             errors.append(f"Episode {index}: technical QA must pass.")
         if episode.get("creative_qa") != "passed":
             errors.append(f"Episode {index}: creative QA must pass.")
+        review_path_value = episode.get("artwork_review_file")
+        try:
+            review_path = safe_repo_file(review_path_value, f"Episode {index} artwork_review_file")
+            review_data = json.loads(review_path.read_text(encoding="utf-8"))
+            reviews = review_data.get("reviews") if isinstance(review_data, dict) else None
+            if not isinstance(reviews, list) or len(reviews) != 10:
+                errors.append(f"Episode {index}: exactly ten individually approved artwork review records are required.")
+            else:
+                expected_shots = {f"{shot:02d}" for shot in range(1, 11)}
+                seen_shots = set()
+                for review in reviews:
+                    errors.extend(f"Episode {index} artwork: {message}" for message in validate_artwork_review(review, ROOT))
+                    if review.get("channel") != channel:
+                        errors.append(f"Episode {index}: artwork review channel does not match target channel.")
+                    seen_shots.add(str(review.get("shot_id", "")).zfill(2))
+                if seen_shots != expected_shots:
+                    errors.append(f"Episode {index}: artwork reviews must cover shots 01 through 10 exactly.")
+        except (ValueError, OSError, json.JSONDecodeError, TypeError) as exc:
+            errors.append(f"Episode {index}: artwork review gate failed: {exc}")
         title = episode.get("title", "")
         description = episode.get("description", "")
         hashtags = episode.get("hashtags", [])
