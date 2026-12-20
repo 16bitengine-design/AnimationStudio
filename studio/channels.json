@@ -91,8 +91,8 @@
     "local_machine_ram_gb": 4,
     "shorts_format": "9:16",
     "target_duration_seconds": [
-      30,
-      45
+      45,
+      60
     ],
     "wordless_storytelling": true,
     "automatic_publication": false,
