@@ -41,6 +41,7 @@ def build_prompt(story: dict, shot: dict) -> str:
         "intentional lighting, coherent spatial layout, rich visual detail. "
         "This is an original visual concept; do not imitate a named artist or existing franchise. "
         f"Story premise: {story.get('logline', '')}. "
+        f"Shot timeline: {shot.get('start_seconds', '?')}s to {shot.get('end_seconds', '?')}s. "
         f"Shot action: {shot.get('visual_action', '')}. "
         f"Camera and framing: {shot.get('camera', 'cinematic composition')}. "
         f"Transition context: {shot.get('transition', '')}. "
@@ -118,6 +119,8 @@ def generate(story_path: Path, output_dir: Path) -> dict:
         (output_dir / filename).write_bytes(data)
         manifest["references"].append({
             "shot_id": shot_id,
+            "start_seconds": shot.get("start_seconds"),
+            "end_seconds": shot.get("end_seconds"),
             "file": filename,
             "content_type": content_type,
             "prompt": prompt,
