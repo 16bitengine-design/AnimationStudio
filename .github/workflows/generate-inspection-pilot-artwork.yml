@@ -1,0 +1,47 @@
+name: Generate inspection pilot artwork (review only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Number of shot images to generate (1–50)
+        required: true
+        default: "5"
+        type: choice
+        options: ["1", "5", "10", "25", "50"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: animationstudio-pilot-artwork-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install image processing dependency
+        run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+
+      - name: Generate review-only artwork
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python scripts/generate_inspection_pilot_artwork.py \
+            --limit "${{ inputs.limit }}" \
+            --output artwork-review
+
+      - name: Upload generated artwork and review manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animationstudio-pilot-artwork-review
+          path: artwork-review/
+          if-no-files-found: warn
+          retention-days: 14
