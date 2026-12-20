@@ -146,6 +146,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("artwork-review"))
     parser.add_argument("--limit", type=int, default=50, help="Maximum number of new images to generate.")
     parser.add_argument("--resume-existing", action="store_true", help="Resume from artwork-review/review-manifest.json.")
+    parser.add_argument("--channel", choices=["consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection"], help="Generate artwork for one episode/channel only.")
+    parser.add_argument("--replace-channel", action="store_true", help="Replace existing review images for the selected channel; the downloaded prior artifact remains unchanged.")
     parser.add_argument("--seed", type=int, default=24122026)
     args = parser.parse_args()
 
@@ -162,6 +164,9 @@ def main() -> int:
     if not 1 <= args.limit <= 50:
         print("--limit must be between 1 and 50.", file=sys.stderr)
         return 2
+    if args.replace_channel and not args.channel:
+        print("--replace-channel requires --channel.", file=sys.stderr)
+        return 2
 
     # Load and verify a prior review batch when resuming. Existing assets remain
     # unapproved; this only avoids paying to regenerate already-created images.
@@ -176,6 +181,19 @@ def main() -> int:
             print("Existing review manifest is not compatible with this generator.", file=sys.stderr)
             return 2
         existing_assets = prior["assets"]
+        if args.replace_channel:
+            retained = []
+            for item in existing_assets:
+                if isinstance(item, dict) and str(item.get("channel", "")) == args.channel:
+                    old_path = (args.output / Path(str(item.get("file", "")))).resolve()
+                    if args.output.resolve() not in old_path.parents:
+                        print("Unsafe path in prior review manifest.", file=sys.stderr)
+                        return 2
+                    if old_path.is_file():
+                        old_path.unlink()
+                else:
+                    retained.append(item)
+            existing_assets = retained
         for item in existing_assets:
             if not isinstance(item, dict):
                 print("Existing review manifest contains an invalid asset entry.", file=sys.stderr)
@@ -200,6 +218,8 @@ def main() -> int:
     existing_ids = {(str(item.get("channel")), str(item.get("shot_id")).zfill(2)) for item in existing_assets}
     by_channel: dict[str, list[dict]] = {}
     for shot in shots:
+        if args.channel and str(shot["channel"]) != args.channel:
+            continue
         key = (str(shot["channel"]), str(shot["shot_id"]).zfill(2))
         if key not in existing_ids:
             by_channel.setdefault(str(shot["channel"]), []).append(shot)
