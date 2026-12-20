@@ -140,6 +140,9 @@ def generate(story_path: Path, output_dir: Path) -> dict:
         "image_size_requested": "432x768 (within provider's 768x768 area limit)",
         "free_tier_note": "One image per 45 seconds per IP; availability and limits may change.",
         "identity_consistency_note": "The provider request is text-only; visual-bible descriptions improve consistency but do not guarantee identical characters or props.",
+        "asset_role": "reference_only",
+        "production_artwork_status": "not_implemented",
+        "production_artwork": [],
         "references": [],
     }
     last_request = None
