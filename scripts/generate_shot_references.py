@@ -73,7 +73,7 @@ def build_prompt(story: dict, shot: dict) -> str:
         f"STORY CONTEXT: {_text(story.get('logline'))}. "
         f"THIS EXACT MOMENT: {start} to {end} seconds. "
         "COMPOSITION: " + _text(shot.get("composition"), _text(shot.get("camera"), "Cinematic composition")) + ". "
-        "CAMERA: " + _text(shot.get("camera")) + ". "
+        "CAMERA: " + _text(shot.get("camera")) + ". " + "TRANSITION CONTEXT: " + _text(shot.get("transition")) + ". "
         "MOTION MOMENT: depict a clear readable instant from the action, with believable weight, "
         "gesture, surface response and environmental interaction. "
         "CONTINUITY FOR THIS SHOT: " + continuity + ". "
