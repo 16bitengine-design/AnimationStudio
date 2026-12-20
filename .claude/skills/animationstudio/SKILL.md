@@ -42,6 +42,20 @@ Required duration: every episode must run between 45 and 60 seconds inclusive, i
 
 Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
 
+## Mandatory artwork quality standard
+
+The machine-readable source of truth is `production/artwork-quality-standard.json`. It applies to every channel, every episode and every shot. Channel-specific rules must be followed in addition to the shared standard.
+
+- Artwork must be crisp and detailed at full-screen phone size, with clean edges, controlled texture, natural contrast, intentional lighting and one immediately readable focal action.
+- Story-critical objects must be recognisable and accurately depicted. A beautiful establishing image that omits the storyboard's named object or action fails.
+- Reject malformed anatomy, broken perspective, impossible mechanisms, fused or duplicated objects, smeared detail, compression artifacts, banding, halos, pseudo-text, watermarks and distracting clutter.
+- Maintain exact character, clothing, prop, location, weather, lighting and palette continuity within each episode. Vary framing only when it helps tell the action.
+- Final images must decode correctly and be at least 1080x1920 in RGB. Record original model output dimensions honestly: upscaling is not evidence of native detail and does not repair a soft source.
+- Human visual review is mandatory at both 100% zoom and normal phone display size. Score all seven criteria in the JSON standard from 1–5; every criterion must score at least 4, with zero critical defects.
+- Technical image checks, creative review and rights approval are separate gates. No asset is integrated into Remotion until all three pass.
+- Do not lower the quality threshold to meet a schedule or exhaust a free generation quota. Reject weak images and regenerate only within verified free limits.
+
+
 ## Topic discovery and library management
 
 Maintain a separate machine-readable topic library for each channel. Each record should include a stable internal ID, premise, hook, synopsis, intended visual payoff, originality notes, research/source notes where factual claims are involved, quality score, status, creation date, and duplicate-check result.
