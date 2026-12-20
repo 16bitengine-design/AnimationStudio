@@ -1,4 +1,3 @@
-import json
 import unittest
 
 from scripts.validate_pilot_render_contract import CHANNELS, validate
@@ -7,7 +6,7 @@ from scripts.validate_pilot_render_contract import CHANNELS, validate
 class PilotRenderContractTests(unittest.TestCase):
     def setUp(self):
         self.root = """const channels = [\n""" + "".join(f"  '{c}',\n" for c in sorted(CHANNELS)) + """];\n<Composition durationInFrames={1500} fps={30} width={1080} height={1920} />\nlength: 10"""
-        self.episode = "const shotDurationInSeconds = 5; const pilotDurationInFrames = 50 * 30;"
+        self.episode = "const shotFrames = 5 * fps; const pilotDurationInFrames = 50 * 30;"
         self.storyboards = {"pilots": [
             {"channel": c, "shots": [[f"{i:02d}", f"{(i-1)*5}-{i*5}", "visual", "purpose"] for i in range(1, 11)]}
             for c in sorted(CHANNELS)
