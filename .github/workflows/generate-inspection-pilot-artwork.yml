@@ -71,6 +71,13 @@ jobs:
             $REPLACE_ARGS \
             --output artwork-review
 
+      - name: Create unapproved four-pass review template
+        run: |
+          python scripts/create_artwork_review_template.py \
+            --channel "${{ inputs.channel }}" \
+            --manifest artwork-review/review-manifest.json \
+            --root .
+
       - name: Upload generated artwork and review manifest
         if: always()
         uses: actions/upload-artifact@v4
