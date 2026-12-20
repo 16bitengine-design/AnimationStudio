@@ -65,8 +65,30 @@
       "text_or_watermark"
     ],
     "reviewer_approval_required": true,
-    "rights_approval_is_separate": true
+    "rights_approval_is_separate": true,
+    "review_passes": [
+      {
+        "id": "pass_1_brief_compliance",
+        "purpose": "Compare image with exact storyboard shot; verify named objects, visible action, framing and intended meaning."
+      },
+      {
+        "id": "pass_2_visual_and_technical",
+        "purpose": "Inspect full resolution and phone size; check detail, edges, lighting, colour, anatomy, geometry, artifacts and technical format."
+      },
+      {
+        "id": "pass_3_continuity_and_episode_fit",
+        "purpose": "Compare with episode anchor and adjacent shots; verify character, props, geography, weather, lighting, palette, physical state and channel identity."
+      },
+      {
+        "id": "pass_4_post_repair_final_confirmation",
+        "purpose": "After any repair/regeneration, repeat all checks against the new file hash; confirm every score is at least 4/5 and no defect remains."
+      }
+    ],
+    "minimum_completed_passes": 4,
+    "review_record_required": true,
+    "review_each_new_file_hash": true,
+    "no_stage_advancement_until_all_passes": true
   },
   "upscaling_policy": "Upscaling to 1080x1920 does not create missing detail. Record source dimensions honestly; reject soft or visibly interpolated results. Prefer native high-resolution generation when supported within the verified free quota.",
-  "release_gate": "No image may be integrated into Remotion until all technical checks pass, every human-review criterion scores at least 4/5, no critical defect remains, continuity is approved, and rights review is separately complete."
+  "release_gate": "No image may be integrated into Remotion until technical checks pass, all four documented review passes are complete against the exact final file hash, every criterion scores at least 4/5 on the final pass, no critical defect remains, continuity is approved, and rights review is separately complete. Any repair or regeneration invalidates prior approvals for the changed file and restarts review."
 }
