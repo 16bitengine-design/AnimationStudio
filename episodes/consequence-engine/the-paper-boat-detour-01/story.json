@@ -203,5 +203,28 @@
     "materials": "Wet granular asphalt, worn rough stone, dark cast iron with fine rust, translucent shallow water with broken reflections, folded fibrous amber paper with visible creases and softened damp edges, damp earth, delicate veined leaves and soft flower petals.",
     "hero_subjects": "One small origami paper boat folded from warm amber paper, with a crisp triangular bow, visible folded side planes and a slightly softened damp lower edge; one tiny fragile seedling with a thin curved stem, two broad drooping leaves at the start and a closed flower bud that opens only at the end. Keep their silhouettes, scale and colours stable in every appearance.",
     "continuity_anchors": "The paper boat is always the same amber folded origami boat and never blocks or redirects the gutter. The seedling remains in the same pavement crack, begins visibly wilted, and only recovers after the soil around its roots becomes damp and time passes. Rain falls diagonally in a consistent direction. The street, drain and curb maintain the same material and geography. Boat movement and plant-side runoff are independent story threads."
-  }
+  },
+  "ambient_continuity": [
+    {
+      "element": "rainfall",
+      "required": true,
+      "coverage_shots": [
+        "shot-01",
+        "shot-02",
+        "shot-03",
+        "shot-04",
+        "shot-05",
+        "shot-06",
+        "shot-07",
+        "shot-08",
+        "shot-09",
+        "shot-10",
+        "shot-11",
+        "shot-12"
+      ],
+      "visual_behavior": "Rain remains visibly active from the opening frame through the final frame, including time-passing shots. Maintain a consistent diagonal fall direction and layered near, middle and far rain; never fade rain to zero between cuts.",
+      "audio_behavior": "A continuous low rain bed spans the full episode; shot-specific impacts and water details may rise above it but must not create silent gaps.",
+      "exceptions": []
+    }
+  ]
 }
