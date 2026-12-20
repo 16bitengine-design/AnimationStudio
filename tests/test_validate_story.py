@@ -32,6 +32,25 @@ def valid_story():
             for name, action, meaning in beats
         ],
         "shots": shots,
+        "causal_chains": [
+            {
+                "id": "runoff-to-plant",
+                "cause": "Rain falls on the sloping pavement over time.",
+                "visible_evidence": ["shot-01", "shot-02"],
+                "effect": "Runoff reaches the crack beside the plant.",
+                "effect_evidence": ["shot-03", "shot-04"],
+                "delayed_result": "The plant recovers after its roots receive water.",
+                "result_evidence": ["shot-05", "shot-06"],
+            },
+            {
+                "id": "boat-journey",
+                "cause": "The existing gutter current carries the boat.",
+                "visible_evidence": ["shot-01", "shot-02"],
+                "effect": "The boat settles beside the drain.",
+                "effect_evidence": ["shot-03", "shot-04"],
+                "independence_rule": "The boat does not cause runoff to reach the plant.",
+            },
+        ],
         "continuity": [
             {"element": "paper boat", "rule": "Keep the boat folded and blue in every shot."},
             {"element": "seedling", "rule": "The seedling remains beside the cracked pavement."},
@@ -69,6 +88,22 @@ class StoryValidationTests(unittest.TestCase):
         story = valid_story()
         story["continuity"] = []
         self.assertTrue(any("at least two persistent" in e for e in validate_story(story)))
+
+
+    def test_missing_causal_chain_fails(self):
+        story = valid_story()
+        story.pop("causal_chains")
+        self.assertTrue(any("Missing fields" in e and "causal_chains" in e for e in validate_story(story)))
+
+    def test_invalid_causal_shot_reference_fails(self):
+        story = valid_story()
+        story["causal_chains"][0]["effect_evidence"] = ["shot-99"]
+        self.assertTrue(any("effect_evidence" in e for e in validate_story(story)))
+
+    def test_independence_rule_is_required_to_be_clear_when_present(self):
+        story = valid_story()
+        story["causal_chains"][1]["independence_rule"] = "No."
+        self.assertTrue(any("independence_rule" in e for e in validate_story(story)))
 
     def test_too_few_shots_fails(self):
         story = valid_story()
