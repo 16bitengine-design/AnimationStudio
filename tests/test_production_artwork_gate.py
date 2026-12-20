@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
 from scripts.validate_production_artwork import validate
 
 
@@ -14,7 +16,7 @@ class ProductionArtworkGateTests(unittest.TestCase):
         if integrated:
             for index in range(2):
                 filename = f"shot-{index + 1:02d}.png"
-                (root / filename).write_bytes(b"art")
+                Image.new("RGB", (432, 768), (30 + index * 80, 60, 90)).save(root / filename)
                 artwork.append({
                     "shot_id": f"shot-{index + 1:02d}",
                     "file": filename,
