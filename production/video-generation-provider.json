@@ -37,6 +37,43 @@
       "terms_review": "Kaggle Terms of Use restrict services to own internal, personal, non-commercial use and prohibit use on behalf of or for the benefit of a third party.",
       "production_approved": false,
       "rejection_reason": "Kaggle's current Terms of Use make it unsuitable for AnimationStudio's public channel production where content may be monetized or otherwise used commercially. Do not use Kaggle compute for this pipeline. Technical quota is not a production authorization."
+    },
+    {
+      "id": "cloudflare-minimax-hailuo-2-3",
+      "platform": "Cloudflare AI third-party model catalog",
+      "model": "minimax/hailuo-2.3",
+      "capability": [
+        "image_to_video",
+        "text_to_video"
+      ],
+      "documented_price_usd_per_second": 0.047,
+      "production_approved": false,
+      "rejection_reason": "Official Cloudflare model documentation lists a $0.047/second default provider price; this is paid usage and violates the $0 budget."
+    },
+    {
+      "id": "cloudflare-xai-grok-imagine-video-1-5",
+      "platform": "Cloudflare AI third-party model catalog",
+      "model": "xai/grok-imagine-video-1.5-preview",
+      "capability": [
+        "image_to_video",
+        "text_to_video"
+      ],
+      "documented_price_usd_per_second": 0.08,
+      "production_approved": false,
+      "rejection_reason": "Official Cloudflare model documentation lists a $0.08/second default provider price; this is paid usage and violates the $0 budget."
+    },
+    {
+      "id": "cloudflare-pruna-p-video",
+      "platform": "Cloudflare AI third-party model catalog",
+      "model": "pruna/p-video",
+      "capability": [
+        "image_to_video",
+        "text_to_video",
+        "audio_conditioned_generation"
+      ],
+      "documented_price_usd_per_second": 0.02,
+      "production_approved": false,
+      "rejection_reason": "Official Cloudflare model documentation lists a $0.02/second default provider price; this is paid usage and violates the $0 budget."
     }
   ],
   "generation_enabled": false,
