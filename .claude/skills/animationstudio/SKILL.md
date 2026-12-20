@@ -2,7 +2,6 @@
 name: animationstudio
 description: Production rules and workflows for the AnimationStudio five-channel animation project. Use when researching, planning, creating, rendering, reviewing, testing, or maintaining any AnimationStudio episode or pipeline.
 ---
-
 # AnimationStudio — Production Skill
 
 **Repository:** 16bitengine-design/AnimationStudio  
@@ -187,6 +186,20 @@ Camera movement and scene animation must be designed, controlled, and rendered a
 - **Rendering architecture:** separate layers or render passes logically; use independent render processes only when technically useful and affordable. The rule requires independent control and compositing, not needless duplicate renders or extra cost.
 
 A scene fails visual QA if camera motion unintentionally changes the direction, speed, coverage, or apparent attachment of another animation layer. This rule applies to all five channels and every rendering approach.
+
+
+## Visible cause-and-effect and water-path design (mandatory)
+
+A story must show the physical evidence that connects each important cause to its consequence. A written claim or a boolean mute-test flag is not proof that a viewer can understand the action.
+
+- For every essential causal turn, storyboard the initiating action, visible contact or transfer, resulting change, and the shot(s) that make each leg legible.
+- When one object is meant to move or redirect another, show contact, deformation/pivot/displacement, and the changed position. Do not rely on two objects merely appearing near each other.
+- Water, smoke, light, energy, and other flowing effects must read as the intended material or phenomenon. A water route across open ground should look like shallow water spreading over a surface: irregular edges, changing width/depth, pooling, ripples, and local splashes. Avoid evenly spaced beads, a narrow uniform line, or a continuous outlined channel that resembles a hose or pipe unless an actual pipe is part of the story.
+- Show where a flow begins, what redirects it, the surface it travels across, and where it arrives. Use successive shots or moving surface details to establish continuity without drawing a permanent tube-like connector.
+- Keep a receiving object in its original state until the cause visibly reaches it; show the material interaction before showing the resulting change.
+- Automated validation may check that causal evidence is documented and linked to shots, but cannot certify audience comprehension. Human review must still ask whether the story is understandable with sound muted and without explanation.
+
+A technically valid render fails creative QA when a causal action is ambiguous, a flow reads as the wrong object, or the payoff appears before its cause.
 
 ## Skill and implementation stay in sync (mandatory)
 
