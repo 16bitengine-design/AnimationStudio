@@ -14,10 +14,14 @@ PASS_CHECKS = {
 SCORES = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
 
 def validate(record: dict, root: Path) -> list[str]:
+    if not isinstance(record, dict):
+        return ["review record must be an object"]
     errors=[]
     for field in ("channel","shot_id","file","sha256","passes","rights_review","final_status"):
         if field not in record: errors.append(f"missing required field: {field}")
     if errors: return errors
+    if not isinstance(record["file"], str) or not record["file"].strip():
+        return ["artwork file path must be a non-empty string"]
     path=(root / record["file"]).resolve()
     if root.resolve() not in path.parents or not path.is_file():
         return [f"artwork file missing or outside root: {record['file']}"]
@@ -29,6 +33,10 @@ def validate(record: dict, root: Path) -> list[str]:
         passes=[]
     seen=[]
     for item in passes:
+        if not isinstance(item, dict):
+            errors.append("review pass entry must be an object")
+            seen.append(None)
+            continue
         pid=item.get("pass_id")
         seen.append(pid)
         if pid not in PASS_IDS: errors.append(f"unknown review pass: {pid}")
