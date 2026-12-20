@@ -40,13 +40,25 @@ const Seedling:React.FC<{x:number;y:number;growth:number}> = ({x,y,growth}) => {
   </g>;
 };
 
-const Rain:React.FC<{frame:number}> = ({frame}) => <g fill="none" stroke="#B7DCE5" strokeWidth="3.5" strokeLinecap="round" opacity=".48">
-  {Array.from({length:150},(_,i)=>{
-    const x=(i*173+Math.floor(frame*3.8))%1240-80;
-    const y=(i*97+Math.floor(frame*18))%2040-60;
-    return <path key={i} d={`M${x} ${y} l22 58`}/>;
-  })}
-</g>;
+const Rain:React.FC<{frame:number}> = ({frame}) => {
+  // Three independently staggered depth layers maintain frame-wide coverage.
+  // Deterministic positions avoid flicker; continuous wraparound prevents dry bands.
+  const layers=[
+    {count:330,stepX:367,stepY:251,offset:0,length:52,width:2.4,opacity:.30,speedX:2.7,speedY:15},
+    {count:260,stepX:521,stepY:337,offset:419,length:68,width:3.2,opacity:.42,speedX:3.8,speedY:20},
+    {count:190,stepX:293,stepY:419,offset:877,length:82,width:4.1,opacity:.30,speedX:4.6,speedY:25},
+  ];
+  return <g fill="none" stroke="#C7E5EC" strokeLinecap="round">
+    {layers.map((layer,layerIndex)=><g key={layerIndex} strokeWidth={layer.width} opacity={layer.opacity}>
+      {Array.from({length:layer.count},(_,i)=>{
+        const x=(i*layer.stepX+layer.offset+Math.floor(frame*layer.speedX))%1240-80;
+        const y=(i*layer.stepY+layer.offset*1.7+Math.floor(frame*layer.speedY))%2040-60;
+        const sway=((i*13)%9)-4;
+        return <path key={i} d={`M${x} ${y} l${sway+18} ${layer.length}`}/>;
+      })}
+    </g>)}
+  </g>;
+};
 
 const Street:React.FC<{frame:number}> = ({frame}) => (
   <g>
