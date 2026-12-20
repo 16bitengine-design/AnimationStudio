@@ -1,6 +1,6 @@
 import hashlib, tempfile, unittest
 from pathlib import Path
-from scripts.validate_artwork_review import PASS_IDS, SCORES, validate
+from scripts.validate_artwork_review import PASS_CHECKS, PASS_IDS, SCORES, validate
 
 class ArtworkReviewTests(unittest.TestCase):
     def setUp(self):
@@ -11,7 +11,7 @@ class ArtworkReviewTests(unittest.TestCase):
         digest=hashlib.sha256(self.art.read_bytes()).hexdigest()
         self.record={"channel":"consequence-engine","shot_id":"01","file":"shot.jpg","sha256":digest,
           "passes":[{"pass_id":pid,"reviewer":"reviewer","reviewed_at_utc":"2026-12-20T10:00:00Z",
-          "file_sha256":digest,"checks":{"action":"pass","quality":"pass"},
+          "file_sha256":digest,"checks":{k:"pass" for k in PASS_CHECKS[pid]},
           "scores":{k:4 for k in SCORES},"critical_defects":[],"findings":"Inspected and confirmed."} for pid in PASS_IDS],
           "rights_review":{"reviewed":True,"commercial_use_approved":True,"licence_evidence":"reviewed licence record"},"final_status":"approved"}
     def tearDown(self): self.tmp.cleanup()
@@ -25,6 +25,9 @@ class ArtworkReviewTests(unittest.TestCase):
     def test_rights_are_separate_mandatory_gate(self):
         self.record["rights_review"]["commercial_use_approved"]=False
         self.assertTrue(any("rights approval" in e for e in validate(self.record,self.root)))
+    def test_incomplete_checklist_blocks(self):
+        self.record["passes"][0]["checks"]={"storyboard_action_visible":"pass"}
+        self.assertTrue(any("required checklist" in e for e in validate(self.record,self.root)))
     def test_low_score_blocks(self):
         self.record["passes"][0]["scores"][SCORES[0]]=3
         self.assertTrue(any("seven quality scores" in e for e in validate(self.record,self.root)))
