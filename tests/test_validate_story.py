@@ -31,7 +31,7 @@ def valid_story():
             {"name": name, "visual_action": action, "audience_understands": meaning}
             for name, action, meaning in beats
         ],
-        "shots": shots,
+        "visual_bible": {\n            "art_direction": "Painterly dimensional 2D with tactile cinematic detail.",\n            "environment": "A rainy street corner with textured pavement and a visible drain.",\n            "palette": "Deep teal, slate grey, amber paper and muted moss green.",\n            "lighting": "Soft overcast skylight with reflective highlights and shadows.",\n            "materials": "Fibrous folded paper, rough stone, wet asphalt and damp soil.",\n            "hero_subjects": "A folded amber boat and a small drooping seedling.",\n            "continuity_anchors": "The boat stays amber and the seedling stays in its pavement crack.",\n        },\n        "shots": shots,
         "causal_chains": [
             {
                 "id": "runoff-to-plant",
@@ -66,7 +66,7 @@ class StoryValidationTests(unittest.TestCase):
     def test_valid_wordless_story_passes(self):
         self.assertEqual(validate_story(valid_story()), [])
 
-    def test_wrong_beat_order_fails(self):
+    def test_missing_visual_bible_fails(self):\n        story = valid_story()\n        story.pop("visual_bible")\n        self.assertTrue(any("visual_bible" in e for e in validate_story(story)))\n\n    def test_incomplete_visual_bible_fails(self):\n        story = valid_story()\n        story["visual_bible"]["lighting"] = "dim"\n        self.assertTrue(any("visual_bible.lighting" in e for e in validate_story(story)))\n\n    def test_wrong_beat_order_fails(self):
         story = valid_story()
         story["beats"][3]["name"] = "payoff"
         self.assertTrue(any("beats must follow" in e for e in validate_story(story)))
