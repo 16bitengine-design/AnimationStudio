@@ -1,3 +1,8 @@
+---
+name: animationstudio
+description: Production skill and mandatory standards for the AnimationStudio project.
+---
+
 # AnimationStudio — Production Skill
 
 **Repository:** 16bitengine-design/AnimationStudio  
