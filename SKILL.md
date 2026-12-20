@@ -144,3 +144,24 @@ Before storyboarding, create a visual-direction record containing: selected rend
 Do not promise photorealistic or high-end 3D production unless the actual asset and rendering pipeline can deliver it within the verified $0 constraints. When a desired treatment is not feasible, state the limitation and select the strongest honest alternative; never silently downgrade to crude placeholder shapes or a static slideshow.
 
 Creative QA must check that the episode visibly belongs to its assigned channel, that its chosen style is consistently executed, and that style supports story comprehension. A technically successful render with the wrong visual language or weak storytelling fails creative QA. Do not begin the other four demo episodes until the first demonstration episode has passed the user's story-clarity and audiovisual-quality review.
+
+## Nature and natural-law inspiration
+
+Nature and the physical world are major optional sources of original concepts. Do not force every episode to use them, but actively explore them during topic discovery and story development. Inspiration may come from:
+
+- **Physics:** gravity, inertia, momentum, friction, pressure, buoyancy, surface tension, sound, light, heat transfer, magnetism, erosion, waves, and orbital motion.
+- **Biology and ecology:** pollination, seed dispersal, camouflage, mimicry, symbiosis, decomposition, regeneration, migration, food webs, adaptation, and cooperation.
+- **Earth and weather systems:** rivers, watersheds, rain, wind, tides, glaciers, volcanoes, rock cycles, and the movement of soil and sediment.
+- **Patterns in nature:** branching networks, spirals, fractals, cellular growth, flocking, swarms, feedback loops, and self-organisation.
+- **Natural strategies:** how organisms conserve energy, solve environmental problems, communicate, protect themselves, and use their surroundings.
+
+Translate a natural principle into a visual premise, a chain of actions, a character dilemma, an unusual environment, or a surprising payoff. The result must still be an original story belonging to its assigned channel; avoid turning the channels into generic educational explainers or nature-documentary clones.
+
+When an episode relies on a real natural law or biological process:
+1. Identify the exact principle being borrowed and distinguish it from the fictional extrapolation.
+2. Verify important factual claims against reputable primary or authoritative sources (for example, scientific institutions, peer-reviewed research, universities, or recognised natural-history organisations).
+3. Record source URLs, access dates, and the specific claim each source supports in the research record.
+4. Preserve the principle accurately where it matters to the story. If the story deliberately bends a law, make the speculative change internally consistent and do not present it as real science.
+5. Use the principle to strengthen the visual storytelling: viewers should be able to understand what is happening from the visible action and its consequences, without needing an explanatory lecture.
+
+Topic scoring should reward a fresh and visually legible use of nature or natural law when it genuinely improves the idea, but should not penalise concepts that have no natural-science inspiration. Scientific accuracy, originality, and story clarity are separate checks.
