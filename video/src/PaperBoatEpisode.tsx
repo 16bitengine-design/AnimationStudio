@@ -1,7 +1,9 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import story from '../../episodes/consequence-engine/the-paper-boat-detour-01/story.json';
+import {LayeredScene, ParallaxLayer} from './LayeredScene';
 
-const W=1080, H=1920, FPS=30, SHOT=120;
+const W=1080, H=1920;
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const smooth=(f:number,a:number,b:number)=>interpolate(f,[a,b],[0,1],clamp);
 const palette={night:'#101D2A',road:'#253744',curb:'#87949A',water:'#64C8CF',paper:'#E8AD55',leaf:'#526E58',soil:'#493D34',flower:'#F2C6D6'};
@@ -162,8 +164,13 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
   return (
     <g>
       <g transform={cameraForShot(shot)}>
-      <Street frame={frame}/>
-      <Gutter frame={frame} flow={waterFlow}/>
+      <LayeredScene frame={frame}>
+        <ParallaxLayer depth="background" frame={frame} driftX={7} driftY={2} scaleDrift={0.002}>
+          <Street frame={frame}/>
+        </ParallaxLayer>
+        <ParallaxLayer depth="middle" frame={frame} driftX={3} driftY={1}>
+          <Gutter frame={frame} flow={waterFlow}/>
+        </ParallaxLayer>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {/* The boat passes the drain independently; no leaf or obstruction redirects runoff. */}
       {/* Runoff is shown only as local surface wetness and pools near the plant.
@@ -202,15 +209,20 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
           <circle cx={420+Math.sin(frame*.1)*7} cy={1520+Math.cos(frame*.08)*5} r="4"/>
         </g>
       </g>}
-      <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-16*p:0}/></g>
+        <ParallaxLayer depth="foreground" frame={frame} driftX={0.8}>
+          <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-16*p:0}/></g>
+        </ParallaxLayer>
       
-      <g transform={`translate(390 1500)`}>
-        <Seedling x={0} y={0} growth={plantGrowth}/>
-      </g>
+        <ParallaxLayer depth="hero" frame={frame} driftX={1.5}>
+          <g transform={`translate(390 1500)`}>
+            <Seedling x={0} y={0} growth={plantGrowth}/>
+          </g>
+        </ParallaxLayer>
       {shot===8 && <g opacity={1-p*.3}><ellipse cx="390" cy="1515" rx="60" ry="12" fill="#3C302B"/></g>}
       {shot>=9 && <g opacity={smooth(local,10,70)}><ellipse cx="390" cy="1515" rx={30+55*p} ry={8+7*p} fill="#4D9DA0" opacity=".8"/></g>}
       {shot>=10 && <g opacity={plantGrowth}><circle cx="396" cy="1385" r="34" fill="#F3C9D8" opacity=".18"/><circle cx="396" cy="1385" r="10" fill="#F5D77C"/></g>}
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#vignette)" opacity=".32"/>
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#vignette)" opacity=".32"/>
+      </LayeredScene>
       </g>
     </g>
   );
@@ -219,10 +231,14 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
 export const PaperBoatEpisode:React.FC = () => {
   const frame=useCurrentFrame();
   const {fps}=useVideoConfig();
-  const shot=Math.min(11,Math.floor(frame/SHOT));
-  const local=frame-shot*SHOT;
+  const shots=story.shots;
+  const elapsedSeconds=frame/fps;
+  const foundShot=shots.findIndex((item)=>elapsedSeconds < item.end_seconds);
+  const shot=Math.max(0,Math.min(shots.length-1,foundShot < 0 ? shots.length-1 : foundShot));
+  const local=frame-Math.round(shots[shot].start_seconds*fps);
+  const totalFrames=story.duration_seconds*fps;
   const fadeIn=interpolate(frame,[0,12],[0,1],clamp);
-  const fadeOut=interpolate(frame,[1428,1439],[1,0],clamp);
+  const fadeOut=interpolate(frame,[totalFrames-12,totalFrames-1],[1,0],clamp);
   const scale=shot===0?interpolate(local,[0,89],[1.06,1.0],clamp):shot===11?interpolate(local,[0,89],[1.12,1.0],clamp):1;
   return <AbsoluteFill style={{background:palette.night,overflow:'hidden'}}>
     <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
@@ -238,7 +254,9 @@ export const PaperBoatEpisode:React.FC = () => {
       <g transform={`translate(540 960) scale(${scale}) translate(-540 -960)`}>
         <Scene shot={shot} local={local} frame={frame}/>
       </g>
-      <Rain frame={frame}/>
+      <ParallaxLayer depth="atmosphere" frame={frame} driftX={0.5}>
+        <Rain frame={frame}/>
+      </ParallaxLayer>
     </svg>
     <AbsoluteFill style={{background:'#07121B',opacity:1-fadeIn+1-fadeOut,pointerEvents:'none'}}/>
     <Audio src={staticFile('paper-boat-soundscape.wav')} volume={0.9}/>
