@@ -90,7 +90,7 @@ def validate_story(story: dict) -> list[str]:
             if not 45 <= duration <= 60:
                 errors.append(f"Total story duration must be 45–60 seconds; found {duration:g}s.")
             declared_duration = story.get("duration_seconds")
-            if not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001):
+            if not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001:
                 errors.append("duration_seconds must match the final shot end timestamp.")
 
     causal_chains = story["causal_chains"]
