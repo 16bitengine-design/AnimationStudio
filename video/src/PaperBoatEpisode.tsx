@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-const W=1080, H=1920, FPS=30, SHOT=90;
+const W=1080, H=1920, FPS=30, SHOT=120;
 const clamp={extrapolateLeft:'clamp' as const,extrapolateRight:'clamp' as const};
 const smooth=(f:number,a:number,b:number)=>interpolate(f,[a,b],[0,1],clamp);
 const palette={night:'#101D2A',road:'#253744',curb:'#87949A',water:'#64C8CF',paper:'#E8AD55',leaf:'#526E58',soil:'#493D34',flower:'#F2C6D6'};
@@ -144,7 +144,7 @@ export const PaperBoatEpisode:React.FC = () => {
   const shot=Math.min(11,Math.floor(frame/SHOT));
   const local=frame-shot*SHOT;
   const fadeIn=interpolate(frame,[0,12],[0,1],clamp);
-  const fadeOut=interpolate(frame,[1068,1079],[1,0],clamp);
+  const fadeOut=interpolate(frame,[1428,1439],[1,0],clamp);
   const scale=shot===0?interpolate(local,[0,89],[1.06,1.0],clamp):shot===11?interpolate(local,[0,89],[1.12,1.0],clamp):1;
   return <AbsoluteFill style={{background:palette.night,overflow:'hidden'}}>
     <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
