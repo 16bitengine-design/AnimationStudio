@@ -56,15 +56,21 @@ def stream_gain(t):
 add_noise(2, 25, 0.14, smooth=0.28, modulation=stream_gain)
 
 # Boat movement: light paper creak and two distinct contacts with the obstruction.
-add_noise(5.8, 10.5, 0.035, smooth=0.88)
-add_tone(9.35, 210, 0.22, 0.16, decay=13, slide=-55)
-add_tone(9.58, 480, 0.12, 0.09, decay=22)
+add_noise(5.8, 10.5, 0.075, smooth=0.78)
+# Short, unmistakable paper flicks and wet contact splashes around the impact.
+add_noise(8.9, 9.2, 0.12, smooth=0.18)
+add_noise(9.35, 9.8, 0.16, smooth=0.22)
+add_noise(10.0, 10.35, 0.09, smooth=0.35)
+add_tone(9.35, 145, 0.30, 0.23, decay=11, slide=-48)
+add_tone(9.58, 480, 0.16, 0.14, decay=18)
 # Water spilling over the curb and travelling along the pavement seam.
-add_noise(15, 27, 0.10, smooth=0.35,
+add_noise(15, 27, 0.15, smooth=0.28,
           modulation=lambda t: min(1.0, max(0.0, (t - 15) / 2)) * (0.85 if t < 24 else 0.35))
 add_tone(18.05, 155, 0.28, 0.11, decay=9, slide=35)
 # Drops arriving at the dry soil and a small, close splash.
-add_noise(25.5, 30.5, 0.055, smooth=0.45)
+add_noise(25.5, 30.5, 0.095, smooth=0.35)
+add_noise(26.0, 26.7, 0.13, smooth=0.12)
+add_noise(28.8, 29.5, 0.11, smooth=0.16)
 for t in [26.0, 26.35, 27.1, 28.0, 29.2]:
     add_drop(t, 0.10)
 # Gentle original chime as the flower opens; no recognisable existing melody.
