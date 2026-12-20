@@ -65,6 +65,13 @@ def valid_story():
             {"element": "paper boat", "rule": "Keep the boat folded from amber paper in every shot."},
             {"element": "seedling", "rule": "The seedling remains beside the cracked pavement."},
         ],
+        "ambient_continuity": [{
+            "element": "rainfall",
+            "required": True,
+            "coverage_shots": [shot["shot_id"] for shot in shots],
+            "visual_behavior": "Rain remains visible continuously across the entire episode.",
+            "audio_behavior": "A continuous rain ambience spans every shot without silent gaps.",
+        }],
         "mute_test": {
             "essential_plot_is_visual": True,
             "test_notes": "The water path and plant recovery communicate the entire plot without sound.",
@@ -131,6 +138,16 @@ class StoryValidationTests(unittest.TestCase):
         story = valid_story()
         story["mute_test"]["essential_plot_is_visual"] = False
         self.assertTrue(any("mute_test" in e for e in validate_story(story)))
+
+    def test_ambient_continuity_must_cover_every_shot(self):
+        story = valid_story()
+        story["ambient_continuity"][0]["coverage_shots"].remove("shot-05")
+        self.assertTrue(any("cover every shot" in e for e in validate_story(story)))
+
+    def test_missing_ambient_continuity_fails(self):
+        story = valid_story()
+        story.pop("ambient_continuity")
+        self.assertTrue(any("ambient_continuity" in e for e in validate_story(story)))
 
     def test_missing_continuity_fails(self):
         story = valid_story()
