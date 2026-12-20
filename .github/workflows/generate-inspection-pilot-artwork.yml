@@ -76,7 +76,8 @@ jobs:
           python scripts/create_artwork_review_template.py \
             --channel "${{ inputs.channel }}" \
             --manifest artwork-review/review-manifest.json \
-            --root . \\\n            --output "artwork-review/${{ inputs.channel }}/review-record-template.json"
+            --root . \
+            --output "artwork-review/${{ inputs.channel }}/review-record-template.json"
 
       - name: Upload generated artwork and review manifest
         if: always()
