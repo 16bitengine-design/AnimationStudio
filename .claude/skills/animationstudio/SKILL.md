@@ -1,7 +1,3 @@
----
-name: animationstudio
-description: Production rules and workflows for the AnimationStudio five-channel animation project. Use when researching, planning, creating, rendering, reviewing, testing, or maintaining any AnimationStudio episode or pipeline.
----
 # AnimationStudio — Production Skill
 
 **Repository:** 16bitengine-design/AnimationStudio  
@@ -41,20 +37,6 @@ Each world must have its own topic library, exclusions, creative rules, episode 
 Required duration: every episode must run between 45 and 60 seconds inclusive, in vertical 9:16. The story and edit may choose any duration within that range; target 50–55 seconds unless the story naturally needs another duration. Every shot must have explicit start and end timestamps, and the complete timeline must cover the episode without unintended gaps or overlaps. The story must be understandable without narration or dialogue. Use sound and music only to reinforce meaning, not to carry essential plot information. If the format needs to change, document the reason and update this specification before implementation.
 
 Visuals should feel intentional, expressive, cinematic, and coherent—not a slideshow, a set of crude placeholders, or unrelated generated images. Maintain continuity of characters, props, scale, lighting, geography, and cause-and-effect. Every shot must advance the story or reveal information. Build tension, a clear turning point, and a satisfying ending.
-
-## Mandatory artwork quality standard
-
-The machine-readable source of truth is `production/artwork-quality-standard.json`. It applies to every channel, every episode and every shot. Channel-specific rules must be followed in addition to the shared standard.
-
-- Artwork must be crisp and detailed at full-screen phone size, with clean edges, controlled texture, natural contrast, intentional lighting and one immediately readable focal action.
-- Story-critical objects must be recognisable and accurately depicted. A beautiful establishing image that omits the storyboard's named object or action fails.
-- Reject malformed anatomy, broken perspective, impossible mechanisms, fused or duplicated objects, smeared detail, compression artifacts, banding, halos, pseudo-text, watermarks and distracting clutter.
-- Maintain exact character, clothing, prop, location, weather, lighting and palette continuity within each episode. Vary framing only when it helps tell the action.
-- Final images must decode correctly and be at least 1080x1920 in RGB. Record original model output dimensions honestly: upscaling is not evidence of native detail and does not repair a soft source.
-- Human visual review is mandatory at both 100% zoom and normal phone display size. Score all seven criteria in the JSON standard from 1–5; every criterion must score at least 4, with zero critical defects.
-- Technical image checks, creative review and rights approval are separate gates. No asset is integrated into Remotion until all three pass.
-- Do not lower the quality threshold to meet a schedule or exhaust a free generation quota. Reject weak images and regenerate only within verified free limits.
-
 
 ## Topic discovery and library management
 
@@ -503,3 +485,8 @@ Creative review must assess story clarity, focal hierarchy, visual polish, chann
 6. Only after the first episode passes, adapt the proven shared capabilities to the remaining four channels.
 
 The user's approved direction does not relax any existing constraints: 45–60 seconds inclusive, vertical 9:16, original concepts and expression, cloud-first, USD $0, no public publishing, and no rollout to the other four demonstration episodes before the first one passes review.
+
+
+## Sequential episode artwork production (mandatory)
+
+Artwork generation and visual approval must proceed one complete episode at a time, never as a five-channel batch. The workflow must accept exactly one selected channel per run, generate only that channel's storyboard shots, and preserve other channels' review assets and manifests. Generate the selected episode's complete ten-shot artwork set (or resume only that same episode) before beginning another channel. Review every shot against the mandatory artwork quality standard, regenerate rejected shots, and approve the episode's complete artwork set before rendering. After rendering, inspect the actual video and pass technical and creative QA before opening artwork production for the next channel. A prior mixed-channel pilot batch may be used as a resume source, but assets for the selected channel must be replaceable without deleting or altering other channels' records. Keep generated artwork review-only until human visual review and separate rights approval are complete. Enforce a single active artwork-generation workflow with concurrency control and keep batch sizes within verified free provider quota.
