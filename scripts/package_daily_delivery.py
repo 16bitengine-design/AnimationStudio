@@ -9,8 +9,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 import zipfile
+
+from PIL import Image
 from datetime import datetime
 from pathlib import Path
 
@@ -38,6 +41,51 @@ def safe_repo_file(value: object, label: str) -> Path:
     if not path.is_file() or path.stat().st_size == 0:
         raise ValueError(f"{label}: file is missing or empty: {value}")
     return path
+
+
+def validate_video(path: Path, label: str) -> list[str]:
+    """Use ffprobe to reject placeholder, malformed, or incorrectly sized MP4 files."""
+    try:
+        result = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries",
+             "format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate",
+             "-of", "json", str(path)],
+            check=True, capture_output=True, text=True, timeout=30,
+        )
+        probe = json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+        return [f"{label}: ffprobe could not verify the rendered MP4: {exc}"]
+    streams = probe.get("streams", [])
+    videos = [stream for stream in streams if stream.get("codec_type") == "video"]
+    if len(videos) != 1:
+        return [f"{label}: MP4 must contain exactly one video stream."]
+    stream = videos[0]
+    errors = []
+    if stream.get("codec_name") != "h264":
+        errors.append(f"{label}: video codec must be H.264.")
+    if (stream.get("width"), stream.get("height")) != (1080, 1920):
+        errors.append(f"{label}: video must be 1080x1920 vertical.")
+    if stream.get("avg_frame_rate") != "30/1":
+        errors.append(f"{label}: video frame rate must be 30 fps.")
+    try:
+        duration = float(probe.get("format", {}).get("duration", 0))
+    except (TypeError, ValueError):
+        duration = 0
+    if not 45 <= duration <= 60:
+        errors.append(f"{label}: video duration must be 45–60 seconds; got {duration:.3f}s.")
+    return errors
+
+
+def validate_thumbnail(path: Path, label: str) -> list[str]:
+    try:
+        with Image.open(path) as image:
+            image.verify()
+        with Image.open(path) as image:
+            if image.format != "JPEG" or image.width < 1080 or image.height < 1920:
+                return [f"{label}: thumbnail must be a valid JPEG at least 1080x1920."]
+    except Exception as exc:
+        return [f"{label}: thumbnail is not a valid image: {exc}"]
+    return []
 
 
 def validate_manifest(data: dict) -> list[str]:
@@ -74,11 +122,16 @@ def validate_manifest(data: dict) -> list[str]:
             errors.append(f"Episode {index}: provide at least three valid hashtags.")
         if not all(isinstance(value, str) and value.strip() for value in (title, description, comment)):
             errors.append(f"Episode {index}: title, description and ready-to-post comment are required.")
-        for field in ("video_file", "thumbnail_file"):
-            try:
-                safe_repo_file(episode.get(field), f"Episode {index} {field}")
-            except ValueError as exc:
-                errors.append(str(exc))
+        try:
+            video = safe_repo_file(episode.get("video_file"), f"Episode {index} video_file")
+            errors.extend(validate_video(video, f"Episode {index} video"))
+        except ValueError as exc:
+            errors.append(str(exc))
+        try:
+            thumbnail = safe_repo_file(episode.get("thumbnail_file"), f"Episode {index} thumbnail_file")
+            errors.extend(validate_thumbnail(thumbnail, f"Episode {index} thumbnail"))
+        except ValueError as exc:
+            errors.append(str(exc))
     if len(seen) != 3:
         errors.append("The three daily episodes must target three distinct registered channels.")
     return errors
