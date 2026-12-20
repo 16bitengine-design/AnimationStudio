@@ -75,8 +75,8 @@ const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
 const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[850,1120,1.32],[850,1150,1.5],[620,1340,1.28],[600,1340,1.25],[390,1500,1.55],[390,1500,1.8],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
 const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,frame}) => {
   const p=smooth(local,0,89);
-  const boatX=[170,280,430,520,650,790,850,850,850,850,850,850][shot];
-  const boatY=[1140,1140,1140,1135,1130,1120,1080,1080,1080,1080,1080,1080][shot];
+  const boatX=[170,280,430,520,650,790,965,965,965,965,965,965][shot];
+  const boatY=[1140,1140,1140,1135,1130,1120,1110,1110,1110,1110,1110,1110][shot];
   const boatX2=boatX+(shot===1?180*p:shot===2?100*p:shot===3?30*p:0);
   const boatY2=boatY+(shot===1?-8*Math.sin(p*Math.PI*2):0);
   const waterFlow=shot>=5?1:shot>=3?.65:.25;
@@ -87,7 +87,7 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       <Street frame={frame}/>
       <Gutter frame={frame} flow={waterFlow}/>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
-      {shot>=3 && shot<=6 && <g transform={`translate(${560+22*p} 1100) rotate(${-54*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
+      {/* The boat passes the drain independently; no leaf or obstruction redirects runoff. */}
       {/* Runoff is shown only as local surface wetness and pools near the plant.
           No continuous river-to-plant ribbon or connector is drawn; the boat is unrelated. */}
       {shot>=5 && <g opacity={smooth(local,0,65)*.22}>
