@@ -20,7 +20,7 @@ def validate_story(story: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(story, dict):
         return ["Story plan must be a JSON object."]
-    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible"}
+    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible", "duration_seconds"}
     missing = sorted(required - set(story))
     if missing:
         errors.append("Missing fields: " + ", ".join(missing))
@@ -33,6 +33,10 @@ def validate_story(story: dict) -> list[str]:
         errors.append("topic_id must contain at least 3 characters.")
     if not isinstance(story["logline"], str) or not 20 <= len(story["logline"]) <= 240:
         errors.append("logline must be 20–240 characters.")
+
+    declared = story["duration_seconds"]
+    if not isinstance(declared, (int, float)) or not 45 <= declared <= 60:
+        errors.append("duration_seconds must be between 45 and 60 seconds.")
 
     visual_bible = story["visual_bible"]
     visual_fields = ("art_direction", "environment", "palette", "lighting", "materials", "hero_subjects", "continuity_anchors")
@@ -86,7 +90,7 @@ def validate_story(story: dict) -> list[str]:
             if not 45 <= duration <= 60:
                 errors.append(f"Total story duration must be 45–60 seconds; found {duration:g}s.")
             declared_duration = story.get("duration_seconds")
-            if declared_duration is not None and (not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001):
+            if not isinstance(declared_duration, (int, float)) or abs(declared_duration - duration) > 0.001):
                 errors.append("duration_seconds must match the final shot end timestamp.")
 
     causal_chains = story["causal_chains"]
