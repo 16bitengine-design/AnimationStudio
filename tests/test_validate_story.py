@@ -26,6 +26,7 @@ def valid_story():
         "episode_id": "consequence-engine-paper-boat",
         "channel_id": "consequence-engine",
         "topic_id": "the-paper-boat-detour",
+        "duration_seconds": 50,
         "logline": "A paper boat drifts along a gutter while rainwater independently reaches a wilted seedling.",
         "beats": [
             {"name": name, "visual_action": action, "audience_understands": meaning}
