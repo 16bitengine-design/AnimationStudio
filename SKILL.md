@@ -362,3 +362,66 @@ Originality and rights are mandatory. Emulate principles and craft—not another
 
 A visual-benchmark report must include reference channel/video links, why each is relevant, the observed technique, how AnimationStudio can adapt it originally, and a testable acceptance criterion. Refresh the benchmark library periodically as audience patterns and successful formats evolve. No publishing is authorised by this requirement.
 
+## Competitive audience-growth and packaging system (mandatory)
+
+Use `research/competitive-channel-playbook.md` as the living evidence-backed playbook. The research covers high-reach channels' titles, descriptions, thumbnails, story/script structures, sound, production systems, catalogue strategy and audience analytics. It is a permanent studio-wide requirement, not a one-off research report.
+
+**Core rule:** learn transferable principles and production craft; never copy competitor characters, stories, scripts, artwork, thumbnails, compositions, shot sequences, branding, music or signature expression. Do not assume that a competitor's visible tactic caused its view count. Label official evidence, public metadata, third-party estimates and our hypotheses separately.
+
+### Episode packaging gate
+
+For every episode, generate and validate the following before it can be marked ready:
+
+- **Concept promise:** one sentence stating the unique visual question, impossible event, emotional conflict or causal surprise. The episode must deliver this promise immediately.
+- **Title candidates:** produce 3–5 distinct candidates. Score clarity, curiosity, truthfulness, originality, channel fit and mobile truncation. Put the distinctive subject/curiosity phrase first. Avoid generic titles, misleading curiosity gaps, excessive all-caps and repetitive emoji. Episode numbering must not make a first-time viewer feel excluded.
+- **Description:** write a unique description. Its opening 1–2 lines must describe the actual episode and naturally include its central subject. Add only relevant channel context, real links, credits, rights/attribution and a small set of relevant hashtags. Never pad the description with keyword dumps or generic promises.
+- **Hashtags/tags:** use a small, accurate set of episode-relevant hashtags. Do not treat backend tags as a primary growth lever; YouTube says tags play a minimal discovery role except for common misspellings. Do not stuff tags into the description.
+- **Thumbnail:** create a bespoke 9:16 Shorts cover and retain a clean frame-safe composition. Use a single dominant subject, unmistakable action/emotion, strong silhouette, readable contrast and a simple background. Little or no text; if used, keep it short and legible on a phone. The image must truthfully represent the episode. Create a 16:9 derivative where useful, but do not stretch/crop the vertical design carelessly.
+- **Promise match:** title, description, thumbnail, first seconds and ending must all describe the same story. Reject any mismatch or thumbnail promise that the episode does not fulfil.
+- **Metadata validation:** preserve the existing minimum of three meaningful distinct words shared across title, description and hashtag text. Also validate that each element remains accurate and natural; never insert irrelevant words merely to satisfy the overlap test.
+
+### Visual-story script standard (45–60 seconds, wordless)
+
+- Start with the main abnormality, action, consequence or emotional contradiction already happening. No logo intro or slow empty establishing shot.
+- Make the central question and main subject readable within the opening second on a phone.
+- Build a simple causal/emotional arc: hook → understandable goal/world rule → escalation → turning point/reveal → satisfying visual payoff.
+- Every beat must change what the viewer knows, feels or expects. Every shot must contribute to story, character, setting or payoff.
+- Prefer one central question, one dominant emotional thread and one coherent visual rule. Do not cram several unrelated facts or twists into one minute.
+- Use recurring characters, visual motifs and episode families to create recognition and return visits, but keep every episode understandable without prior lore.
+- Use visual metaphors only when they make the premise more legible or emotionally powerful. A visual script must work when muted; sound enriches meaning but cannot carry essential plot information.
+- Keep the 45–60-second requirement absolute. Competitors' shorter or longer formats are references for craft, not permission to change our format.
+
+### Channel-specific adaptation
+
+- **consequence-engine:** concrete object/action hooks, visible causal ladders, escalating consequences and surprising but fair reversals.
+- **feelings-have-physics:** instantly legible emotion, expressive acting, visual metaphors and physical transformations that externalise the feeling.
+- **civilizations-of-the-impossible:** one memorable world rule, readable environmental adaptation, coherent geography and recurring world motifs.
+- **living-blueprint:** satisfying step-by-step transformation, legible mechanisms, material detail and cause/effect between assembly stages.
+- **the-unseen-connection:** curiosity-led clues, repeated visual motifs, controlled reveals and a final connection that reinterprets earlier details.
+
+Do not impose one competitor's style or one thumbnail/title template across all five channels. Maintain separate channel palettes, silhouettes, visual grammars, recurring motifs, sound identities and title vocabularies.
+
+### Audience learning loop
+
+The YouTube recommendation system is personalised and aims to match viewers with videos they want and maximise long-term satisfaction. Do not chase a mythical single algorithm trick. Once performance data is available through user-authorised channel access, analyse each episode by format and channel using:
+- Shorts shown in feed and chose-to-view/viewed-vs-swiped-away;
+- engaged views (retained in Analytics after the 31 March 2025 Shorts view-count change);
+- average view duration and average percentage viewed;
+- retention curve/drop-off moments;
+- likes, shares, subscribers gained, returning viewers and traffic sources where available.
+
+Raw Shorts views alone are not a sufficient quality measure because a Shorts view now counts when playback starts or replays without a minimum watch-time threshold. Use engaged views and retention to compare how well viewers chose to continue watching.
+
+For each experiment, record the hypothesis, the one variable changed, audience/sample size, observation window, outcome and decision. Compare similar-length episodes within the same channel. A retention graph identifies where attention changed; inspect the actual footage to understand why. Do not declare a winner from tiny samples or one upload. Optimise for satisfied viewers, clarity, repeat interest and genuine payoff—not deceptive loops or artificially prolonged endings.
+
+### Platform and audience safeguards
+
+- YouTube's native title/thumbnail A/B testing currently excludes Shorts. Do not assume Shorts can use that feature. Use it only for eligible non-Shorts videos if the account has access.
+- YouTube currently documents custom Shorts thumbnail upload in Studio on desktop for verified accounts, with 9:16 recommended; the mobile Shorts flow also supports selecting a frame. Keep a generated cover asset regardless, and verify the actual available account workflow before any publishing automation.
+- Descriptions should be unique, with the episode subject in the opening lines. Backend tags have minimal discovery value except for misspellings; hashtags should be relevant and restrained.
+- Determine the intended audience honestly. If an episode is directed to children, correctly apply the platform's made-for-kids designation and account for disabled/restricted features. Never mislabel content to retain comments, notifications, personalised ads or other features.
+- Never publish or connect channel credentials as part of research. Publishing remains disabled until explicitly authorised.
+
+### Research-to-code rule
+
+Every accepted competitive insight must be linked to its source and translated into a reusable studio rule, prompt, schema field, validator, thumbnail/storyboard check, renderer capability or analytics record where technically appropriate. Keep hypotheses labelled until tested. Refresh the playbook periodically; preserve dated snapshots and source windows. The canonical root skill and Claude Code mirror must remain synchronised, and CI must validate both.
