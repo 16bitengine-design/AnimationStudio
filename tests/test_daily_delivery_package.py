@@ -28,7 +28,8 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             "target_channel_id": channel,
             "target_channel_name": MODULE.CHANNEL_NAMES[channel],
             "status": "ready",
-            "quality_gate": "passed",
+            "technical_qa": "passed",
+            "creative_qa": "passed",
             "title": title,
             "description": "A Domino Stopped a Flood after a chain reaction saved the town.",
             "hashtags": ["#Domino", "#Stopped", "#Flood", "#VisualStory"],
@@ -51,8 +52,8 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             "production_date": "2026-12-20",
             "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]],
         }
-        data["episodes"][0]["quality_gate"] = "pending"
-        self.assertTrue(any("quality gate" in e for e in MODULE.validate_manifest(data)))
+        data["episodes"][0]["creative_qa"] = "pending"
+        self.assertTrue(any("creative QA" in e for e in MODULE.validate_manifest(data)))
 
     def test_duplicate_channel_is_blocked(self):
         channel = list(MODULE.CHANNEL_NAMES)[0]
