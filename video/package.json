@@ -6,6 +6,11 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render:smoke": "remotion render src/index.ts EngineSmokeTest out/engine-smoke-test.mp4 --codec=h264",
+    "render:consequence-engine": "remotion render src/index.ts consequence-engine out/consequence-engine.mp4 --codec=h264",
+    "render:feelings-have-physics": "remotion render src/index.ts feelings-have-physics out/feelings-have-physics.mp4 --codec=h264",
+    "render:civilizations-of-the-impossible": "remotion render src/index.ts civilizations-of-the-impossible out/civilizations-of-the-impossible.mp4 --codec=h264",
+    "render:living-blueprint": "remotion render src/index.ts living-blueprint out/living-blueprint.mp4 --codec=h264",
+    "render:the-unseen-connection": "remotion render src/index.ts the-unseen-connection out/the-unseen-connection.mp4 --codec=h264",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
