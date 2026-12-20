@@ -24,11 +24,10 @@ Purpose: translate audience-proven animation craft into original, measurable pro
 | [Oggy and the Cockroaches](https://www.youtube.com/@Oggy) and [Zig & Sharko](https://www.youtube.com/@ZigAndSharko) | Non-verbal storytelling, readable emotion, visual gags, chase/action staging and internationally legible character acting. | Xilam Animation's 29 October 2026 press release says its network of 70+ YouTube channels averaged 20M daily views in 2026 to date. This is a network-wide daily average, not a monthly figure for either individual channel. Source: https://xilam.com/wp-content/uploads/2026/10/Xilam_2026-10-29_PR-100-Million-YouTube-Subscribers.pdf |
 | [Nutshell Animations](https://www.youtube.com/@nutshellanimations) | Short-form 2D visual storytelling and high-frequency publishing patterns. | vidIQ reported 205.9M views for November 2026. This is a third-party estimate; verify the exact channel identity and date window before using it as a performance benchmark. Source: https://vidiq.com/youtube-stats/channel/@nutshellanimations/ |
 
-## Monthly-reach research lead (not yet an approved ranking)
+## Monthly-reach research lead (superseded)
 
-A 19 December 2026 third-party directory listed estimated monthly views of approximately 869.6M for Animadinhos and 548.3M for Super Simple Songs. These numbers are not official creator analytics and the directory's category definition is broad. Treat them as leads for further verification, not as proof that their production format is directly comparable to AnimationStudio.
+The earlier Digital Maker AI estimates (~869.6M for Animadinhos and ~548.3M for Super Simple Songs) have been superseded by dated vidIQ 28-day snapshots recorded below. Retain them only as historical estimates; do not quote them as the current figures.
 
-Source: https://digitalmaker.ai/top-faceless-youtube-channels/2d-animated
 
 ## Required analysis template
 
