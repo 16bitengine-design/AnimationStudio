@@ -122,7 +122,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--briefs", type=Path, default=Path("production/inspection-pilot-artwork-briefs.json"))
     parser.add_argument("--output", type=Path, default=Path("artwork-review"))
-    parser.add_argument("--limit", type=int, default=50)
+    parser.add_argument("--limit", type=int, default=50, help="Maximum number of new images to generate.")
+    parser.add_argument("--resume-existing", action="store_true", help="Resume from artwork-review/review-manifest.json.")
     parser.add_argument("--seed", type=int, default=24122026)
     args = parser.parse_args()
 
@@ -140,11 +141,46 @@ def main() -> int:
         print("--limit must be between 1 and 50.", file=sys.stderr)
         return 2
 
-    # Interleave channels so a small test batch covers every channel instead
-    # of spending the whole quota on the first channel in the source file.
+    # Load and verify a prior review batch when resuming. Existing assets remain
+    # unapproved; this only avoids paying to regenerate already-created images.
+    args.output.mkdir(parents=True, exist_ok=True)
+    existing_assets: list[dict] = []
+    anchors: dict[str, Path] = {}
+    previous: dict[str, Path] = {}
+    manifest_path = args.output / "review-manifest.json"
+    if args.resume_existing and manifest_path.is_file():
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if prior.get("model") != MODEL or not isinstance(prior.get("assets"), list):
+            print("Existing review manifest is not compatible with this generator.", file=sys.stderr)
+            return 2
+        existing_assets = prior["assets"]
+        for item in existing_assets:
+            if not isinstance(item, dict):
+                print("Existing review manifest contains an invalid asset entry.", file=sys.stderr)
+                return 2
+            channel = str(item.get("channel", ""))
+            shot_id = str(item.get("shot_id", "")).zfill(2)
+            relative = Path(str(item.get("file", "")))
+            asset_path = (args.output / relative).resolve()
+            if args.output.resolve() not in asset_path.parents or not asset_path.is_file():
+                print(f"Existing asset is missing or unsafe: {relative}", file=sys.stderr)
+                return 2
+            digest = hashlib.sha256(asset_path.read_bytes()).hexdigest()
+            if digest != item.get("sha256"):
+                print(f"Existing asset hash mismatch: {relative}", file=sys.stderr)
+                return 2
+            item["_shot_order"] = int(shot_id)
+            if channel not in anchors or int(shot_id) < int(anchors[channel].stem.split("-")[-1]):
+                anchors[channel] = asset_path
+            if channel not in previous or int(shot_id) > int(previous[channel].stem.split("-")[-1]):
+                previous[channel] = asset_path
+
+    existing_ids = {(str(item.get("channel")), str(item.get("shot_id")).zfill(2)) for item in existing_assets}
     by_channel: dict[str, list[dict]] = {}
     for shot in shots:
-        by_channel.setdefault(str(shot["channel"]), []).append(shot)
+        key = (str(shot["channel"]), str(shot["shot_id"]).zfill(2))
+        if key not in existing_ids:
+            by_channel.setdefault(str(shot["channel"]), []).append(shot)
     selected: list[dict] = []
     while len(selected) < args.limit:
         added = False
@@ -155,9 +191,6 @@ def main() -> int:
         if not added:
             break
 
-    args.output.mkdir(parents=True, exist_ok=True)
-    anchors: dict[str, Path] = {}
-    previous: dict[str, Path] = {}
     manifest = {
         "version": 1,
         "status": "generated_pending_human_review_not_approved_or_integrated",
@@ -169,8 +202,14 @@ def main() -> int:
         "requested_dimensions": f"{WIDTH}x{HEIGHT}",
         "final_dimensions": "1080x1920 (Lanczos upscale from generated source)",
         "rights_notice": "Model licence reference is not a substitute for reviewing provider terms, third-party rights, prompts, and each output. No asset is rights-approved by this script.",
-        "assets": [],
+        "assets": [{k: v for k, v in item.items() if k != "_shot_order"} for item in existing_assets],
     }
+    if not selected:
+        print("All 50 review images already exist; nothing new to generate.")
+        (args.output / "review-manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+        )
+        return 0
 
     try:
         for index, shot in enumerate(selected, start=1):
@@ -181,7 +220,7 @@ def main() -> int:
             filename = f"shot-{shot_id}.jpg"
             target = folder / filename
             prompt = str(shot["artwork_direction"])
-            print(f"[{index}/{args.limit}] {channel} shot {shot_id}", flush=True)
+            print(f"[{index}/{len(selected)}] {channel} shot {shot_id}", flush=True)
             raw = generate(prompt, anchors.get(channel), previous.get(channel),
                            args.seed + sum(ord(c) for c in channel), account, token)
             with Image.open(io.BytesIO(raw)) as image:
