@@ -48,3 +48,22 @@ The provider remains disabled until a candidate passes all of these checks:
 9. Failure/retry handling and quota preflight that cannot incur charges.
 
 Until these checks pass, generation state must remain blocked. Remotion may assemble approved genuine clips, but may not substitute still-image pans/zooms or synthetic slideshow motion.
+
+
+## Additional candidate reviewed: Kaggle GPU notebooks + Stable Video Diffusion
+
+Official references:
+
+- Kaggle GPU quota: https://www.kaggle.com/docs/efficient-gpu-usage
+- Kaggle notebook scheduling and API: https://www.kaggle.com/docs/notebooks and https://www.kaggle.com/docs/api
+- Kaggle Terms of Use: https://www.kaggle.com/terms
+- Stable Video Diffusion Diffusers guide: https://huggingface.co/docs/diffusers/main/using-diffusers/svd
+- SVD-XT model card: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt
+
+Kaggle documents up to 30 free GPU hours per week (sometimes more depending on demand), limited availability/queues, scheduled notebooks, and programmatic CLI/API access. This initially looked like a possible cloud-compute alternative to the small per-user ZeroGPU quota.
+
+However, Kaggle's Terms of Use restrict use of its services to the user's own internal, personal, non-commercial use, and prohibit use on behalf of or for the benefit of a third party. AnimationStudio is intended to publish public-channel videos and may be used commercially/monetized. Therefore **Kaggle is rejected for this production pipeline**, regardless of its nominal GPU quota. Do not use it for production or treat it as a workaround.
+
+There is also a technical mismatch: the official SVD-XT guide describes image-conditioned clips of approximately 2–4 seconds at 576×1024 and exports the example at 7 fps; the XT model generates 25 frames. This is not a direct five-second, 30fps shot solution. Frame interpolation and timing extension would still need benchmarking and quality review. The SVD model card directs commercial users to Stability AI's separate license; model availability alone does not grant commercial rights.
+
+Decision: keep `generation_enabled=false`. A candidate must pass both the technical throughput gate and the intended-use/license gate. Free compute that is contractually limited to non-commercial personal use is not an acceptable production resource.
