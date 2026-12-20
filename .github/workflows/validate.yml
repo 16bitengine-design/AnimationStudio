@@ -51,6 +51,8 @@ jobs:
         run: python scripts/validate_skill_sync.py
       - name: Validate topic libraries
         run: python scripts/validate_topics.py
+      - name: Validate inspection pilot storyboards
+        run: python scripts/validate_inspection_pilots.py
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Report production-ready topic reserves
