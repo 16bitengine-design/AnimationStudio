@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "animationstudio-free-artwork-source-policy",
+  "audited_on": "2026-12-20",
+  "budget_usd": 0,
+  "cloud_first": true,
+  "local_gpu_required": false,
+  "status": "candidate_sources_only_no_assets_preapproved",
+  "rules": {
+    "source_listing_never_equals_asset_approval": true,
+    "verify_each_asset_at_origin": true,
+    "commercial_use_required": true,
+    "redistribution_and_derivative_rights_required": true,
+    "record_exact_license_version_and_evidence": true,
+    "reject_unclear_or_noncommercial_rights": true,
+    "third_party_rights_review_required": true,
+    "paid_trials_credits_or_payment_methods_prohibited": true,
+    "unguaranteed_free_gpu_grants_not_production_dependencies": true
+  },
+  "sources": [
+    {
+      "id": "poly-haven",
+      "kind": [
+        "hdris",
+        "textures",
+        "3d-models"
+      ],
+      "url": "https://polyhaven.com/license",
+      "license": "CC0",
+      "commercial_use": true,
+      "decision": "approved_candidate",
+      "limitations": [
+        "Use as scene ingredients, not automatically approved finished artwork",
+        "Record exact asset ID and source URL"
+      ]
+    },
+    {
+      "id": "ambientcg",
+      "kind": [
+        "pbr-materials",
+        "textures",
+        "models"
+      ],
+      "url": "https://docs.ambientcg.com/license/",
+      "license": "CC0-1.0",
+      "commercial_use": true,
+      "decision": "approved_candidate",
+      "limitations": [
+        "Use as material and surface ingredients",
+        "Record exact asset ID and source URL"
+      ]
+    },
+    {
+      "id": "smithsonian-open-access",
+      "kind": [
+        "2d-images",
+        "3d-objects",
+        "historical-scientific-reference"
+      ],
+      "url": "https://www.si.edu/openaccess/faq",
+      "license": "CC0 per item only",
+      "commercial_use": true,
+      "decision": "conditional_candidate",
+      "limitations": [
+        "Require item-level CC0 marker",
+        "Review third-party trademark, privacy, publicity and other rights",
+        "Reject items with usage conditions"
+      ]
+    },
+    {
+      "id": "openverse",
+      "kind": [
+        "image-discovery",
+        "audio-discovery"
+      ],
+      "url": "https://api.openverse.org/v1/",
+      "license": "varies per item",
+      "commercial_use": "only if item license permits",
+      "decision": "discovery_only",
+      "limitations": [
+        "Verify every license at original source",
+        "API metadata may be inaccurate",
+        "Respect attribution, share-alike and all restrictions"
+      ]
+    },
+    {
+      "id": "huggingface-spaces",
+      "kind": [
+        "hosted-inference-experiment"
+      ],
+      "url": "https://huggingface.co/docs/hub/spaces-overview",
+      "license": "varies by model and service",
+      "commercial_use": "not established for general production",
+      "decision": "not_production_dependency",
+      "limitations": [
+        "Free CPU basic is not a GPU guarantee",
+        "Free GPU grants are not guaranteed or quota-stable",
+        "No paid hardware or upgrades"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "kind": [
+        "cloud-orchestration",
+        "bounded-render-tests"
+      ],
+      "url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "license": "service terms",
+      "commercial_use": "subject to GitHub terms and repository plan",
+      "decision": "approved_for_bounded_tests",
+      "limitations": [
+        "Standard public-repository runners currently list 4 CPU and 16GB RAM",
+        "Not a GPU workstation",
+        "Benchmark runtime and memory before production rendering"
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "blender",
+      "url": "https://www.blender.org/about/license/",
+      "license": "GPL",
+      "commercial_use": true,
+      "decision": "approved_tool_candidate",
+      "role": [
+        "original-3d-art",
+        "rigging",
+        "animation",
+        "compositing",
+        "cpu-rendering"
+      ],
+      "limitations": [
+        "Benchmark CPU rendering in actual CI before episode-scale use"
+      ]
+    },
+    {
+      "id": "krita",
+      "url": "https://krita.org/en/about/license/",
+      "license": "GPL-3.0",
+      "commercial_use": true,
+      "decision": "approved_tool_candidate",
+      "role": [
+        "original-2d-art",
+        "paintovers",
+        "textures"
+      ],
+      "limitations": [
+        "Authoring tool; not itself a cloud rendering service"
+      ]
+    },
+    {
+      "id": "opentoonz",
+      "url": "https://opentoonz.github.io/e/",
+      "license": "open-source",
+      "commercial_use": true,
+      "decision": "optional_tool_candidate",
+      "role": [
+        "2d-animation"
+      ],
+      "limitations": [
+        "Do not add to automated pipeline until cloud/headless integration is proven"
+      ]
+    }
+  ]
+}
