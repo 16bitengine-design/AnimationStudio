@@ -10,6 +10,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - "research/**"
+      - "production/**"
       - "SKILL.md"
       - ".claude/skills/animationstudio/SKILL.md"
       - ".github/workflows/validate.yml"
