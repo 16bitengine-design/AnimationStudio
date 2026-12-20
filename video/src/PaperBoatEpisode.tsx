@@ -32,11 +32,11 @@ const Seedling:React.FC<{x:number;y:number;growth:number}> = ({x,y,growth}) => {
   </g>;
 };
 
-const Rain:React.FC<{frame:number}> = ({frame}) => <g opacity=".42" stroke="#B7DCE5" strokeWidth="4" strokeLinecap="round">
-  {Array.from({length:38},(_,i)=>{
-    const x=(i*97+Math.floor(frame*4.5))%1160-40;
-    const y=(i*151+Math.floor(frame*13))%1940-20;
-    return <path key={i} d={`M${x} ${y} l-20 54`}/>;
+const Rain:React.FC<{frame:number}> = ({frame}) => <g fill="none" stroke="#B7DCE5" strokeWidth="3.5" strokeLinecap="round" opacity=".48">
+  {Array.from({length:150},(_,i)=>{
+    const x=(i*173+Math.floor(frame*3.8))%1240-80;
+    const y=(i*97+Math.floor(frame*18))%2040-60;
+    return <path key={i} d={`M${x} ${y} l22 58`}/>;
   })}
 </g>;
 
@@ -56,7 +56,6 @@ const Street:React.FC<{frame:number}> = ({frame}) => (
     <path d="M0 1180 Q250 1138 500 1170 T1080 1150" fill="none" stroke="#172B36" strokeWidth="26"/>
     <path d="M0 1200 Q250 1158 500 1190 T1080 1170" fill="none" stroke="#8E9DA0" strokeWidth="6"/>
     <path d="M0 1280 Q270 1230 520 1265 T1080 1240" fill="none" stroke="#182A34" strokeWidth="8"/>
-    <Rain frame={frame}/>
   </g>
 );
 
@@ -143,6 +142,7 @@ export const PaperBoatEpisode:React.FC = () => {
       <g transform={`translate(540 960) scale(${scale}) translate(-540 -960)`}>
         <Scene shot={shot} local={local} frame={frame}/>
       </g>
+      <Rain frame={frame}/>
     </svg>
     <AbsoluteFill style={{background:'#07121B',opacity:1-fadeIn+1-fadeOut,pointerEvents:'none'}}/>
     <Audio src={staticFile('paper-boat-soundscape.wav')} volume={0.9}/>
