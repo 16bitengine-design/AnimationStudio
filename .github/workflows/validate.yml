@@ -14,6 +14,7 @@ on:
       - "SKILL.md"
       - ".claude/skills/animationstudio/SKILL.md"
       - ".github/workflows/validate.yml"
+      - ".github/workflows/generate-inspection-pilot-artwork.yml"
   pull_request:
     paths:
       - "topics/**"
@@ -24,6 +25,7 @@ on:
       - "research/**"
       - "production/**"
       - ".github/workflows/validate.yml"
+      - ".github/workflows/generate-inspection-pilot-artwork.yml"
   schedule:
     - cron: "0 3 */3 * *"
   workflow_dispatch:
