@@ -16,8 +16,9 @@ ANCHOR_MONDAY = date(2026, 12, 21)
 
 
 def channels_for_day(day: date) -> list[str]:
-    offset = (day - ANCHOR_MONDAY).days % len(CHANNELS)
-    return [CHANNELS[(offset + index) % len(CHANNELS)] for index in range(3)]
+    day_offset = (day - ANCHOR_MONDAY).days % len(CHANNELS)
+    start_offset = (0, 3, 1, 4, 2)[day_offset]
+    return [CHANNELS[(start_offset + index) % len(CHANNELS)] for index in range(3)]
 
 
 def main() -> int:
