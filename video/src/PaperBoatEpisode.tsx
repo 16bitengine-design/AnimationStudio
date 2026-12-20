@@ -105,9 +105,19 @@ const Street:React.FC<{frame:number}> = ({frame}) => (
 
 const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
   <g>
+    {/* One uninterrupted water body: motion is carried by subtle surface highlights, not segmented dashes. */}
     <path d="M0 1180 Q280 1135 540 1170 T1080 1145" fill="none" stroke="#101C26" strokeWidth="90"/>
     <path d="M0 1170 Q280 1125 540 1160 T1080 1135" fill="none" stroke="#526C77" strokeWidth="58"/>
-    <path d={`M0 1164 Q280 1120 540 1154 T1080 1129`} fill="none" stroke={palette.water} strokeWidth={12+flow*15} strokeLinecap="round" opacity=".9" strokeDasharray="44 24" strokeDashoffset={-frame*5}/>
+    <path d="M0 1164 Q280 1120 540 1154 T1080 1129" fill="none" stroke={palette.water} strokeWidth={25+flow*10} strokeLinecap="round" opacity=".92"/>
+    <path d={`M-30 ${1152+Math.sin(frame*.07)*2} Q250 ${1112+Math.sin(frame*.07+1)*3} 540 ${1146+Math.sin(frame*.07+2)*2} T1110 ${1121+Math.sin(frame*.07+3)*3}`} fill="none" stroke="#A8E2E2" strokeWidth="5" strokeLinecap="round" opacity=".42"/>
+    <path d={`M-20 ${1171+Math.sin(frame*.055+1)*2} Q260 ${1131+Math.sin(frame*.055+2)*2} 540 ${1165+Math.sin(frame*.055+3)*2} T1100 ${1140+Math.sin(frame*.055+4)*2}`} fill="none" stroke="#D2F0E8" strokeWidth="2.5" strokeLinecap="round" opacity=".34"/>
+    <g fill="none" stroke="#D7F4EF" strokeLinecap="round" opacity=".36">
+      {Array.from({length:7},(_,i)=>{
+        const x=((i*173+frame*(1.8+i*.12))%1190)-55;
+        const y=1146+Math.sin((x+frame*2)*.012)*13+(i%3)*7;
+        return <path key={i} d={`M${x} ${y} q18 -4 38 0`} strokeWidth={2+(i%2)}/>;
+      })}
+    </g>
     <g transform="translate(850 1090)">
       <rect x="-76" y="-42" width="152" height="90" rx="12" fill="#182832" stroke="#87999E" strokeWidth="10"/>
       {[-52,-17,18,53].map(x=><path key={x} d={`M${x} -35 V40`} stroke="#8EA1A6" strokeWidth="9"/>)}
