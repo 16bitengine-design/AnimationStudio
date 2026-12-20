@@ -49,6 +49,12 @@ Public view counts do not disclose impressions, swipe-away rate, retention curve
 - This example is a sequence of visible, causally connected steps, not a list of disconnected facts. It starts with the process, explains what changes, then resolves the question.
 - The channel's exact internal script process and full production pipeline are not publicly documented. A contractor case study and freelancer portfolios provide partial evidence of modular 3D production; do not claim all videos use the same staff or software.
 
+**Thumbnail sample and visual packaging**
+- A public portfolio grid of selected Zack D. Films Shorts shows vertical cards with a single large 3D subject or mechanism, bright contrasting backgrounds, close crops, and brief on-image phrases in some examples. It is a selected work sample, not proof that every Zack thumbnail uses text or the same layout.
+- The image works as a miniature visual question: the subject itself is the curiosity object, rather than a collage of unrelated scenes.
+- For AnimationStudio, the transferable rule is one dominant story object/action with strong separation and a legible question. Avoid copied text treatment or recreating the exact thumbnail composition.
+- Source: https://chrisreillyportfolio.com/zackdfilms.php
+
 **Production evidence**
 - A 3D artist's public Zack D. Films case study describes over 100 short-form educational 3D videos, custom modelling, character animation, compositing, physics simulation, reusable templates, rapid prototyping and automated render/file organisation. It explicitly identifies the first 1–2 seconds as a critical hook window.
 - Another public production account describes a 3D pipeline with Blender and other tools, but this is an individual contributor's workflow, not an official complete tool list for the channel.
@@ -88,6 +94,20 @@ Public view counts do not disclose impressions, swipe-away rate, retention curve
 **Catalogue strategy**
 - The same song/theme is re-presented through variations, playlists, compilations, teaching resources and related topics. This builds a long-lived content library that can continue attracting viewers.
 - The transferable lesson is to build coherent episode families and playlists around an original channel promise, with distinct episodes that reward return visits. Do not re-upload near-identical stories as filler.
+
+**Additional sampled Animadinhos upload: “LIZARD DANCE - Animadinhos”**
+- The official video title is bilingual in the indexed metadata (“LIZARD DANCE - Animadinhos (Children's Music)”), published 19 September 2026; YouTube's indexed snapshot showed about 56.8M views.
+- Its description invites the family to sing and dance, introduces a lively lizard, credits the composer, then includes the song's simple narrative and repeated movement instructions (head bobbing, left/right). It ends with creator/copyright attribution and three directly relevant hashtags.
+- The story and activity are inseparable: a character encounters an unusual animal, the animal dances, then viewers are invited to repeat the action. Repetition makes the song participatory and easy to remember.
+- A different Animadinhos upload, “DANÇA DA GALINHA”, uses a similar formula but a different animal/action. Its public tracker reports materially lower performance than “LIZARD DANCE”; this is a useful warning that repeating a template does not guarantee the same reach.
+- Transferable lesson: recurring structure plus a fresh visual hook/creature/action; measure which specific premise/character/activity resonates rather than assuming all variants perform equally.
+- Source: https://www.youtube.com/watch?v=3xKvpM-Cbpc ; comparison: https://subsrank.com/video/SaxmCryNX2E
+
+**Additional sampled Super Simple videos: “This Is The Way” and “Do You Like Broccoli Ice Cream?”**
+- “This Is The Way” (8 June 2016; about 2.58B views in the indexed snapshot) packages a daily routine as a sequence of actions: wash face, comb hair, brush teeth, get dressed, go to school. The refrain repeats the same sentence structure while swapping the action. The official companion page adds gestures, worksheets and crafts.
+- “Do You Like Broccoli Ice Cream?” (9 October 2013; about 1.13B views in the indexed snapshot) uses a question/answer pattern: pair familiar foods, then combine them into an absurd pairing and reveal a clear “no”. The pattern repeats with new food combinations, teaching language through anticipation and humour.
+- Transferable lesson: one simple rule repeated with controlled variation can make a sequence easy to follow. For our channels, repeat a visual pattern but escalate or alter the consequence each time; do not duplicate nursery-song content or rely on literal repetition as a substitute for story development.
+- Sources: https://www.youtube.com/watch?v=4XLQpRI_wOQ ; https://supersimple.com/song/this-is-the-way/ ; https://www.youtube.com/watch?v=frN3nvhIHUk
 
 ### C. Alan Becker — wordless serial storytelling and world rules
 
