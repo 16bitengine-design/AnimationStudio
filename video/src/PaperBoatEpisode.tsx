@@ -91,21 +91,25 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {/* Runoff is shown only as local surface wetness and pools near the plant.
           No continuous river-to-plant ribbon or connector is drawn; the boat is unrelated. */}
       {/* Rain runoff advances through separate shallow patches over time, never a continuous channel. */}
-      {shot>=5 && <g opacity={smooth(local,0,70)*.9}>
-        {shot>=5 && <g opacity={shot===5?1:.48}>
-          <path d="M95 1210 Q132 1188 171 1206 Q195 1227 160 1243 Q112 1247 95 1210Z" fill="#438C98" opacity=".58"/>
-          <path d="M405 1232 Q450 1208 489 1230 Q510 1253 475 1267 Q429 1268 405 1232Z" fill="#438C98" opacity=".54"/>
-          <path d="M755 1205 Q794 1186 829 1207 Q849 1228 817 1244 Q774 1241 755 1205Z" fill="#438C98" opacity=".52"/>
+      {shot>=5 && <g opacity={smooth(local,0,48)*.96}>
+        {/* Broad, shallow wet pavement: irregular overlapping edges, never a hose-like route. */}
+        {shot>=5 && <g opacity={shot===5?1:.72}>
+          <path d="M62 1205 Q105 1175 164 1191 Q211 1202 218 1234 Q202 1261 145 1257 Q83 1251 62 1205Z" fill="#4CA9B5" opacity=".72"/>
+          <path d="M360 1225 Q407 1193 470 1208 Q525 1220 532 1251 Q512 1280 449 1277 Q385 1270 360 1225Z" fill="#4CA9B5" opacity=".68"/>
+          <path d="M720 1200 Q770 1175 827 1194 Q875 1210 876 1240 Q849 1266 790 1257 Q738 1249 720 1200Z" fill="#4CA9B5" opacity=".66"/>
+          <path d="M88 1202 Q130 1186 172 1202 M391 1221 Q444 1202 485 1221 M752 1198 Q800 1184 839 1203" fill="none" stroke="#B9F0E9" strokeWidth="7" strokeLinecap="round" opacity=".8"/>
         </g>}
-        {shot>=6 && <g opacity={shot===6?1:.58}>
-          <path d="M190 1310 Q230 1287 270 1309 Q291 1332 256 1349 Q211 1348 190 1310Z" fill="#438C98" opacity=".64"/>
-          <path d="M500 1338 Q540 1315 580 1337 Q601 1360 565 1376 Q521 1375 500 1338Z" fill="#438C98" opacity=".62"/>
-          <path d="M780 1300 Q819 1280 852 1300 Q870 1322 838 1338 Q797 1337 780 1300Z" fill="#438C98" opacity=".58"/>
+        {shot>=6 && <g opacity={shot===6?1:.78}>
+          <path d="M155 1300 Q205 1268 265 1290 Q318 1310 314 1347 Q289 1376 229 1363 Q173 1352 155 1300Z" fill="#4CA9B5" opacity=".76"/>
+          <path d="M452 1322 Q500 1292 561 1311 Q613 1330 609 1366 Q579 1394 520 1382 Q468 1370 452 1322Z" fill="#4CA9B5" opacity=".74"/>
+          <path d="M740 1295 Q787 1268 840 1287 Q887 1307 881 1340 Q854 1368 801 1355 Q755 1343 740 1295Z" fill="#4CA9B5" opacity=".7"/>
+          <path d="M187 1300 Q230 1285 272 1303 M486 1321 Q530 1305 570 1324 M769 1293 Q814 1278 850 1297" fill="none" stroke="#C4F5EF" strokeWidth="7" strokeLinecap="round" opacity=".84"/>
         </g>}
-        {shot>=7 && <g opacity={shot===7?1:.72}>
-          <path d="M275 1400 Q312 1378 347 1398 Q366 1420 335 1436 Q294 1436 275 1400Z" fill="#438C98" opacity=".7"/>
-          <path d="M390 1418 Q430 1395 465 1417 Q483 1440 450 1454 Q409 1453 390 1418Z" fill="#438C98" opacity=".68"/>
-          <path d="M500 1390 Q536 1370 570 1391 Q588 1413 557 1428 Q518 1426 500 1390Z" fill="#438C98" opacity=".62"/>
+        {shot>=7 && <g opacity={shot===7?1:.86}>
+          <path d="M235 1390 Q276 1358 326 1375 Q374 1393 371 1431 Q345 1460 294 1447 Q250 1436 235 1390Z" fill="#4CA9B5" opacity=".8"/>
+          <path d="M355 1408 Q398 1375 449 1394 Q496 1412 489 1448 Q462 1475 413 1461 Q370 1450 355 1408Z" fill="#4CA9B5" opacity=".78"/>
+          <path d="M474 1380 Q516 1352 563 1371 Q605 1390 599 1423 Q574 1450 527 1437 Q489 1427 474 1380Z" fill="#4CA9B5" opacity=".74"/>
+          <path d="M265 1387 Q307 1371 344 1391 M385 1405 Q425 1389 462 1408 M500 1378 Q540 1365 575 1384" fill="none" stroke="#D2FFF5" strokeWidth="8" strokeLinecap="round" opacity=".88"/>
         </g>}
       </g>}
       {shot>=8 && <g opacity={smooth(local,0,55)}>
