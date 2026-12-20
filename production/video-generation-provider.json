@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "blocked_no_provider_meets_required_free_throughput",
+  "budget_usd": 0,
+  "publishing": "disabled",
+  "provider": null,
+  "evaluated_candidates": [
+    {
+      "id": "huggingface-lightricks-ltx-2.5-zerogpu",
+      "model": "Lightricks/LTX-2.5",
+      "space": "https://huggingface.co/spaces/Lightricks/LTX-2.5",
+      "capability": [
+        "image_to_video",
+        "synchronized_audio_video",
+        "portrait_output"
+      ],
+      "current_demo_status": "running_on_zero_at_review",
+      "free_account_daily_quota_seconds": 300,
+      "gpu_size": "xlarge",
+      "quota_multiplier": 2,
+      "estimated_reservation_seconds_per_five_second_portrait_clip": 141,
+      "estimated_quota_seconds_per_clip": 282,
+      "estimated_clips_per_day": 1,
+      "production_approved": false,
+      "rejection_reason": "A free account has approximately enough quota for one five-second portrait clip per day, far below ten clips per episode or thirty clips for three daily episodes."
+    }
+  ],
+  "generation_enabled": false,
+  "fail_closed": true,
+  "no_paid_fallback": true,
+  "no_account_rotation": true,
+  "notes": "This is a provider research record, not an integration or proof that any video has been generated."
+}
