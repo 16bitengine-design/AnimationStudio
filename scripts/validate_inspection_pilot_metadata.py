@@ -30,6 +30,15 @@ def validate(data):
         description = episode.get("description", "")
         hashtags = episode.get("hashtags", [])
         brief = episode.get("thumbnail_brief", "")
+        target_id = episode.get("target_channel_id")
+        target_name = episode.get("target_channel_name", "")
+        comment = episode.get("comment", "")
+        if target_id != channel or not target_name.strip():
+            errors.append(f"{channel}: explicit target channel ID and readable channel name are required")
+        if episode.get("youtube_channel_id") is not None and not isinstance(episode.get("youtube_channel_id"), str):
+            errors.append(f"{channel}: configured YouTube channel ID must be a string or null")
+        if not isinstance(comment, str) or len(comment.strip()) < 20:
+            errors.append(f"{channel}: a meaningful ready-to-post comment is required")
         shared = words(title) & words(description) & words(" ".join(hashtags))
         if len(shared) < 3:
             errors.append(f"{channel}: title, description and hashtags need at least three shared meaningful words")
