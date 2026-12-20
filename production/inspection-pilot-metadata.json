@@ -6,43 +6,100 @@
     "title_description_hashtags_shared_distinct_words_minimum": 3,
     "thumbnail": "episode-specific original artwork; 9:16-safe composition with a central focal action; no generic channel template; no misleading elements",
     "description": "summarise the actual story without inventing scenes; no dialogue claims",
-    "hashtags": "include meaningful title words and channel discovery terms"
+    "hashtags": "include meaningful title words and channel discovery terms",
+    "ready_to_post_comment": "one episode-specific question or invitation for viewers; included separately in the upload package",
+    "target_channel": "stable internal channel ID and readable channel name; public YouTube channel ID remains null until supplied"
   },
   "episodes": [
     {
       "channel": "consequence-engine",
       "title": "The Domino That Stopped a Flood",
       "description": "A single Domino Stopped a Flood when one tiny fall triggered a chain of surprising consequences. Follow the Domino as water, gates and a hidden repair connect in a race to protect a town. The Flood is diverted, but the rescue comes with an unexpected cost.",
-      "hashtags": ["#Domino", "#Stopped", "#Flood", "#CauseAndEffect", "#VisualStory", "#Animation"],
-      "thumbnail_brief": "Cinematic close-up of a wooden domino tipping beside a rushing storm drain; miniature town and rising floodwater visible behind it; strong readable diagonal action, storm-blue atmosphere, warm window lights; no text."
+      "hashtags": [
+        "#Domino",
+        "#Stopped",
+        "#Flood",
+        "#CauseAndEffect",
+        "#VisualStory",
+        "#Animation"
+      ],
+      "thumbnail_brief": "Cinematic close-up of a wooden domino tipping beside a rushing storm drain; miniature town and rising floodwater visible behind it; strong readable diagonal action, storm-blue atmosphere, warm window lights; no text.",
+      "target_channel_id": "consequence-engine",
+      "target_channel_name": "Consequence Engine",
+      "youtube_channel_id": null,
+      "comment": "Which small action do you think made the biggest difference in this flood rescue?"
     },
     {
       "channel": "feelings-have-physics",
       "title": "The Worry That Filled the Room",
       "description": "A tiny Worry Filled the Room after an unopened letter became impossible to ignore. Watch the Worry grow as the room seems to shrink, then change when the letter is finally opened and a friend stays close. The Room becomes spacious again through a small act of courage and connection.",
-      "hashtags": ["#Worry", "#Filled", "#Room", "#EmotionalStory", "#Connection", "#Animation"],
-      "thumbnail_brief": "Expressive storybook interior with a young adult protagonist small in the foreground and a huge soft charcoal knot crowding the room; warm window light squeezed to a narrow beam; emotionally legible face and silhouette; no text."
+      "hashtags": [
+        "#Worry",
+        "#Filled",
+        "#Room",
+        "#EmotionalStory",
+        "#Connection",
+        "#Animation"
+      ],
+      "thumbnail_brief": "Expressive storybook interior with a young adult protagonist small in the foreground and a huge soft charcoal knot crowding the room; warm window light squeezed to a narrow beam; emotionally legible face and silhouette; no text.",
+      "target_channel_id": "feelings-have-physics",
+      "target_channel_name": "Feelings Have Physics",
+      "youtube_channel_id": null,
+      "comment": "Have you ever had a worry feel bigger the longer you avoided it?"
     },
     {
       "channel": "civilizations-of-the-impossible",
       "title": "The City That Followed the Sun",
       "description": "A moving City Followed the Sun across a frozen world to keep its people alive. One district refuses to move and begins to freeze as the City travels on. Discover why the Sun is more than daylight in this impossible civilization's survival story.",
-      "hashtags": ["#City", "#Followed", "#Sun", "#Worldbuilding", "#ScienceFantasy", "#Animation"],
-      "thumbnail_brief": "Monumental ring-shaped mobile city straddling a narrow golden band of sunlight above an immense frozen indigo plain; one outer district visibly slipping into shadow; grand scale and strong light contrast; no text."
+      "hashtags": [
+        "#City",
+        "#Followed",
+        "#Sun",
+        "#Worldbuilding",
+        "#ScienceFantasy",
+        "#Animation"
+      ],
+      "thumbnail_brief": "Monumental ring-shaped mobile city straddling a narrow golden band of sunlight above an immense frozen indigo plain; one outer district visibly slipping into shadow; grand scale and strong light contrast; no text.",
+      "target_channel_id": "civilizations-of-the-impossible",
+      "target_channel_name": "Civilizations of the Impossible",
+      "youtube_channel_id": null,
+      "comment": "Would you choose to stay in the sunlight or protect the district left behind?"
     },
     {
       "channel": "living-blueprint",
       "title": "The Bridge That Built Itself",
       "description": "A hidden mechanism wakes and a Bridge Built Itself across a dangerous ravine. Follow every hinge, rail, locking tooth and tension cable as the Bridge unfolds into a complete crossing. One traveller tests the structure before trusting it with the journey.",
-      "hashtags": ["#Bridge", "#Built", "#Itself", "#MechanicalDesign", "#Engineering", "#Animation"],
-      "thumbnail_brief": "Dramatic three-quarter view of a mechanical bridge unfolding across a deep ravine; visible hinge, interlocking centre joint and taut support cables; traveller gives scale; believable materials and crisp directional lighting; no text."
+      "hashtags": [
+        "#Bridge",
+        "#Built",
+        "#Itself",
+        "#MechanicalDesign",
+        "#Engineering",
+        "#Animation"
+      ],
+      "thumbnail_brief": "Dramatic three-quarter view of a mechanical bridge unfolding across a deep ravine; visible hinge, interlocking centre joint and taut support cables; traveller gives scale; believable materials and crisp directional lighting; no text.",
+      "target_channel_id": "living-blueprint",
+      "target_channel_name": "Living Blueprint",
+      "youtube_channel_id": null,
+      "comment": "Which part of this self-building bridge would you trust the most?"
     },
     {
       "channel": "the-unseen-connection",
       "title": "The Shadow That Arrived First",
       "description": "A strange Shadow Arrived First on an empty moonlit street, before anyone could explain who cast it. Three clues lead a girl from a red scarf to a locked gate and a hidden lantern signal. The Shadow finally reveals the person waiting just beyond the street.",
-      "hashtags": ["#Shadow", "#Arrived", "#First", "#Mystery", "#VisualClues", "#Animation"],
-      "thumbnail_brief": "Empty wet cobblestone street at night; a long human shadow curves around a corner with no visible owner; a red scarf lies in the foreground and a tiny warm lantern reflection glows in a puddle; suspenseful blue-black palette; no text."
+      "hashtags": [
+        "#Shadow",
+        "#Arrived",
+        "#First",
+        "#Mystery",
+        "#VisualClues",
+        "#Animation"
+      ],
+      "thumbnail_brief": "Empty wet cobblestone street at night; a long human shadow curves around a corner with no visible owner; a red scarf lies in the foreground and a tiny warm lantern reflection glows in a puddle; suspenseful blue-black palette; no text.",
+      "target_channel_id": "the-unseen-connection",
+      "target_channel_name": "The Unseen Connection",
+      "youtube_channel_id": null,
+      "comment": "What was the first clue that made you suspect the shadow had a story of its own?"
     }
   ]
 }
