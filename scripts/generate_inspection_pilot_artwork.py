@@ -19,7 +19,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 MODEL_URL = "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/"
@@ -89,6 +89,13 @@ def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
         "character portrait, or establishing view. Keep the camera close enough that "
         "the action is readable on a phone screen. "
         "Preserve the episode visual design and continuity shown in supplied references. "
+        "Render crisp high-detail materials, clean well-defined edges, controlled fine texture, "
+        "clear silhouette separation, natural high-dynamic-range lighting and rich but restrained "
+        "color. Keep the main subject sharply focused; avoid haze, muddy detail, grain, noise, "
+        "compression artifacts, soft focus, plastic surfaces, oversharpening halos and excessive "
+        "micro-detail. Maintain physically coherent anatomy, perspective, object geometry and "
+        "mechanical connections. Use one dominant focal action and ensure it remains readable "
+        "when viewed small on a phone. "
         "No typography, captions, logos, watermarks, borders, panels or collage. "
         "SHOT DESCRIPTION: " + prompt
     )
@@ -240,7 +247,10 @@ def main() -> int:
                            args.seed + sum(ord(c) for c in channel), account, token)
             with Image.open(io.BytesIO(raw)) as image:
                 image = image.convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
-                image.save(target, format="JPEG", quality=94, optimize=True)
+                # A restrained finishing pass counters interpolation softness; it cannot
+                # recover detail absent from the model's source resolution.
+                image = image.filter(ImageFilter.UnsharpMask(radius=1.15, percent=115, threshold=4))
+                image.save(target, format="JPEG", quality=96, subsampling=0, optimize=True)
             if channel not in anchors:
                 anchors[channel] = target
             previous[channel] = target
