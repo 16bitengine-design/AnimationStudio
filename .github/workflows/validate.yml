@@ -10,6 +10,8 @@ on:
       - "scripts/**"
       - "tests/**"
       - "research/sources.json"
+      - "SKILL.md"
+      - ".claude/skills/animationstudio/SKILL.md"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
@@ -41,6 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate canonical and Claude skill synchronisation
+        run: python scripts/validate_skill_sync.py
       - name: Validate topic libraries
         run: python scripts/validate_topics.py
       - name: Run automated tests
