@@ -166,3 +166,19 @@ When a concept borrows a real natural or scientific principle:
 - Do not turn the episode into an explanation or lecture unless that is independently the strongest creative idea.
 
 Topic discovery should explore a broad mix of fully invented concepts and selectively nature- or science-inspired concepts. Do not impose a quota or target percentage for scientific inspiration. Score all concepts on originality, clarity, emotional impact, visual potential, pacing, and payoff; reward a natural/scientific insight only when it improves those qualities.
+
+## Independent animation and camera layers (mandatory)
+
+Camera movement and scene animation must be designed, controlled, and rendered as independent systems/layers, then composited deliberately. Do not bake camera movement into environmental effects or make screen-space effects inherit world-space motion unintentionally.
+
+- **World-space animation:** characters, props, water, weather interacting with the environment, moving machinery, and other scene objects move according to their own scene coordinates and timing.
+- **Camera system:** framing, pan, tilt, zoom, tracking, shake, focus, and transitions are controlled independently from object animation. A camera move must not change an object's intended speed, direction, or behaviour.
+- **Screen-space effects:** overlays such as rain falling across the camera view, lens effects, UI, and selected atmospheric treatments are rendered in screen/camera space when they are intended to remain stable relative to the frame. They must not accidentally follow a tracked object or the river.
+- **Depth and parallax:** foreground, midground, and background layers may respond differently to camera movement when the visual direction calls for it. Preserve coherent perspective and spatial continuity.
+- **Compositing:** layer order, masks, clipping, lighting, transparency, and occlusion must be explicit. Effects should interact with world objects only when that interaction is intentional and visibly convincing.
+- **Independent timing:** camera keyframes and object/effect animation timelines must be independently adjustable and testable. Synchronise them only through deliberate story events or documented constraints.
+- **Weather direction and coverage:** rain, snow, wind-blown particles, and similar effects must have a clear, consistent direction, believable speed and distribution, and appropriate depth. If the weather is meant to cover the whole scene, it must cover the full camera frame consistently; it must not appear to follow a river, character, or camera-tracked prop unless that is an intentional effect.
+- **Shot-level validation:** inspect camera movement and each major animated layer separately, then inspect the final composite. Check that camera movement does not drag screen-space effects, that world-space objects remain anchored to the environment, and that all movement directions are legible.
+- **Rendering architecture:** separate layers or render passes logically; use independent render processes only when technically useful and affordable. The rule requires independent control and compositing, not needless duplicate renders or extra cost.
+
+A scene fails visual QA if camera motion unintentionally changes the direction, speed, coverage, or apparent attachment of another animation layer. This rule applies to all five channels and every rendering approach.
