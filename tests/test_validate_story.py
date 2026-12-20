@@ -31,7 +31,15 @@ def valid_story():
             {"name": name, "visual_action": action, "audience_understands": meaning}
             for name, action, meaning in beats
         ],
-        "visual_bible": {\n            "art_direction": "Painterly dimensional 2D with tactile cinematic detail.",\n            "environment": "A rainy street corner with textured pavement and a visible drain.",\n            "palette": "Deep teal, slate grey, amber paper and muted moss green.",\n            "lighting": "Soft overcast skylight with reflective highlights and shadows.",\n            "materials": "Fibrous folded paper, rough stone, wet asphalt and damp soil.",\n            "hero_subjects": "A folded amber boat and a small drooping seedling.",\n            "continuity_anchors": "The boat stays amber and the seedling stays in its pavement crack.",\n        },\n        "shots": shots,
+        "visual_bible": {
+            "art_direction": "Painterly dimensional 2D with tactile cinematic detail.",
+            "environment": "A rainy street corner with textured pavement and a visible drain.",
+            "palette": "Deep teal, slate grey, amber paper and muted moss green.",
+            "lighting": "Soft overcast skylight with reflective highlights and shadows.",
+            "materials": "Fibrous folded paper, rough stone, wet asphalt and damp soil.",
+            "hero_subjects": "A folded amber boat and a small drooping seedling.",
+            "continuity_anchors": "The boat stays amber and the seedling stays in its pavement crack.",
+        },\n        "shots": shots,
         "causal_chains": [
             {
                 "id": "runoff-to-plant",
