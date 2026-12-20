@@ -87,29 +87,25 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       <Street frame={frame}/>
       <Gutter frame={frame} flow={waterFlow}/>
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
-      {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
+      {shot>=3 && shot<=6 && <g transform={`translate(${560+22*p} 1100) rotate(${-54*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
       {shot>=6 && <g>
-        <path d="M850 1140 C838 1160 862 1185 838 1204 C816 1223 790 1228 778 1250 C760 1278 742 1288 716 1306 C690 1324 674 1345 646 1362 C620 1378 602 1392 574 1408 C546 1425 528 1446 500 1458 C474 1470 452 1482 430 1490 C410 1498 398 1505 390 1510" stroke="#438C98" strokeWidth={shot>=8?6:4} strokeLinecap="round" fill="none" opacity=".52"/>
-        <g fill="#438C98" opacity=".72">
-          <path d="M824 1190 q20 -10 28 7 q-2 17 -20 18 q-18 -5 -8 -25Z"/>
-          <path d="M760 1262 q25 -12 34 5 q-5 20 -27 19 q-18 -7 -7 -24Z"/>
-          <path d="M688 1320 q24 -11 32 5 q-4 18 -25 19 q-18 -6 -7 -24Z"/>
-          <path d="M610 1380 q22 -10 30 6 q-3 18 -24 18 q-18 -6 -6 -24Z"/>
-          <path d="M520 1440 q25 -12 34 5 q-4 20 -28 20 q-17 -7 -6 -25Z"/>
-          <path d="M420 1484 q26 -10 38 7 q-4 18 -28 19 q-19 -6 -10 -26Z"/>
-          <path d="M360 1508 q28 -12 48 2 q8 12 -8 20 q-29 6 -45 -7 q-8 -8 5 -15Z"/>
+        {/* Shallow overflow spreads over open pavement; it is not a pipe or bead-chain. */}
+        <path d="M850 1140 C832 1160 856 1185 830 1205 C805 1228 790 1242 770 1260 C748 1280 730 1292 710 1310 C685 1334 666 1350 642 1365 C615 1384 596 1400 570 1414 C544 1428 526 1448 500 1460 C472 1475 450 1490 430 1498 C410 1507 400 1512 390 1510 C400 1494 416 1480 438 1484 C462 1468 480 1454 510 1442 C535 1428 554 1408 582 1395 C605 1380 624 1360 650 1346 C676 1328 692 1308 718 1292 C738 1274 756 1250 780 1238 C804 1218 818 1198 838 1176 C850 1162 856 1150 850 1140 Z" fill="#438C98" opacity={shot>=8?.62:.48}/>
+        <path d="M850 1140 C832 1160 856 1185 830 1205 C805 1228 790 1242 770 1260 C748 1280 730 1292 710 1310 C685 1334 666 1350 642 1365 C615 1384 596 1400 570 1414 C544 1428 526 1448 500 1460 C472 1475 450 1490 430 1498" stroke="#B5F0E7" strokeWidth="5" strokeLinecap="round" strokeDasharray="18 44" strokeDashoffset={-frame*7} fill="none" opacity=".65"/>
+        <g fill="#438C98" opacity=".55">
+          <ellipse cx="824" cy="1190" rx="31" ry="12" transform="rotate(-28 824 1190)"/>
+          <ellipse cx="766" cy="1255" rx="38" ry="14" transform="rotate(-35 766 1255)"/>
+          <ellipse cx="700" cy="1318" rx="34" ry="13" transform="rotate(-30 700 1318)"/>
+          <ellipse cx="630" cy="1370" rx="40" ry="15" transform="rotate(-32 630 1370)"/>
+          <ellipse cx="555" cy="1420" rx="36" ry="14" transform="rotate(-28 555 1420)"/>
+          <ellipse cx="475" cy="1470" rx="42" ry="16" transform="rotate(-22 475 1470)"/>
+          <ellipse cx="390" cy="1510" rx={shot>=9?88:54} ry={shot>=9?25:15}/>
         </g>
-        <g fill="none" stroke="#D4FFF4" strokeWidth="3" strokeLinecap="round" opacity=".82">
-          <path d="M824 1195 q9 -7 15 -2"/>
-          <path d="M755 1267 q10 -7 17 -3"/>
-          <path d="M680 1325 q9 -6 15 -2"/>
-          <path d="M604 1385 q9 -6 15 -2"/>
-          <path d="M515 1445 q9 -6 16 -2"/>
-          <path d="M410 1492 q9 -6 15 -2"/>
+        <g fill="none" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" opacity=".78">
+          <path d="M812 1188 q15 -10 27 -4 M748 1258 q16 -10 29 -4 M680 1320 q16 -9 28 -3 M608 1378 q15 -9 28 -4 M530 1430 q16 -8 28 -3 M438 1484 q14 -7 25 -3"/>
         </g>
-        <ellipse cx="390" cy="1510" rx={shot>=9?70:42} ry={shot>=9?16:10} fill="#438C98" opacity=".72"/>        <path d="M835 1170 q18 8 4 22 M790 1250 q18 8 2 24 M700 1340 q18 7 0 20 M600 1400 q16 7 0 18 M480 1470 q12 5 0 15" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".85"/>
       </g>}
-      <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-8*p:0}/></g>
+      <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-16*p:0}/></g>
       
       <g transform={`translate(390 1500)`}>
         <Seedling x={0} y={0} growth={plantGrowth}/>
