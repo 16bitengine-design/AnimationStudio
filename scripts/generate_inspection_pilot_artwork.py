@@ -140,6 +140,21 @@ def main() -> int:
         print("--limit must be between 1 and 50.", file=sys.stderr)
         return 2
 
+    # Interleave channels so a small test batch covers every channel instead
+    # of spending the whole quota on the first channel in the source file.
+    by_channel: dict[str, list[dict]] = {}
+    for shot in shots:
+        by_channel.setdefault(str(shot["channel"]), []).append(shot)
+    selected: list[dict] = []
+    while len(selected) < args.limit:
+        added = False
+        for channel_shots in by_channel.values():
+            if channel_shots and len(selected) < args.limit:
+                selected.append(channel_shots.pop(0))
+                added = True
+        if not added:
+            break
+
     args.output.mkdir(parents=True, exist_ok=True)
     anchors: dict[str, Path] = {}
     previous: dict[str, Path] = {}
@@ -158,7 +173,7 @@ def main() -> int:
     }
 
     try:
-        for index, shot in enumerate(shots[:args.limit], start=1):
+        for index, shot in enumerate(selected, start=1):
             channel = str(shot["channel"])
             shot_id = str(shot["shot_id"]).zfill(2)
             folder = args.output / channel
