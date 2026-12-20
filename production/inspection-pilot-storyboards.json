@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "status": "storyboard_ready_for_artwork_and_render_integration",
+  "global_constraints": {
+    "duration_seconds": 50,
+    "aspect_ratio": "9:16",
+    "dialogue": "none",
+    "captions": "none",
+    "budget_usd": 0,
+    "publishing": "disabled",
+    "shot_duration_seconds": 5,
+    "timeline_rule": "10 contiguous shots; each shot is used once in order; no gaps or unassigned frames",
+    "artwork_rule": "Original episode-specific artwork; no placeholder geometry; each shot requires an approved artwork/scene asset before render approval"
+  },
+  "pilots": [
+    {
+      "channel": "consequence-engine",
+      "title": "The Domino That Stopped a Flood",
+      "visual_identity": "cinematic miniature-town realism; warm practical windows against storm-blue rain; tactile wood, stone and water; fast causal camera-follow moves",
+      "story_logic": "A domino falls, nudges a loose drain lever, opens a blocked sluice, diverts a rising stream into an empty retention basin, and saves the town. The final shot reveals the domino's tiny painted maker-mark matches a missing tile in the floodgate control, showing the chain was accidentally set in motion by a child's earlier repair.",
+      "shots": [
+        [
+          "01",
+          "0-5",
+          "Establish a miniature riverside town under heavy rain; the stream is visibly rising toward the lowest street. A single oversized wooden domino stands beside a gutter.",
+          "Rising water and domino in one readable composition."
+        ],
+        [
+          "02",
+          "5-10",
+          "A gust and trickle of water tip the domino; it falls toward a second domino balanced on the gutter edge.",
+          "Show contact and transfer of motion clearly."
+        ],
+        [
+          "03",
+          "10-15",
+          "The second domino strikes a rusty lever; close-up shows the lever rotate down and a jammed drain grate shudder.",
+          "The lever is physically connected to the grate mechanism."
+        ],
+        [
+          "04",
+          "15-20",
+          "The grate lifts; trapped leaves and branches surge out with the water.",
+          "The obstruction exits the drain; flow visibly increases."
+        ],
+        [
+          "05",
+          "20-25",
+          "Camera tracks the water racing through a stone channel toward a closed sluice gate.",
+          "Continuous direction of flow, no teleporting water."
+        ],
+        [
+          "06",
+          "25-30",
+          "A floating branch catches the sluice release ring and pulls it; the gate begins to rise.",
+          "Branch-to-ring contact is shown before gate movement."
+        ],
+        [
+          "07",
+          "30-35",
+          "The opened sluice redirects the torrent into a broad empty retention basin outside town.",
+          "Show the diverted stream splitting away from houses."
+        ],
+        [
+          "08",
+          "35-40",
+          "The water level on the town street stops climbing; residents open doors and look toward the now-still threshold.",
+          "Clear before/after waterline comparison."
+        ],
+        [
+          "09",
+          "40-45",
+          "The basin fills; a small island of dry ground remains around a tiny workshop and its child-sized repair tools.",
+          "A visible cost: the workshop's lower storage room is flooded."
+        ],
+        [
+          "10",
+          "45-50",
+          "Close-up of the fallen domino: its painted maker-mark matches the missing emblem on the repaired sluice lever; pull back to show the child watching the saved town and flooded workshop.",
+          "Resolve the causal chain and reveal the unintended cost without text."
+        ]
+      ]
+    },
+    {
+      "channel": "feelings-have-physics",
+      "title": "The Worry That Filled the Room",
+      "visual_identity": "expressive hand-painted 2.5D storybook; soft tactile interiors; gentle warm/cool lighting shifts; elastic scale and spatial metaphor; one consistent young adult protagonist",
+      "story_logic": "A tiny dark, soft-edged floating knot appears when the protagonist notices an unopened letter. Avoiding it makes the knot grow and crowd the room. When the protagonist opens the letter and lets a friend sit beside them, the knot becomes small enough to hold and then dissolves into harmless threads. The letter reveals a manageable appointment change, not catastrophe.",
+      "shots": [
+        [
+          "01",
+          "0-5",
+          "A calm, warmly lit room. Protagonist notices a plain envelope on the table; a tiny charcoal-coloured floating knot appears above it.",
+          "The knot is small and tied visually to the envelope."
+        ],
+        [
+          "02",
+          "5-10",
+          "Protagonist turns away and busies themself; the knot grows to the size of a fist and follows at shoulder height.",
+          "Avoidance visibly feeds its growth."
+        ],
+        [
+          "03",
+          "10-15",
+          "Protagonist tries to read, eat and rest; the knot expands each time the envelope enters view.",
+          "Three quick readable actions; knot grows consistently."
+        ],
+        [
+          "04",
+          "15-20",
+          "The room subtly compresses as the knot swells to torso size; protagonist's posture folds inward.",
+          "Use room scale and body language, not text."
+        ],
+        [
+          "05",
+          "20-25",
+          "The knot becomes room-sized, blocking the window light; protagonist is squeezed into a narrow patch of floor.",
+          "Peak emotional pressure; keep protagonist visible."
+        ],
+        [
+          "06",
+          "25-30",
+          "A friend knocks and enters; the knot looms between them, but the friend calmly sits nearby without touching it.",
+          "A second person provides presence, not a magical fix."
+        ],
+        [
+          "07",
+          "30-35",
+          "Protagonist takes the envelope, hands trembling; the friend stays beside them as they open it.",
+          "The action of facing the worry begins."
+        ],
+        [
+          "08",
+          "35-40",
+          "Inside is a simple appointment rescheduling card with a new date symbol; the protagonist's shoulders relax as the knot shrinks to a small bundle.",
+          "The worry is real but manageable; no legible text required."
+        ],
+        [
+          "09",
+          "40-45",
+          "Protagonist and friend place the small knot on the table and gently untangle it into soft threads.",
+          "Sharing and understanding reduce its power."
+        ],
+        [
+          "10",
+          "45-50",
+          "Threads drift into warm window light; protagonist and friend sit together in the now-spacious room, envelope open on the table.",
+          "End on connection and restored space."
+        ]
+      ]
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "title": "The City That Followed the Sun",
+      "visual_identity": "monumental science-fantasy matte-painting world; architectural silhouettes, immense scale, amber sun-band against deep indigo terrain; deliberate sweeping camera moves",
+      "story_logic": "A city built on a colossal circular crawler moves across a dark plain to keep its districts inside a narrow moving band of sunlight. One outer district locks its wheels to remain in the shade, then its crops and solar towers fail. The district unlocks and rejoins the city, revealing that the moving sunlight is the only safe warmth above a frozen world.",
+      "shots": [
+        [
+          "01",
+          "0-5",
+          "Wide reveal: a colossal ring-shaped city on articulated crawler legs travels across a frozen plain beneath a narrow golden band of sunlight.",
+          "Establish city scale, frozen world and moving light band."
+        ],
+        [
+          "02",
+          "5-10",
+          "Camera glides over districts: sunlit gardens glow while the trailing outer district begins slipping into blue shadow.",
+          "Show why the city tracks the sunlight."
+        ],
+        [
+          "03",
+          "10-15",
+          "A district council locks its massive wheel-brakes; the district stops while the main city continues forward.",
+          "Make the brake mechanism visible."
+        ],
+        [
+          "04",
+          "15-20",
+          "The district falls outside the sunlight band; glass roofs frost over and garden leaves droop.",
+          "Direct physical consequence of leaving the light."
+        ],
+        [
+          "05",
+          "20-25",
+          "Solar towers dim one by one; a great heat conduit running from the city to the district cools and darkens.",
+          "One connected system communicates dependence."
+        ],
+        [
+          "06",
+          "25-30",
+          "Inside the district, residents gather around a failing greenhouse; frost creeps across the inner glass.",
+          "Human scale emotional stakes."
+        ],
+        [
+          "07",
+          "30-35",
+          "A child notices the main city's golden reflection moving across a distant ice ridge and points toward the light band.",
+          "A visual clue that escape is possible."
+        ],
+        [
+          "08",
+          "35-40",
+          "Workers release the wheel-brakes; huge gears engage and the district begins rolling after the city.",
+          "Show brake release, gear engagement and movement."
+        ],
+        [
+          "09",
+          "40-45",
+          "The district re-enters the golden band; frost retreats from glass and the heat conduit glows again.",
+          "Clear reversal of the earlier consequences."
+        ],
+        [
+          "10",
+          "45-50",
+          "Pull back to the full city moving as one across the frozen world, its warm districts forming a luminous ring in the darkness.",
+          "Reveal the city travels to survive, not for spectacle alone."
+        ]
+      ]
+    },
+    {
+      "channel": "living-blueprint",
+      "title": "The Bridge That Built Itself",
+      "visual_identity": "premium mechanical-design animation; brushed metal, timber, cables and believable joints; crisp directional lighting; macro-to-wide camera language; physically legible assembly",
+      "story_logic": "A traveller reaches a broken ravine crossing and finds an old foundation socket. Inserting a recovered locking pin activates a counterweighted bridge stored in the cliff walls. Each section unfolds, hinges, locks and tensions in a visible sequence, creating a safe crossing. The traveller tests the load before crossing.",
+      "shots": [
+        [
+          "01",
+          "0-5",
+          "A traveller reaches a ravine; the old bridge is broken and the opposite path is visible beyond the gap.",
+          "Establish destination and obstacle in one wide view."
+        ],
+        [
+          "02",
+          "5-10",
+          "Close-up: traveller finds a metal locking pin beside a foundation socket with a matching empty slot.",
+          "Make pin and socket visibly compatible."
+        ],
+        [
+          "03",
+          "10-15",
+          "Pin slides into socket; internal gears rotate behind a cutaway panel and a counterweight drops inside the cliff.",
+          "Show input, gear motion and stored energy."
+        ],
+        [
+          "04",
+          "15-20",
+          "A first timber-and-metal bridge segment swings out on a large hinge from the near cliff.",
+          "One clear pivot axis; no floating parts."
+        ],
+        [
+          "05",
+          "20-25",
+          "A second segment telescopes from the far cliff, guided by rails and rollers.",
+          "Show rails, rollers and direction of travel."
+        ],
+        [
+          "06",
+          "25-30",
+          "The two segments meet; interlocking teeth align and a central locking bolt slides across.",
+          "Close-up of alignment and lock engagement."
+        ],
+        [
+          "07",
+          "30-35",
+          "Side view: tension cables unspool from anchor drums and tighten beneath the bridge.",
+          "Cable ends remain attached to visible anchors."
+        ],
+        [
+          "08",
+          "35-40",
+          "The bridge settles; supports brace against rock and a load indicator needle steadies in the safe zone without readable text.",
+          "Mechanical stability shown visually."
+        ],
+        [
+          "09",
+          "40-45",
+          "Traveller places one foot on the bridge, pauses, then transfers weight; the deck flexes slightly and returns.",
+          "Credible load test, no exaggerated bounce."
+        ],
+        [
+          "10",
+          "45-50",
+          "Traveller crosses as the camera pulls wide to show the complete bridge spanning the ravine, every support and cable in place.",
+          "Complete transformation and purpose clearly resolved."
+        ]
+      ]
+    },
+    {
+      "channel": "the-unseen-connection",
+      "title": "The Shadow That Arrived First",
+      "visual_identity": "stylish nocturnal mystery; wet cobblestones, moonlit blue-black palette, selective amber windows, long expressive shadows; controlled suspense and precise clue framing",
+      "story_logic": "A moving shadow crosses an empty street before its owner appears. It pauses at three places: a dropped red scarf, a locked gate, and a puddle reflecting a lit upstairs window. A girl follows the clues and discovers the shadow belongs to her missing grandfather, who is trapped just beyond the gate; the puddle reflection reveals his lantern signal. The shadow was cast through a narrow opening before he could reach the street.",
+      "shots": [
+        [
+          "01",
+          "0-5",
+          "Empty moonlit street. A long human shadow slides around a corner while no person is visible.",
+          "Immediate impossible event; keep street empty."
+        ],
+        [
+          "02",
+          "5-10",
+          "The shadow stops beside a red scarf lying on the wet stones, then points toward a nearby gate.",
+          "First clue: scarf."
+        ],
+        [
+          "03",
+          "10-15",
+          "A girl enters, finds the scarf and recognises it; she looks from scarf to the gate.",
+          "Establish personal connection through recognition."
+        ],
+        [
+          "04",
+          "15-20",
+          "The shadow stretches beneath the locked gate and curls around its latch, but no body appears.",
+          "Second clue: the gate is the barrier."
+        ],
+        [
+          "05",
+          "20-25",
+          "The girl tries the gate; it will not open. The shadow retreats toward a puddle reflecting a warm upstairs light.",
+          "Action and clue direct the next move."
+        ],
+        [
+          "06",
+          "25-30",
+          "In the puddle reflection, a tiny lantern flashes twice in an upstairs window; the real window is hidden from the street by the roofline.",
+          "Third clue: reflection reveals what direct view cannot."
+        ],
+        [
+          "07",
+          "30-35",
+          "The girl follows the reflected direction to a narrow side passage and discovers a small opening behind the gate.",
+          "Show route from clue to physical location."
+        ],
+        [
+          "08",
+          "35-40",
+          "A lantern appears through the opening; a hand reaches out and retrieves the red scarf.",
+          "Reveal the missing person is nearby."
+        ],
+        [
+          "09",
+          "40-45",
+          "The gate opens from inside; grandfather steps into the moonlight and his body finally aligns with the long shadow.",
+          "Explain the shadow's owner and early arrival."
+        ],
+        [
+          "10",
+          "45-50",
+          "Girl and grandfather embrace; the lantern glow joins their shadows on the wet street as the camera rises.",
+          "Resolve all three clues in one warm image."
+        ]
+      ]
+    }
+  ]
+}
