@@ -20,7 +20,7 @@ def validate_story(story: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(story, dict):
         return ["Story plan must be a JSON object."]
-    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible", "duration_seconds"}
+    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible", "duration_seconds", "ambient_continuity"}
     missing = sorted(required - set(story))
     if missing:
         errors.append("Missing fields: " + ", ".join(missing))
@@ -138,6 +138,30 @@ def validate_story(story: dict) -> list[str]:
         for i, item in enumerate(continuity, 1):
             if not isinstance(item, dict) or not isinstance(item.get("element"), str) or len(item["element"]) < 2 or not isinstance(item.get("rule"), str) or len(item["rule"]) < 8:
                 errors.append(f"Continuity rule {i} needs an element and a rule.")
+
+    ambient = story["ambient_continuity"]
+    if not isinstance(ambient, list) or not ambient:
+        errors.append("ambient_continuity must define at least one persistent environmental element.")
+    else:
+        known_shots = {
+            shot.get("shot_id") for shot in (shots if isinstance(shots, list) else [])
+            if isinstance(shot, dict)
+        }
+        for i, item in enumerate(ambient, 1):
+            if not isinstance(item, dict):
+                errors.append(f"Ambient continuity {i} must be an object.")
+                continue
+            if not isinstance(item.get("element"), str) or not item["element"].strip():
+                errors.append(f"Ambient continuity {i} needs an element name.")
+            if item.get("required") is not True:
+                errors.append(f"Ambient continuity {i} must explicitly set required=true.")
+            refs = item.get("coverage_shots")
+            if not isinstance(refs, list) or refs != [shot.get("shot_id") for shot in shots if isinstance(shot, dict)]:
+                errors.append(f"Ambient continuity {i} coverage_shots must cover every shot in order without gaps.")
+            for field in ("visual_behavior", "audio_behavior"):
+                value = item.get(field)
+                if not isinstance(value, str) or len(value.strip()) < 20:
+                    errors.append(f"Ambient continuity {i} needs a detailed {field}.")
 
     mute = story["mute_test"]
     if not isinstance(mute, dict) or mute.get("essential_plot_is_visual") is not True or not isinstance(mute.get("test_notes"), str) or len(mute["test_notes"]) < 20:
