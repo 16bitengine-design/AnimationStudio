@@ -11,14 +11,19 @@ def build(manifest:dict, channel:str, root:Path, story:dict)->dict:
     if pilot is None: raise ValueError(f"{channel}: storyboard pilot not found")
     shot_specs={str(item[0]).zfill(2):{"action":item[2],"visual_requirement":item[3]} for item in pilot.get("shots",[])}
     assets=[a for a in manifest.get("assets",[]) if a.get("channel")==channel]
-    if len(assets)!=10: raise ValueError(f"{channel}: expected ten generated artwork assets, found {len(assets)}")
+    if not 1 <= len(assets) <= 10: raise ValueError(f"{channel}: expected between one and ten generated artwork assets, found {len(assets)}")
+    shot_ids=[str(a.get("shot_id","")).zfill(2) for a in assets]
+    if len(set(shot_ids)) != len(shot_ids) or set(shot_ids)-set(shot_specs): raise ValueError(f"{channel}: artwork manifest contains duplicate or unknown storyboard shot IDs")
     reviews=[]
     for asset in sorted(assets,key=lambda a:str(a.get("shot_id",""))):
         path=(root/"artwork-review"/asset["file"]).resolve()
         if root.resolve() not in path.parents or not path.is_file(): raise ValueError(f"missing or unsafe artwork file: {asset.get('file')}")
+        shot_id=str(asset["shot_id"]).zfill(2)
+        if not shot_specs.get(shot_id,{}).get("action") or not shot_specs.get(shot_id,{}).get("visual_requirement"):
+            raise ValueError(f"{channel} shot {shot_id}: storyboard requirements are missing")
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=asset.get("sha256"): raise ValueError(f"artwork hash mismatch: {asset.get('file')}")
-        reviews.append({"channel":channel,"episode_title":pilot.get("title",""),"shot_id":str(asset["shot_id"]).zfill(2),"storyboard_action":shot_specs.get(str(asset["shot_id"]).zfill(2),{}).get("action",""),"storyboard_visual_requirement":shot_specs.get(str(asset["shot_id"]).zfill(2),{}).get("visual_requirement",""),"file":str(path.relative_to(root.resolve())),"sha256":digest,
+        reviews.append({"channel":channel,"episode_title":pilot.get("title",""),"shot_id":shot_id,"storyboard_action":shot_specs[shot_id]["action"],"storyboard_visual_requirement":shot_specs[shot_id]["visual_requirement"],"file":str(path.relative_to(root.resolve())),"sha256":digest,
           "passes":[{"pass_id":pid,"reviewer":"","reviewed_at_utc":"","file_sha256":digest,"checks":{check:"pending" for check in ({"brief_compliance":["storyboard_action_visible","all_named_objects_present","shot_purpose_and_framing_match","no_unrequested_story_elements"],"technical_and_visual_quality":["1080x1920_rgb_jpeg_verified","100_percent_detail_and_edges_checked","phone_size_readability_checked","lighting_color_and_physical_coherence_checked","no_generation_artifacts_or_text"],"continuity_and_episode_fit":["episode_anchor_match_checked","adjacent_shot_continuity_checked","character_prop_environment_consistency_checked","channel_visual_identity_checked"],"post_repair_final_confirmation":["final_file_reopened_and_rechecked","all_prior_defects_resolved","final_scores_confirmed","final_hash_matches_all_reviews"]}[pid])},"scores":{},"critical_defects":[],"findings":""} for pid in PASS_IDS],
           "rights_review":{"reviewed":False,"commercial_use_approved":False,"licence_evidence":""},"final_status":"pending_review"})
     return {"status":"template_only_not_approved","channel":channel,"reviews":reviews}
