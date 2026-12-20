@@ -485,3 +485,8 @@ Creative review must assess story clarity, focal hierarchy, visual polish, chann
 6. Only after the first episode passes, adapt the proven shared capabilities to the remaining four channels.
 
 The user's approved direction does not relax any existing constraints: 45–60 seconds inclusive, vertical 9:16, original concepts and expression, cloud-first, USD $0, no public publishing, and no rollout to the other four demonstration episodes before the first one passes review.
+
+
+## Sequential episode artwork production (mandatory)
+
+Artwork generation and visual approval must proceed one complete episode at a time, never as a five-channel batch. The workflow must accept exactly one selected channel per run, generate only that channel's storyboard shots, and preserve other channels' review assets and manifests. Generate the selected episode's complete ten-shot artwork set (or resume only that same episode) before beginning another channel. Review every shot against the mandatory artwork quality standard, regenerate rejected shots, and approve the episode's complete artwork set before rendering. After rendering, inspect the actual video and pass technical and creative QA before opening artwork production for the next channel. A prior mixed-channel pilot batch may be used as a resume source, but assets for the selected channel must be replaceable without deleting or altering other channels' records. Keep generated artwork review-only until human visual review and separate rights approval are complete. Enforce a single active artwork-generation workflow with concurrency control and keep batch sizes within verified free provider quota.
