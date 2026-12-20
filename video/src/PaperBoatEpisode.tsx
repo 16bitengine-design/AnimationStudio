@@ -89,20 +89,26 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(${560+22*p} 1100) rotate(${-54*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
       {shot>=6 && <g>
-        {/* Shallow overflow spreads over open pavement; it is not a pipe or bead-chain. */}
-        <path d="M850 1140 C832 1160 856 1185 830 1205 C805 1228 790 1242 770 1260 C748 1280 730 1292 710 1310 C685 1334 666 1350 642 1365 C615 1384 596 1400 570 1414 C544 1428 526 1448 500 1460 C472 1475 450 1490 430 1498 C410 1507 400 1512 390 1510 C400 1494 416 1480 438 1484 C462 1468 480 1454 510 1442 C535 1428 554 1408 582 1395 C605 1380 624 1360 650 1346 C676 1328 692 1308 718 1292 C738 1274 756 1250 780 1238 C804 1218 818 1198 838 1176 C850 1162 856 1150 850 1140 Z" fill="#438C98" opacity={shot>=8?.62:.48}/>
-        <path d="M850 1140 C832 1160 856 1185 830 1205 C805 1228 790 1242 770 1260 C748 1280 730 1292 710 1310 C685 1334 666 1350 642 1365 C615 1384 596 1400 570 1414 C544 1428 526 1448 500 1460 C472 1475 450 1490 430 1498" stroke="#B5F0E7" strokeWidth="5" strokeLinecap="round" strokeDasharray="18 44" strokeDashoffset={-frame*7} fill="none" opacity=".65"/>
-        <g fill="#438C98" opacity=".55">
-          <ellipse cx="824" cy="1190" rx="31" ry="12" transform="rotate(-28 824 1190)"/>
-          <ellipse cx="766" cy="1255" rx="38" ry="14" transform="rotate(-35 766 1255)"/>
-          <ellipse cx="700" cy="1318" rx="34" ry="13" transform="rotate(-30 700 1318)"/>
-          <ellipse cx="630" cy="1370" rx="40" ry="15" transform="rotate(-32 630 1370)"/>
-          <ellipse cx="555" cy="1420" rx="36" ry="14" transform="rotate(-28 555 1420)"/>
-          <ellipse cx="475" cy="1470" rx="42" ry="16" transform="rotate(-22 475 1470)"/>
-          <ellipse cx="390" cy="1510" rx={shot>=9?88:54} ry={shot>=9?25:15}/>
+        {/* Broad, shallow sheet of overflow with broken edges and pools. No narrow connector. */}
+        <path d="M842 1108 C884 1122 894 1160 876 1190 C862 1218 844 1234 832 1254 C814 1282 790 1296 772 1320 C748 1352 724 1362 704 1384 C680 1410 650 1420 628 1442 C600 1470 570 1480 542 1500 C510 1520 482 1540 448 1550 C414 1562 382 1555 356 1538 C340 1524 352 1496 376 1482 C404 1464 432 1456 458 1434 C486 1412 512 1398 538 1376 C566 1352 590 1334 614 1308 C640 1282 664 1266 686 1240 C710 1214 736 1198 758 1174 C780 1150 806 1120 842 1108 Z" fill="#438C98" opacity={shot>=8?.7:.56}/>
+        <path d="M846 1122 C866 1140 874 1168 856 1194 C840 1220 820 1240 808 1260 C788 1288 766 1308 746 1332 C720 1360 698 1380 676 1400 C650 1424 624 1442 600 1462 C572 1486 542 1502 514 1520 C486 1538 458 1548 430 1550" fill="none" stroke="#79D2D0" strokeWidth="18" strokeLinecap="round" opacity=".48"/>
+        <g fill="#438C98" opacity=".78">
+          <ellipse cx="850" cy="1178" rx="54" ry="30" transform="rotate(-24 850 1178)"/>
+          <ellipse cx="790" cy="1260" rx="62" ry="34" transform="rotate(-35 790 1260)"/>
+          <ellipse cx="710" cy="1340" rx="70" ry="38" transform="rotate(-32 710 1340)"/>
+          <ellipse cx="625" cy="1415" rx="72" ry="40" transform="rotate(-30 625 1415)"/>
+          <ellipse cx="535" cy="1485" rx="78" ry="42" transform="rotate(-25 535 1485)"/>
+          <ellipse cx="430" cy="1520" rx="94" ry="44" transform="rotate(-12 430 1520)"/>
+          <ellipse cx="390" cy="1510" rx={shot>=9?112:76} ry={shot>=9?38:26}/>
         </g>
-        <g fill="none" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" opacity=".78">
-          <path d="M812 1188 q15 -10 27 -4 M748 1258 q16 -10 29 -4 M680 1320 q16 -9 28 -3 M608 1378 q15 -9 28 -4 M530 1430 q16 -8 28 -3 M438 1484 q14 -7 25 -3"/>
+        <g fill="none" stroke="#D4FFF4" strokeWidth="5" strokeLinecap="round" opacity=".72">
+          <path d="M820 1170 q18 -14 34 -6 M766 1250 q20 -14 38 -5 M690 1330 q18 -13 36 -4 M606 1400 q22 -12 38 -4 M512 1472 q20 -12 38 -3 M414 1500 q18 -8 34 -2"/>
+          <path d="M800 1290 q-8 15 -22 18 M650 1445 q-10 16 -26 18 M470 1540 q-12 8 -24 4"/>
+        </g>
+        <g fill="#B9F5ED" opacity=".5">
+          <circle cx={820+Math.sin(frame*.12)*18} cy={1200+Math.cos(frame*.1)*9} r="5"/>
+          <circle cx={690+Math.sin(frame*.1)*16} cy={1350+Math.cos(frame*.08)*10} r="6"/>
+          <circle cx={540+Math.sin(frame*.09)*18} cy={1460+Math.cos(frame*.11)*8} r="5"/>
         </g>
       </g>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-16*p:0}/></g>
