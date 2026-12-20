@@ -25,10 +25,10 @@ const Seedling:React.FC<{x:number;y:number;growth:number}> = ({x,y,growth}) => {
     <path d={`M1 -32 Q-72 ${-52-lift*.35} -74 ${-24-lift*.4} Q-36 ${-1-lift*.3} 1 -17 Z`} fill="#6F9C68" stroke="#3D684F" strokeWidth="5"/>
     <path d={`M4 -54 Q67 ${-93-lift*.6} 79 ${-57-lift*.7} Q62 ${-26-lift*.5} 5 -38 Z`} fill="#8DB875" stroke="#4E7B59" strokeWidth="5"/>
     <path d="M-3 -33 Q-40 -28 -64 -24 M5 -53 Q45 -67 72 -57" stroke="#C0D69A" strokeWidth="4" fill="none"/>
-    <g transform={`translate(5 ${-88-lift}) scale(${.25+growth*.75})`}>
+    {growth>0.38 && <g transform={`translate(5 ${-88-lift}) scale(${Math.min(1,Math.max(.12,(growth-.25)*1.35))})`}>
       {Array.from({length:6},(_,i)=><ellipse key={i} cx="0" cy="-22" rx="13" ry="25" fill={palette.flower} stroke="#B77C9B" strokeWidth="2" transform={`rotate(${i*60})`}/>)}
       <circle r="13" fill="#F4D36C"/>
-    </g>
+    </g>}
   </g>;
 };
 
@@ -73,7 +73,7 @@ const Gutter:React.FC<{frame:number;flow:number}> = ({frame,flow}) => (
   </g>
 );
 
-const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[850,1120,1.32],[850,1150,1.5],[620,1340,1.28],[390,1500,1.55],[390,1500,1.8],[390,1500,1.55],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
+const cameraForShot=(shot:number):string=>{ const t=[[540,960,1],[280,1140,1.42],[430,1140,1.5],[520,1135,1.62],[700,1120,1.42],[850,1120,1.32],[850,1150,1.5],[620,1340,1.28],[600,1340,1.25],[390,1500,1.55],[390,1500,1.8],[470,1430,1.25]][shot]; return `translate(540 960) scale(${t[2]}) translate(${-t[0]} ${-t[1]})`; };
 const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,frame}) => {
   const p=smooth(local,0,89);
   const boatX=[170,280,430,520,650,790,850,850,850,850,850,850][shot];
@@ -90,10 +90,16 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {shot<=2 && <g transform={`translate(${shot===0?0:-100*p} 0)`}><path d="M520 1110 Q570 1030 650 1090 Q690 1125 720 1150" fill="none" stroke="#526E58" strokeWidth="26" strokeLinecap="round"/><path d="M540 1095 Q590 1040 650 1088" fill="none" stroke="#87A36D" strokeWidth="8"/></g>}
       {shot>=3 && shot<=6 && <g transform={`translate(560 1100) rotate(${-18*p})`}><path d="M-10 0 Q-100 -95 -140 -20 Q-100 55 -10 0Z" fill="#5D795D" stroke="#314F43" strokeWidth="7"/><path d="M-120 -15 Q-65 -10 -10 0" stroke="#A8B985" strokeWidth="5" fill="none"/></g>}
       {shot>=6 && <g>
-        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500 L390 1534 C426 1525 454 1515 482 1504 C520 1488 542 1470 572 1454 C610 1434 638 1416 668 1396 C704 1372 725 1350 756 1328 C795 1300 828 1275 852 1244 C884 1202 876 1170 850 1140Z" fill="#438C98" opacity=".88"/>
-        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500" stroke="#A5E9E1" strokeWidth={shot>=8?12:7} strokeLinecap="round" fill="none" strokeDasharray="16 26" strokeDashoffset={-frame*4}/>
-        <path d="M835 1170 q18 8 4 22 M790 1250 q18 8 2 24 M700 1340 q18 7 0 20 M600 1400 q16 7 0 18 M480 1470 q12 5 0 15" stroke="#D4FFF4" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".8"/>
-        <ellipse cx="390" cy="1510" rx={shot>=9?88:55} ry={shot>=9?28:17} fill="#438C98" opacity=".9"/>
+        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500" stroke="#438C98" strokeWidth={shot>=8?15:10} strokeLinecap="round" fill="none" strokeDasharray="24 17" strokeDashoffset={-frame*4} opacity=".92"/>
+        <path d="M850 1140 C824 1170 870 1204 820 1240 C782 1268 760 1280 728 1306 C690 1336 678 1352 638 1370 C600 1390 578 1406 548 1425 C510 1448 492 1465 458 1474 C430 1482 410 1490 390 1500" stroke="#B7F4EB" strokeWidth="3" strokeLinecap="round" fill="none" strokeDasharray="5 23" strokeDashoffset={-frame*6} opacity=".9"/>
+        <g fill="#438C98" opacity=".55">
+          <ellipse cx="815" cy="1246" rx="19" ry="8" transform="rotate(-24 815 1246)"/>
+          <ellipse cx="720" cy="1314" rx="24" ry="7" transform="rotate(-28 720 1314)"/>
+          <ellipse cx="625" cy="1378" rx="20" ry="7" transform="rotate(-24 625 1378)"/>
+          <ellipse cx="520" cy="1444" rx="22" ry="8" transform="rotate(-20 520 1444)"/>
+          <ellipse cx="390" cy="1507" rx={shot>=9?64:40} ry={shot>=9?13:9}/>
+        </g>
+        <path d="M835 1170 q18 8 4 22 M790 1250 q18 8 2 24 M700 1340 q18 7 0 20 M600 1400 q16 7 0 18 M480 1470 q12 5 0 15" stroke="#D4FFF4" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".85"/>
       </g>}
       <g transform={`translate(${shot>=6?0:0} 0)`}><PaperBoat x={boatX2} y={boatY2} scale={shot>=6?.92:1} tilt={shot===1?Math.sin(p*8)*5:shot===3?-8*p:0}/></g>
       
@@ -119,6 +125,7 @@ export const PaperBoatEpisode:React.FC = () => {
   const scale=shot===0?interpolate(local,[0,89],[1.06,1.0],clamp):shot===11?interpolate(local,[0,89],[1.12,1.0],clamp):1;
   return <AbsoluteFill style={{background:palette.night,overflow:'hidden'}}>
     <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
+      <rect width={W} height={H} fill={palette.night}/>
       <defs>
         <radialGradient id="vignette"><stop offset="45%" stopColor="#07121B" stopOpacity="0"/><stop offset="100%" stopColor="#07121B" stopOpacity=".72"/></radialGradient>
         <linearGradient id="waterGlow" x1="0" x2="1"><stop stopColor="#A6F3E9"/><stop offset="1" stopColor="#3A9EBA"/></linearGradient>
