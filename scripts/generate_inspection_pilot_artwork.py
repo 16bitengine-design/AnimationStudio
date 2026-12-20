@@ -81,9 +81,13 @@ def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
     reinforced_prompt = (
         "Create one finished cinematic storyboard frame, not a poster or mood board. "
         "The exact physical action and named objects in the shot description are the "
-        "main subject and must be plainly visible. Do not replace them with a generic "
-        "scene, symbolic substitute, unrelated character portrait, or establishing view. "
-        "Keep the camera close enough that the action is readable on a phone screen. "
+        "main subject and must be plainly visible and recognisable. If the description "
+        "names a specific object, depict that exact object rather than a similar-looking "
+        "post, plank, prop or background feature. Show the described contact, movement "
+        "or cause-and-effect clearly; do not imply an action that is not visible. "
+        "Do not replace the action with a generic scene, symbolic substitute, unrelated "
+        "character portrait, or establishing view. Keep the camera close enough that "
+        "the action is readable on a phone screen. "
         "Preserve the episode visual design and continuity shown in supplied references. "
         "No typography, captions, logos, watermarks, borders, panels or collage. "
         "SHOT DESCRIPTION: " + prompt
