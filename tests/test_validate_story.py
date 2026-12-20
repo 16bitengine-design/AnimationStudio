@@ -7,8 +7,8 @@ def valid_story():
     beats = [
         ("setup", "A small object is placed beside a narrow channel.", "The viewer sees the initial problem."),
         ("escalation", "A small paper boat drifts in the existing gutter current.", "The situation is becoming urgent."),
-        ("complication", "Rainwater slowly spreads over sloping pavement toward a thirsty seedling.", "The first solution creates another problem."),
-        ("turning_point", "Separate runoff patches gather beside the seedling and darken its soil.", "A small action changes the outcome."),
+        ("complication", "Rainwater slowly spreads over sloping pavement toward a thirsty seedling.", "The rainwater continues independently of the boat."),
+        ("turning_point", "Separate runoff patches gather beside the seedling and darken its soil.", "The soil gradually becomes damp around the plant."),
         ("payoff", "After time passes, the watered seedling slowly lifts and blooms.", "The original problem is resolved visually."),
     ]
     shots = []
@@ -103,6 +103,11 @@ class StoryValidationTests(unittest.TestCase):
         story = valid_story()
         story["shots"][-1]["end_seconds"] = 50
         self.assertEqual(validate_story(story), [])
+
+    def test_declared_duration_mismatch_fails(self):
+        story = valid_story()
+        story["duration_seconds"] = 49
+        self.assertTrue(any("duration_seconds must match" in e for e in validate_story(story)))
 
     def test_44_second_story_fails(self):
         story = valid_story()
