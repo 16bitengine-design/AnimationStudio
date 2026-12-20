@@ -34,7 +34,7 @@
     {
       "shot_id": "shot-01",
       "start_seconds": 0,
-      "end_seconds": 3,
+      "end_seconds": 4,
       "visual_action": "A wide rainy street corner reveals the gutter, the amber paper boat and a tiny drooping seedling in a pavement crack.",
       "camera": "Wide establishing view",
       "transition": "Slow push in",
@@ -42,8 +42,8 @@
     },
     {
       "shot_id": "shot-02",
-      "start_seconds": 3,
-      "end_seconds": 6,
+      "start_seconds": 4,
+      "end_seconds": 8,
       "visual_action": "A low close-up follows the paper boat floating with the existing gutter current.",
       "camera": "Low tracking close-up",
       "transition": "Cut on boat movement",
@@ -51,8 +51,8 @@
     },
     {
       "shot_id": "shot-03",
-      "start_seconds": 6,
-      "end_seconds": 9,
+      "start_seconds": 8,
+      "end_seconds": 12,
       "visual_action": "The boat turns gently in a small eddy near the drain and continues drifting.",
       "camera": "Low side tracking view",
       "transition": "Match cut",
@@ -60,8 +60,8 @@
     },
     {
       "shot_id": "shot-04",
-      "start_seconds": 9,
-      "end_seconds": 12,
+      "start_seconds": 12,
+      "end_seconds": 16,
       "visual_action": "The boat settles against the safe edge beside the drain while the gutter current continues past it.",
       "camera": "Macro side view",
       "transition": "Quiet cut",
@@ -69,8 +69,8 @@
     },
     {
       "shot_id": "shot-05",
-      "start_seconds": 12,
-      "end_seconds": 15,
+      "start_seconds": 16,
+      "end_seconds": 20,
       "visual_action": "A separate wide view shows rain striking the sloped pavement and shallow runoff spreading naturally downhill.",
       "camera": "High oblique pavement view",
       "transition": "Cut to rainfall",
@@ -78,8 +78,8 @@
     },
     {
       "shot_id": "shot-06",
-      "start_seconds": 15,
-      "end_seconds": 18,
+      "start_seconds": 20,
+      "end_seconds": 24,
       "visual_action": "Close surface details show irregular shallow water spreading and merging across the pavement, with no drawn channel.",
       "camera": "Ground-level tracking detail",
       "transition": "Flow-following cut",
@@ -87,8 +87,8 @@
     },
     {
       "shot_id": "shot-07",
-      "start_seconds": 18,
-      "end_seconds": 21,
+      "start_seconds": 24,
+      "end_seconds": 28,
       "visual_action": "A time-lapse view shows the pavement gradually darkening as rainfall and runoff continue over time.",
       "camera": "Locked overhead time-lapse",
       "transition": "Time-lapse dissolve",
@@ -96,8 +96,8 @@
     },
     {
       "shot_id": "shot-08",
-      "start_seconds": 21,
-      "end_seconds": 24,
+      "start_seconds": 28,
+      "end_seconds": 32,
       "visual_action": "At the pavement crack, separate shallow patches of runoff gather near the dry soil around the seedling.",
       "camera": "Top-down close view",
       "transition": "Cut to destination",
@@ -105,8 +105,8 @@
     },
     {
       "shot_id": "shot-09",
-      "start_seconds": 24,
-      "end_seconds": 27,
+      "start_seconds": 32,
+      "end_seconds": 36,
       "visual_action": "The first drops seep into the soil pocket; the soil begins darkening around the roots while the leaves remain wilted.",
       "camera": "Ground-level macro",
       "transition": "Slow push in",
@@ -114,8 +114,8 @@
     },
     {
       "shot_id": "shot-10",
-      "start_seconds": 27,
-      "end_seconds": 30,
+      "start_seconds": 36,
+      "end_seconds": 40,
       "visual_action": "More time passes; the small soil pocket becomes evenly damp and a few tiny surface ripples fade.",
       "camera": "Macro on soil and roots",
       "transition": "Soft time dissolve",
@@ -123,8 +123,8 @@
     },
     {
       "shot_id": "shot-11",
-      "start_seconds": 30,
-      "end_seconds": 33,
+      "start_seconds": 40,
+      "end_seconds": 44,
       "visual_action": "After the passage of time, the seedling gradually lifts its leaves and a flower bud rises.",
       "camera": "Close-up with gentle tilt",
       "transition": "Match tilt upward",
@@ -132,8 +132,8 @@
     },
     {
       "shot_id": "shot-12",
-      "start_seconds": 33,
-      "end_seconds": 36,
+      "start_seconds": 44,
+      "end_seconds": 48,
       "visual_action": "The flower opens; in a separate background detail, the paper boat remains beside the drain as rain continues.",
       "camera": "Hero close-up",
       "transition": "Gentle pull back",
@@ -193,5 +193,6 @@
   "mute_test": {
     "essential_plot_is_visual": true,
     "test_notes": "The separate boat journey and the gradual natural runoff are shown independently. The plant's soil becomes wet before the delayed recovery; the boat never causes the water to reach it."
-  }
+  },
+  "duration_seconds": 48
 }
