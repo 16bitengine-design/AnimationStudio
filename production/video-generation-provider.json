@@ -23,11 +23,25 @@
       "estimated_clips_per_day": 1,
       "production_approved": false,
       "rejection_reason": "A free account has approximately enough quota for one five-second portrait clip per day, far below ten clips per episode or thirty clips for three daily episodes."
+    },
+    {
+      "id": "kaggle-free-gpu-notebooks-with-stable-video-diffusion",
+      "platform": "Kaggle Notebooks",
+      "model": "stabilityai/stable-video-diffusion-img2vid-xt",
+      "capability": [
+        "image_to_video"
+      ],
+      "documented_free_compute": "Up to 30 GPU hours per week, sometimes higher depending on demand; availability and queues vary.",
+      "automation": "Kaggle CLI/API supports programmatic notebook workflows; notebooks can be scheduled daily.",
+      "technical_fit": "SVD-XT generates 25 frames at 576x1024; official Diffusers guide describes 2-4 second clips at 7 fps, so it does not directly satisfy five-second 30fps shot delivery and requires measured benchmarking/interpolation.",
+      "terms_review": "Kaggle Terms of Use restrict services to own internal, personal, non-commercial use and prohibit use on behalf of or for the benefit of a third party.",
+      "production_approved": false,
+      "rejection_reason": "Kaggle's current Terms of Use make it unsuitable for AnimationStudio's public channel production where content may be monetized or otherwise used commercially. Do not use Kaggle compute for this pipeline. Technical quota is not a production authorization."
     }
   ],
   "generation_enabled": false,
   "fail_closed": true,
   "no_paid_fallback": true,
   "no_account_rotation": true,
-  "notes": "This is a provider research record, not an integration or proof that any video has been generated."
+  "notes": "No provider is approved. Candidate quotas and capabilities are not enough: provider terms must permit intended publishing/commercial use. Generation remains disabled and fail-closed."
 }
