@@ -51,7 +51,7 @@ def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list
             errors.append(f"{shot_id}: renderer_asset_path is required.")
         else:
             escaped = re.escape(asset_path)
-            if not re.search(r"staticFile\\(['\"]" + escaped + r"['\"]\\)", renderer):
+            if not re.search(r"staticFile\(['\"]" + escaped + r"['\"]\)", renderer):
                 errors.append(
                     f"{shot_id}: renderer source does not load {asset_path!r} through staticFile()."
                 )
