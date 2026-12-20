@@ -6,6 +6,30 @@ export type PilotEpisodeProps = {
   shotFiles: string[];
 };
 
+const ContinuousRain: React.FC<{frame: number}> = ({frame}) => (
+  <AbsoluteFill style={{pointerEvents: 'none', opacity: 0.42}}>
+    <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+      {Array.from({length: 150}, (_, index) => {
+        const x = (index * 83) % 1080;
+        const y = (index * 149 + frame * 27) % 2050 - 65;
+        return (
+          <line
+            key={index}
+            x1={x}
+            y1={y}
+            x2={x - 17}
+            y2={y + 74}
+            stroke="#b8d5e8"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity={0.28 + (index % 4) * 0.08}
+          />
+        );
+      })}
+    </svg>
+  </AbsoluteFill>
+);
+
 export const PilotEpisode: React.FC<PilotEpisodeProps> = ({channel, shotFiles}) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
@@ -43,6 +67,7 @@ export const PilotEpisode: React.FC<PilotEpisodeProps> = ({channel, shotFiles}) 
           background: 'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, transparent 24%, transparent 76%, rgba(0,0,0,0.16) 100%)',
         }}
       />
+      {channel === 'consequence-engine' ? <ContinuousRain frame={frame} /> : null}
     </AbsoluteFill>
   );
 };
