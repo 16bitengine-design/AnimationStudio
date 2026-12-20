@@ -2,6 +2,9 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "package_daily_delivery.py"
 SPEC = importlib.util.spec_from_file_location("package_daily_delivery", MODULE_PATH)
@@ -17,8 +20,21 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         self.video = MODULE.ROOT / "out" / "test-video.mp4"
         self.thumbnail = MODULE.ROOT / "out" / "test-thumbnail.jpg"
         self.video.parent.mkdir(exist_ok=True)
-        self.video.write_bytes(b"test video")
-        self.thumbnail.write_bytes(b"test thumbnail")
+        self.video.write_bytes(b"mocked video bytes")
+        Image.new("RGB", (1080, 1920), (40, 50, 60)).save(self.thumbnail, format="JPEG")
+        probe = {
+            "streams": [{
+                "codec_type": "video", "codec_name": "h264",
+                "width": 1080, "height": 1920, "avg_frame_rate": "30/1",
+            }],
+            "format": {"duration": "50.000"},
+        }
+        self.probe_patch = patch.object(
+            MODULE.subprocess, "run",
+            return_value=type("ProbeResult", (), {"stdout": __import__("json").dumps(probe)})(),
+        )
+        self.probe_patch.start()
+        self.addCleanup(self.probe_patch.stop)
         self.addCleanup(lambda: self.video.unlink(missing_ok=True))
         self.addCleanup(lambda: self.thumbnail.unlink(missing_ok=True))
 
@@ -45,6 +61,18 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]],
         }
         self.assertEqual(MODULE.validate_manifest(data), [])
+
+    def test_placeholder_mp4_is_blocked_when_ffprobe_fails(self):
+        self.probe_patch.stop()
+        with patch.object(MODULE.subprocess, "run", side_effect=FileNotFoundError("ffprobe missing")):
+            data = {
+                "delivery_status": "ready",
+                "production_date": "2026-12-20",
+                "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]],
+            }
+            errors = MODULE.validate_manifest(data)
+        self.probe_patch.start()
+        self.assertTrue(any("ffprobe could not verify" in error for error in errors))
 
     def test_unapproved_episode_is_blocked(self):
         data = {
