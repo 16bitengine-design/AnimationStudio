@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "approved_for_inspection_development",
+  "decision": "The Paper Boat Detour is retired as the first inspection target. Do not spend further production effort polishing it. Develop five clearer, independent pilot videos so the user can judge the actual channel directions side by side.",
+  "constraints": {
+    "duration_seconds": {
+      "min": 45,
+      "max": 60
+    },
+    "aspect_ratio": "9:16",
+    "dialogue": "wordless visual storytelling",
+    "budget_usd": 0,
+    "execution": "cloud-first",
+    "publishing": "do_not_publish",
+    "originality": "original premises and original episode-specific artwork; no competitor identity copying"
+  },
+  "pilots": [
+    {
+      "channel": "consequence-engine",
+      "working_title": "The Domino That Stopped a Flood",
+      "premise": "A tiny action starts a chain reaction through a town's drainage system; the final consequence prevents a flood but reveals an unexpected cost.",
+      "visual_hook": "A single domino tips beside a rising stream; the camera follows an unmistakable chain of physical cause and effect.",
+      "clarity_rule": "Every consequence must be visible before the next action begins; no symbolic leap without a visual bridge."
+    },
+    {
+      "channel": "feelings-have-physics",
+      "working_title": "The Worry That Filled the Room",
+      "premise": "A small worry appears as a tiny floating object; as it is ignored, it grows until it physically crowds its owner, then shrinks when faced and shared.",
+      "visual_hook": "A tiny dark balloon-like presence grows to fill a familiar room.",
+      "clarity_rule": "The emotional state must be readable from body language, scale, space and movement without text or dialogue."
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "working_title": "The City That Followed the Sun",
+      "premise": "A civilization lives on a vast moving structure that slowly turns to keep every district in sunlight; one district refuses to move and discovers why the city must travel.",
+      "visual_hook": "A monumental city rotates across a strange landscape to remain inside a moving band of sunlight.",
+      "clarity_rule": "Establish the world's physical rule early, then show a problem and a consequence that only make sense under that rule."
+    },
+    {
+      "channel": "living-blueprint",
+      "working_title": "The Bridge That Built Itself",
+      "premise": "A stranded traveller activates a dormant bridge mechanism; visible parts unfold, lock and tension into a safe crossing.",
+      "visual_hook": "A close-up mechanical latch releases a sequence of interlocking bridge sections.",
+      "clarity_rule": "Every moving component must have a visible connection, direction and mechanical purpose; show the complete transformation."
+    },
+    {
+      "channel": "the-unseen-connection",
+      "working_title": "The Shadow That Arrived First",
+      "premise": "A shadow appears before its owner, leaves clues across a quiet street, and leads to a reveal that explains their hidden connection.",
+      "visual_hook": "A long shadow moves around a corner while the street itself remains empty.",
+      "clarity_rule": "Plant at least three visible clues and make the final reveal explain all of them."
+    }
+  ],
+  "review_requirements": [
+    "Deliver five separate watchable pilot videos, not just storyboards or contact sheets.",
+    "Each video must use its own channel visual identity and episode-specific original artwork.",
+    "Every storyboard shot must appear in the final video; provide a shot-usage report.",
+    "No empty timeline gaps; continuous environmental effects must remain continuous when specified.",
+    "Provide title, description, hashtags and episode-specific thumbnail for each pilot.",
+    "Show the user the videos for inspection before any public publishing.",
+    "Do not claim cinematic quality until actual renders have been visually reviewed at normal speed and phone-size scale."
+  ]
+}
