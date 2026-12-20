@@ -69,7 +69,8 @@ const Street:React.FC<{frame:number}> = ({frame}) => (
       {Array.from({length:18},(_,i)=><rect key={i} x={38+(i%6)*176} y={155+Math.floor(i/6)*92} width="48" height="23" rx="2"/>)}
     </g>
     <path d="M0 470 Q280 442 540 470 T1080 450" fill="none" stroke="#657C85" strokeWidth="7"/>
-    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltBase)"/>\n    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltGrain)" opacity=".85"/>
+    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltBase)"/>
+    <path d="M0 1260 Q260 1215 510 1250 T1080 1230 V1920 H0Z" fill="url(#asphaltGrain)" opacity=".85"/>
     <path d="M0 1110 Q260 1065 510 1095 T1080 1080" fill="none" stroke="#A9B5B3" strokeWidth="30" opacity=".75"/>
     <path d="M0 1112 Q260 1067 510 1097 T1080 1082" fill="none" stroke="#D0D5CC" strokeWidth="5" opacity=".7"/>
     <path d="M0 1140 Q260 1095 510 1125 T1080 1110" fill="none" stroke="#667B82" strokeWidth="9"/>
@@ -181,7 +182,11 @@ export const PaperBoatEpisode:React.FC = () => {
     <svg width="100%" height="100%" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice">
       <rect width={W} height={H} fill={palette.night}/>
       <defs>
-        <linearGradient id="streetAtmosphere" x1="0" y1="0" x2="0.9" y2="1"><stop stopColor="#314B58"/><stop offset=".48" stopColor="#263B47"/><stop offset="1" stopColor="#172B36"/></linearGradient>\n        <linearGradient id="asphaltBase" x1="0" y1="0" x2="0.1" y2="1"><stop stopColor="#465A62"/><stop offset=".35" stopColor="#334852"/><stop offset="1" stopColor="#1D303B"/></linearGradient>\n        <linearGradient id="edgeShade" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#07131C" stopOpacity=".7"/><stop offset=".5" stopColor="#07131C" stopOpacity="0"/><stop offset="1" stopColor="#07131C" stopOpacity=".55"/></linearGradient>\n        <pattern id="asphaltGrain" width="42" height="38" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1.5" fill="#B7C4C2" opacity=".18"/><circle cx="24" cy="29" r="1.2" fill="#0B1C25" opacity=".3"/><path d="M12 20 l7 -2 M33 7 l4 1" stroke="#B4C5C2" strokeWidth="1" opacity=".13"/></pattern>\n        <radialGradient id="vignette"><stop offset="45%" stopColor="#07121B" stopOpacity="0"/><stop offset="100%" stopColor="#07121B" stopOpacity=".72"/></radialGradient>
+        <linearGradient id="streetAtmosphere" x1="0" y1="0" x2="0.9" y2="1"><stop stopColor="#314B58"/><stop offset=".48" stopColor="#263B47"/><stop offset="1" stopColor="#172B36"/></linearGradient>
+        <linearGradient id="asphaltBase" x1="0" y1="0" x2="0.1" y2="1"><stop stopColor="#465A62"/><stop offset=".35" stopColor="#334852"/><stop offset="1" stopColor="#1D303B"/></linearGradient>
+        <linearGradient id="edgeShade" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#07131C" stopOpacity=".7"/><stop offset=".5" stopColor="#07131C" stopOpacity="0"/><stop offset="1" stopColor="#07131C" stopOpacity=".55"/></linearGradient>
+        <pattern id="asphaltGrain" width="42" height="38" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1.5" fill="#B7C4C2" opacity=".18"/><circle cx="24" cy="29" r="1.2" fill="#0B1C25" opacity=".3"/><path d="M12 20 l7 -2 M33 7 l4 1" stroke="#B4C5C2" strokeWidth="1" opacity=".13"/></pattern>
+        <radialGradient id="vignette"><stop offset="45%" stopColor="#07121B" stopOpacity="0"/><stop offset="100%" stopColor="#07121B" stopOpacity=".72"/></radialGradient>
         <linearGradient id="waterGlow" x1="0" x2="1"><stop stopColor="#A6F3E9"/><stop offset="1" stopColor="#3A9EBA"/></linearGradient>
       </defs>
       <g transform={`translate(540 960) scale(${scale}) translate(-540 -960)`}>
