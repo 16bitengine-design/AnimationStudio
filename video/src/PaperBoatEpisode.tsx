@@ -91,8 +91,9 @@ const Scene:React.FC<{shot:number;local:number;frame:number}> = ({shot,local,fra
       {/* Runoff is shown only as local surface wetness and pools near the plant.
           No continuous river-to-plant ribbon or connector is drawn; the boat is unrelated. */}
       {shot>=5 && <g opacity={smooth(local,0,65)*.22}>
-        <path d="M120 1288 Q250 1274 370 1294 T620 1304" fill="none" stroke="#8BC8C5" strokeWidth="7" strokeLinecap="round" strokeDasharray="18 31"/>
-        <path d="M710 1268 Q790 1260 880 1282" fill="none" stroke="#8BC8C5" strokeWidth="5" strokeLinecap="round" strokeDasharray="11 27"/>
+        <path d="M145 1284 Q184 1268 226 1282 Q252 1298 220 1314 Q174 1320 145 1284Z" fill="#438C98"/>
+        <path d="M510 1328 Q552 1304 590 1326 Q612 1350 576 1364 Q530 1364 510 1328Z" fill="#438C98"/>
+        <path d="M760 1268 Q802 1250 836 1272 Q850 1296 816 1308 Q776 1302 760 1268Z" fill="#438C98"/>
       </g>}
       {shot>=8 && <g opacity={smooth(local,0,55)}>
         <ellipse cx="390" cy="1512" rx="78" ry="24" fill="#438C98" opacity=".72" transform="rotate(-8 390 1512)"/>
