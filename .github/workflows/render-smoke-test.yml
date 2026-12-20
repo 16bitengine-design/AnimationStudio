@@ -7,6 +7,7 @@ on:
       - "video/**"
       - "episodes/**"
       - "scripts/validate_story.py"
+      - "scripts/generate_shot_references.py"
       - "scripts/generate_paper_boat_audio.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
@@ -33,6 +34,12 @@ jobs:
 
       - name: Validate episode story plan
         run: python scripts/validate_story.py episodes/consequence-engine/the-paper-boat-detour-01/story.json
+
+      - name: Generate one free reference image per storyboard shot
+        run: |
+          python scripts/generate_shot_references.py \
+            --story episodes/consequence-engine/the-paper-boat-detour-01/story.json \
+            --output video/out/storyboard-references
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -84,5 +91,6 @@ jobs:
             video/out/engine-smoke-test.mp4
             video/out/paper-boat-detour-01.mp4
             video/out/paper-boat-contact-sheet.jpg
+            video/out/storyboard-references/
           if-no-files-found: error
           retention-days: 7
