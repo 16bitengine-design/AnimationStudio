@@ -61,7 +61,7 @@ jobs:
 
       - name: Build episode-scoped artwork briefs
         run: |
-          python scripts/build_episode_artwork_briefs.py \\\n            --episode-dir "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}"
+          python scripts/build_episode_artwork_briefs.py --episode-dir "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}"
 
       - name: Generate review-only artwork
         env:
