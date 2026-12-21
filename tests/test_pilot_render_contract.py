@@ -9,9 +9,11 @@ class PilotRenderContractTests(unittest.TestCase):
 import {EngineSmokeTest} from './EngineSmokeTest';
 import {PaperBoatEpisode} from './PaperBoatEpisode';
 import {MotionLayerRegression} from './MotionLayerRegression';
+import {AtmosphereContinuityRegression} from './AtmosphereContinuityRegression';
 export const Root = () => <>
 <Composition id="EngineSmokeTest" component={EngineSmokeTest} />
 <Composition id="MotionLayerRegression" component={MotionLayerRegression} />
+<Composition id="AtmosphereContinuityRegression" component={AtmosphereContinuityRegression} />
 <Composition id="PaperBoatDevelopmentPreview" component={PaperBoatEpisode} />
 </>;"""
         self.episode = "const shotFrames = 5 * fps; const pilotDurationInFrames = 50 * 30; const source = staticFile(shotFiles[shotIndex]); return <Img src={source} />;"
