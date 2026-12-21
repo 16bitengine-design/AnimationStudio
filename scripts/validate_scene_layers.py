@@ -25,6 +25,8 @@ def validate(manifest_path: Path) -> list[str]:
     except (OSError, json.JSONDecodeError) as exc:
         return [f"Cannot read scene-layer manifest: {exc}"]
 
+    if not isinstance(data, dict):
+        return ["Scene-layer manifest root must be a JSON object."]
     if data.get("status") == "template_not_assets":
         return ["Template manifests are not production assets."]
     if data.get("production_ready") is not True:
@@ -52,7 +54,7 @@ def validate(manifest_path: Path) -> list[str]:
             errors.append(f"{prefix}: layer_id must be nonempty and unique.")
         else:
             ids.add(layer_id)
-        if role not in REQUIRED_ROLES | SUBJECT_ROLES | {"foreground"}:
+        if not isinstance(role, str) or role not in REQUIRED_ROLES | SUBJECT_ROLES | {"foreground"}:
             errors.append(f"{prefix}: unsupported layer role {role!r}.")
         else:
             roles.add(role)
