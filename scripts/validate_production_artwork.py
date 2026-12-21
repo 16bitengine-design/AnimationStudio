@@ -42,6 +42,8 @@ def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list
         asset_path = item.get("renderer_asset_path")
         if not isinstance(filename, str) or not filename:
             errors.append(f"{shot_id}: production artwork is missing its file.")
+        elif Path(filename).is_absolute() or ".." in Path(filename).parts:
+            errors.append(f"{shot_id}: artwork file path must remain inside the manifest directory.")
         elif filename in seen_files:
             errors.append(f"{shot_id}: production artwork file is reused; provide shot-specific artwork.")
         else:
@@ -50,17 +52,25 @@ def validate(story_path: Path, manifest_path: Path, renderer_path: Path) -> list
             if not image_path.is_file():
                 errors.append(f"{shot_id}: production artwork file does not exist: {filename}.")
             else:
-                try:
-                    with Image.open(image_path) as image:
-                        image.verify()
-                    with Image.open(image_path) as image:
-                        if image.width < 432 or image.height < 768:
-                            errors.append(
-                                f"{shot_id}: artwork is {image.width}x{image.height}; "
-                                "minimum is 432x768."
-                            )
-                except Exception as exc:
-                    errors.append(f"{shot_id}: production artwork is not a valid image: {exc}")
+                resolved_image = image_path.resolve()
+                if not resolved_image.is_relative_to(manifest_path.parent.resolve()):
+                    errors.append(f"{shot_id}: artwork path escapes the manifest directory.")
+                else:
+                    try:
+                        with Image.open(resolved_image) as image:
+                            image.verify()
+                        with Image.open(resolved_image) as image:
+                            if (image.width, image.height) != (1080, 1920):
+                                errors.append(
+                                    f"{shot_id}: artwork is {image.width}x{image.height}; "
+                                    "exact production size is 1080x1920."
+                                )
+                            if image.mode != "RGB":
+                                errors.append(
+                                    f"{shot_id}: artwork mode is {image.mode}; production mode must be RGB."
+                                )
+                    except Exception as exc:
+                        errors.append(f"{shot_id}: production artwork is not a valid image: {exc}")
         for field in ("source_url", "creator", "license", "license_url", "sha256"):
             if not isinstance(item.get(field), str) or not item[field].strip():
                 errors.append(f"{shot_id}: provenance field {field!r} is required.")

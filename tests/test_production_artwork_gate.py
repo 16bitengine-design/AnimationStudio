@@ -17,7 +17,7 @@ class ProductionArtworkGateTests(unittest.TestCase):
         if integrated:
             for index in range(2):
                 filename = f"shot-{index + 1:02d}.png"
-                Image.new("RGB", (432, 768), (30 + index * 80, 60, 90)).save(root / filename)
+                Image.new("RGB", (1080, 1920), (30 + index * 80, 60, 90)).save(root / filename)
                 digest = hashlib.sha256((root / filename).read_bytes()).hexdigest()
                 artwork.append({
                     "shot_id": f"shot-{index + 1:02d}",
@@ -74,6 +74,39 @@ class ProductionArtworkGateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             paths = self._fixture(Path(directory), integrated=True)
             self.assertEqual(validate(*paths), [])
+
+    def test_blocks_artwork_below_exact_delivery_resolution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = self._fixture(Path(directory), integrated=True)
+            Image.new("RGB", (432, 768), (10, 20, 30)).save(Path(directory) / "shot-01.png")
+            manifest = json.loads(paths[1].read_text(encoding="utf-8"))
+            manifest["production_artwork"][0]["sha256"] = hashlib.sha256(
+                (Path(directory) / "shot-01.png").read_bytes()
+            ).hexdigest()
+            paths[1].write_text(json.dumps(manifest), encoding="utf-8")
+            errors = validate(*paths)
+            self.assertTrue(any("exact production size is 1080x1920" in error for error in errors))
+
+    def test_blocks_artwork_with_non_rgb_mode(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = self._fixture(Path(directory), integrated=True)
+            Image.new("RGBA", (1080, 1920), (10, 20, 30, 255)).save(Path(directory) / "shot-01.png")
+            manifest = json.loads(paths[1].read_text(encoding="utf-8"))
+            manifest["production_artwork"][0]["sha256"] = hashlib.sha256(
+                (Path(directory) / "shot-01.png").read_bytes()
+            ).hexdigest()
+            paths[1].write_text(json.dumps(manifest), encoding="utf-8")
+            errors = validate(*paths)
+            self.assertTrue(any("production mode must be RGB" in error for error in errors))
+
+    def test_blocks_artwork_path_traversal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths = self._fixture(Path(directory), integrated=True)
+            manifest = json.loads(paths[1].read_text(encoding="utf-8"))
+            manifest["production_artwork"][0]["file"] = "../outside.png"
+            paths[1].write_text(json.dumps(manifest), encoding="utf-8")
+            errors = validate(*paths)
+            self.assertTrue(any("path must remain inside" in error for error in errors))
 
 
 if __name__ == "__main__":
