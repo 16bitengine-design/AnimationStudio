@@ -559,6 +559,7 @@ Before any production approval, benchmark at least five representative images an
 
 A manual, CPU-only experiment is implemented in `.github/workflows/experiment-sam-segmentation.yml`, using `scripts/run_sam_segmentation_experiment.py`. Select either promptable SAM (one prompted object per run) or the automatic IS-Net foreground baseline. The first sample targets the traveller in the `living-blueprint` review image. Both produce a grayscale mask, transparent cutout, checkerboard preview, and SHA-256/model/diagnostic manifest. IS-Net is a comparison baseline and may merge multiple foreground objects; it does not replace separate object masks. Outputs remain pending human inspection and rights review, and no background reconstruction is performed. CI validates the experiment code, but does not prove either model produces a usable mask. Do not claim segmentation works until actual outputs from both models are inspected at full resolution and phone size.
 
+
 ## Mandatory originality, authenticity, and viewer-experience standard
 
 This standard applies to every topic, script, storyboard, shot, asset, thumbnail, soundscape, and finished episode across all five channels. Read and enforce `production/creative-originality-standard.json`.
