@@ -193,6 +193,17 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         errors = MODULE.validate_manifest(data)
         self.assertTrue(any("episode ID does not match the storyboard" in error for error in errors))
 
+    def test_malformed_storyboard_is_blocked_without_crashing(self):
+        data = {
+            "delivery_status": "ready",
+            "production_date": "2026-12-20",
+            "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]],
+        }
+        story_path = MODULE.ROOT / data["episodes"][0]["story_file"]
+        story_path.write_text(json.dumps(["not", "a", "story", "object"]), encoding="utf-8")
+        errors = MODULE.validate_manifest(data)
+        self.assertTrue(any("storyboard must be a JSON object with a non-empty episode_id" in error for error in errors))
+
     def test_duplicate_artwork_shot_id_is_blocked(self):
         data = {
             "delivery_status": "ready",
