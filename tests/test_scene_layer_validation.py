@@ -56,6 +56,18 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("subject or story-critical prop" in e for e in validate(target)))
 
+    def test_non_background_alpha_is_required_even_when_manifest_flag_is_false(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["alpha_required"] = False
+            image_path = target.parent / subject["file"]
+            Image.new("RGB", (1080, 1920), (200, 100, 50)).save(image_path)
+            subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("must preserve an alpha channel" in e for e in validate(target)))
+
     def test_fully_opaque_alpha_does_not_count_as_separation(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
