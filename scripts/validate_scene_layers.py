@@ -87,6 +87,44 @@ def validate(manifest_path: Path) -> list[str]:
                 with Image.open(image_path) as image:
                     if image.size != (1080, 1920):
                         errors.append(f"{prefix}: layer must be 1080x1920; got {image.size}.")
+                    if role != "background" and layer.get("intentional_bleed") is not True:
+                        if image.mode in {"RGBA", "LA"}:
+                            alpha_bbox = image.getchannel("A").getbbox()
+                        elif image.mode == "RGB":
+                            alpha_bbox = (0, 0, image.width, image.height)
+                        else:
+                            alpha_bbox = None
+                        if alpha_bbox is None:
+                            errors.append(f"{prefix}: layer has no visible pixels to bound.")
+                        else:
+                            left, top, right, bottom = alpha_bbox
+                            bounds_keyframes = layer.get("motion_keyframes") or [{"frame": 0, "x": 0, "y": 0}]
+                            for key_index, keyframe in enumerate(bounds_keyframes):
+                                if not isinstance(keyframe, dict):
+                                    continue
+                                x, y = keyframe.get("x", 0), keyframe.get("y", 0)
+                                rotation_degrees = keyframe.get("rotation", 0)
+                                scale = keyframe.get("scale", 1)
+                                raw_values = (x, y, rotation_degrees, scale)
+                                if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                                       for v in raw_values) or scale <= 0:
+                                    continue
+                                rotation = math.radians(rotation_degrees)
+                                corners = []
+                                for px, py in ((left, top), (right, top), (right, bottom), (left, bottom)):
+                                    dx, dy = (px - 540) * scale, (py - 960) * scale
+                                    corners.append((
+                                        540 + x + dx * math.cos(rotation) - dy * math.sin(rotation),
+                                        960 + y + dx * math.sin(rotation) + dy * math.cos(rotation),
+                                    ))
+                                min_x, max_x = min(p[0] for p in corners), max(p[0] for p in corners)
+                                min_y, max_y = min(p[1] for p in corners), max(p[1] for p in corners)
+                                if min_x < 0 or min_y < 0 or max_x > 1080 or max_y > 1920:
+                                    errors.append(
+                                        f"{prefix}: visible layer bounds leave the 1080x1920 composition "
+                                        f"at keyframe {key_index}; set intentional_bleed=true only for a deliberate edge bleed."
+                                    )
+                                    break
                     alpha_required = role != "background" or layer.get("alpha_required") is True
                     if alpha_required:
                         if image.mode not in {"RGBA", "LA"}:
