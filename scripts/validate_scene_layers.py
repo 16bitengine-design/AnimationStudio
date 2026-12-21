@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -103,6 +104,42 @@ def validate(manifest_path: Path) -> list[str]:
                     content_hashes.add(digest)
             except Exception as exc:
                 errors.append(f"{prefix}: invalid image: {exc}")
+        keyframes = layer.get("motion_keyframes")
+        if not isinstance(keyframes, list) or len(keyframes) < 2:
+            errors.append(f"{prefix}: at least two authored motion_keyframes are required.")
+        else:
+            previous_frame = None
+            tracks = {name: [] for name in ("x", "y", "rotation", "scale", "opacity")}
+            for key_index, keyframe in enumerate(keyframes):
+                key_prefix = f"{prefix}.motion_keyframes[{key_index}]"
+                if not isinstance(keyframe, dict):
+                    errors.append(f"{key_prefix} must be an object.")
+                    continue
+                values = {}
+                for name, default in (("frame", None), ("x", None), ("y", None),
+                                      ("rotation", 0), ("scale", 1), ("opacity", 1)):
+                    value = keyframe.get(name, default)
+                    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                        errors.append(f"{key_prefix}.{name} must be a finite number.")
+                        continue
+                    values[name] = value
+                    if name != "frame":
+                        tracks[name].append(value)
+                frame_value = values.get("frame")
+                if frame_value is not None:
+                    if not 0 <= frame_value <= 150:
+                        errors.append(f"{key_prefix}.frame must be within the five-second shot (0–150).")
+                    if previous_frame is not None and frame_value <= previous_frame:
+                        errors.append(f"{prefix}: motion_keyframes must have strictly increasing frames.")
+                    previous_frame = frame_value
+                if values.get("scale", 1) <= 0:
+                    errors.append(f"{key_prefix}.scale must be greater than zero.")
+                if not 0 <= values.get("opacity", 1) <= 1:
+                    errors.append(f"{key_prefix}.opacity must be between 0 and 1.")
+            if all(len(values) == len(keyframes) for values in tracks.values()):
+                if not any(len(set(values)) > 1 for values in tracks.values()):
+                    errors.append(f"{prefix}: authored keyframes must produce visible layer motion; static tracks are not animation.")
+
         channels = layer.get("motion_channels")
         if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
             errors.append(f"{prefix}: at least one actual layer motion channel is required.")
