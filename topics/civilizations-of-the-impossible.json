@@ -127,6 +127,24 @@
         "result": "clear",
         "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
       }
+    },
+    {
+      "id": "the-planet-that-hiccupped",
+      "premise": "A civilization lives on a planet that hiccups once every minute, launching everything not anchored into the sky; the inhabitants turn the danger into their most spectacular sport.",
+      "hook": "Every sixty seconds, the entire world gets thrown upward.",
+      "synopsis": "A market is in full swing when the planet hiccups: carts, fruit and people leap skyward. Everyone grabs familiar anchor handles and waits for the drop. A rookie courier misses their handle and sails above the clouds, discovering an airborne city of lost objects and people. The next hiccup sends them tumbling home with a giant lost bell that becomes the new town anchor.",
+      "visual_payoff": "The whole town swings safely from a newly installed giant bell-rope as another planetary hiccup sends the landscape bouncing.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 3,
+        "visual_potential": 5,
+        "pacing": 5,
+        "payoff": 4
+      },
+      "status": "candidate",
+      "originality_notes": "New entertainment-led candidate. Requires cross-channel semantic comparison and human entertainment review before approval.",
+      "created_at": "2026-12-21T00:00:00Z"
     }
   ],
   "published_history": [],
