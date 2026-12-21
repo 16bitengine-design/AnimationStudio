@@ -118,6 +118,29 @@ def process_image(
             "and rerun. This is not a valid object cutout."
         )
 
+    bbox = mask.getbbox()
+    opaque_fraction = histogram[255] / pixel_count
+    soft_alpha_fraction = sum(histogram[1:255]) / pixel_count
+    bbox_fraction = (
+        ((bbox[2] - bbox[0]) * (bbox[3] - bbox[1])) / pixel_count
+        if bbox else 0.0
+    )
+    touches_image_edge = bool(
+        bbox and (bbox[0] == 0 or bbox[1] == 0
+                  or bbox[2] == source.width or bbox[3] == source.height)
+    )
+    diagnostic_warnings = []
+    if visible_fraction < 0.005:
+        diagnostic_warnings.append("very_small_foreground_area")
+    if visible_fraction > 0.90:
+        diagnostic_warnings.append("foreground_covers_over_90_percent")
+    if touches_image_edge:
+        diagnostic_warnings.append("mask_touches_source_image_edge")
+    if soft_alpha_fraction > 0.20:
+        diagnostic_warnings.append("large_fraction_of_mask_has_partial_alpha")
+    if opaque_fraction < 0.001:
+        diagnostic_warnings.append("almost_no_fully_opaque_pixels")
+
     cutout = source.convert("RGBA")
     cutout.putalpha(mask)
 
