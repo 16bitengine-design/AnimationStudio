@@ -44,7 +44,7 @@ jobs:
       - name: Download existing review-only artwork
         uses: actions/download-artifact@v4
         with:
-          name: animationstudio-pilot-artwork-review
+          name: animationstudio-episode-artwork-review
           run-id: ${{ inputs.source_run_id }}
           repository: ${{ github.repository }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
