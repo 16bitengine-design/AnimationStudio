@@ -186,6 +186,18 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("only supported channels" in e for e in validate(target)))
 
+
+    def test_checked_in_template_uses_supported_motion_and_valid_frame_bounds(self):
+        template_path = Path("production/scene-layer-manifest.template.json")
+        data = json.loads(template_path.read_text(encoding="utf-8"))
+        allowed = {"position", "rotation", "scale", "opacity"}
+        for layer in data["layers"]:
+            for channel in layer["motion_channels"]:
+                self.assertIn(channel, allowed)
+            for keyframe in layer["motion_keyframes"]:
+                self.assertGreaterEqual(keyframe["frame"], 0)
+                self.assertLessEqual(keyframe["frame"], 149)
+
     def test_template_is_never_accepted_as_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "manifest.json"
