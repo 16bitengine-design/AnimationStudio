@@ -124,8 +124,8 @@ class SceneLayerValidationTests(unittest.TestCase):
             subject = next(x for x in data["layers"] if x["role"] == "subject")
             subject["motion_channels"] = ["deformation_or_rig"]
             subject["motion_keyframes"] = [
-                {"frame": 0, "deformation": 0},
-                {"frame": 149, "deformation": 1},
+                {"frame": 0, "x": 0, "y": 0, "deformation": 0},
+                {"frame": 149, "x": 0, "y": 0, "deformation": 1},
             ]
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertEqual(validate(target), [])
