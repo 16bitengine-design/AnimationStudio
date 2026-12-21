@@ -7,14 +7,26 @@
     "width": 1080,
     "height": 1920,
     "fps": 30,
-    "episode_duration_seconds": {"minimum": 45, "maximum": 60}
+    "episode_duration_seconds": {
+      "minimum": 45,
+      "maximum": 60
+    }
   },
   "minimum_per_shot": {
     "independent_layers": 3,
-    "required_roles": ["background", "subject_or_prop", "environment_or_foreground"],
+    "required_roles": [
+      "background",
+      "subject_or_prop",
+      "environment_or_foreground"
+    ],
     "unique_layer_files": true,
     "transparent_alpha_for_non_background_layers": true,
-    "layer_motion_channels": ["position", "rotation", "scale", "deformation_or_rig"],
+    "layer_motion_channels": [
+      "position",
+      "rotation",
+      "scale",
+      "deformation_or_rig"
+    ],
     "at_least_one_non_camera_motion_channel": true
   },
   "layer_roles": {
@@ -25,13 +37,21 @@
     "foreground": "Optional depth/occlusion layer; cannot be used as a substitute for subject animation."
   },
   "asset_requirements": {
-    "file_format": ["png", "webp"],
+    "file_format": [
+      "png",
+      "webp"
+    ],
     "non_background_alpha": "required",
     "source_and_license_evidence": "required_per_layer",
     "sha256": "required_per_layer",
     "layer_bounds": "must be inside the 1080x1920 composition or explicitly marked as intentional bleed",
     "no_flattened_scene_as_independent_layers": true,
-    "no_duplicate_full_frame_layers": true
+    "no_duplicate_full_frame_layers": true,
+    "minimum_alpha_coverage": {
+      "fully_transparent_pixels_fraction": 0.001,
+      "visible_pixels_fraction": 0.001,
+      "rationale": "Reject token one-pixel transparency and nearly empty layers; sparse effects remain valid."
+    }
   },
   "animation_requirements": {
     "subject_motion": "Specify a visible physical action, not just a camera move.",
