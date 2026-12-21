@@ -61,5 +61,41 @@ class ReviewTemplateTests(unittest.TestCase):
             MODULE.build(self.manifest, "consequence-engine", self.root, self.story)
 
 
+    def test_episode_scoped_storyboard_creates_episode_specific_template(self):
+        episode = {
+            "episode_id": "the-umbrella-house-rescue-01",
+            "channel_id": "living-blueprint",
+            "topic_id": "the-umbrella-that-built-a-house",
+            "shots": [{
+                "shot_id": "shot-01",
+                "visual_action": "A gust flips the umbrella inside out.",
+                "continuity_notes": "Cream robot; mustard umbrella; continuous diagonal rain."
+            }]
+        }
+        image_dir = self.root / "artwork-review" / "living-blueprint" / episode["episode_id"]
+        image_dir.mkdir(parents=True)
+        image = image_dir / "shot-01.jpg"
+        image.write_bytes(b"episode artwork")
+        manifest = {"assets": [{
+            "episode_id": episode["episode_id"], "channel": "living-blueprint",
+            "shot_id": "01", "file": f"living-blueprint/{episode['episode_id']}/shot-01.jpg",
+            "sha256": hashlib.sha256(image.read_bytes()).hexdigest()
+        }]}
+        result = MODULE.build(manifest, "living-blueprint", self.root, episode, episode["episode_id"])
+        review = result["reviews"][0]
+        self.assertEqual(review["episode_id"], episode["episode_id"])
+        self.assertEqual(review["storyboard_action"], episode["shots"][0]["visual_action"])
+        self.assertEqual(review["storyboard_visual_requirement"], episode["shots"][0]["continuity_notes"])
+        self.assertEqual(review["final_status"], "pending_review")
+
+    def test_episode_template_rejects_wrong_episode_assets(self):
+        episode = {
+            "episode_id": "episode-a", "channel_id": "living-blueprint",
+            "shots": [{"shot_id": "shot-01", "visual_action": "Action", "continuity_notes": "Continuity"}]
+        }
+        with self.assertRaises(ValueError):
+            MODULE.build({"assets": []}, "living-blueprint", self.root, episode, "episode-b")
+
+
 if __name__ == "__main__":
     unittest.main()
