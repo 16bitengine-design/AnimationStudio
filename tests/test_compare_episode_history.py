@@ -56,7 +56,14 @@ class EpisodeHistoryComparisonTests(unittest.TestCase):
 
     def test_low_lexical_overlap_is_not_claimed_as_proof(self):
         candidate = story("new", "feelings-have-physics", "A glass orchard blooms beneath moonlight.", "Crystal leaves tremble.", "A silver branch bends.")
-        report = compare(candidate, [story("old", "living-blueprint", "A clockwork whale crosses a desert.", "Gears turn beneath sand.", "A brass fin rises.")])
+        previous = story("old", "living-blueprint", "A clockwork whale crosses a desert.", "Gears turn beneath sand.", "A brass fin rises.")
+        candidate["shots"][0].update({"camera": "extreme macro orbit", "transition": "light leak dissolve"})
+        previous["shots"][0].update({"camera": "distant aerial sweep", "transition": "hard match cut"})
+        candidate["causal_chains"] = [{"cause": "moonlight freezes petals", "effect": "glass branches ring"}]
+        previous["causal_chains"] = [{"cause": "pressure turns gears", "effect": "metal fins rotate"}]
+        candidate["visual_bible"] = {"environment": "crystalline orchard beneath violet stars"}
+        previous["visual_bible"] = {"environment": "vast copper desert beneath red clouds"}
+        report = compare(candidate, [previous])
         self.assertIn("lexical", report["limitation"])
         self.assertEqual(report["automated_decision"], "no_high_lexical_overlap_detected")
 
