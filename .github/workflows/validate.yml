@@ -68,7 +68,7 @@ jobs:
       - name: Validate mandatory artwork quality standard
         run: python scripts/validate_artwork_quality_standard.py
       - name: Syntax-check artwork generation and daily delivery packager
-        run: python -m py_compile scripts/generate_inspection_pilot_artwork.py scripts/package_daily_delivery.py scripts/select_daily_channels.py scripts/validate_artwork_review.py scripts/create_artwork_review_template.py scripts/validate_inspection_pilot_animation_prompts.py scripts/validate_video_generation_provider.py scripts/validate_all_scene_layers.py
+        run: python -m py_compile scripts/generate_inspection_pilot_artwork.py scripts/package_daily_delivery.py scripts/select_daily_channels.py scripts/validate_artwork_review.py scripts/create_artwork_review_template.py scripts/validate_inspection_pilot_animation_prompts.py scripts/validate_video_generation_provider.py scripts/validate_scene_layers.py scripts/validate_all_scene_layers.py
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Report production-ready topic reserves
