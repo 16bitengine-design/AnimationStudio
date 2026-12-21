@@ -80,7 +80,7 @@ def main() -> int:
             raise ValueError("cannot prepare review without prior episode history")
         template = build_template(report)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(template, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(template, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"ORIGINALITY REVIEW TEMPLATE BLOCKED: {exc}", file=sys.stderr)
         return 2
