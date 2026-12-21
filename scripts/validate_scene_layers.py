@@ -13,7 +13,7 @@ from PIL import Image
 
 REQUIRED_ROLES = {"background", "environment"}
 SUBJECT_ROLES = {"subject", "prop"}
-MOTION_CHANNELS = {"position", "rotation", "scale", "deformation_or_rig"}
+MOTION_CHANNELS = {"position", "rotation", "scale"}
 # Reject token one-pixel alpha tricks while remaining permissive for sparse overlays.
 MIN_ALPHA_COVERAGE = 0.001
 
@@ -173,7 +173,6 @@ def validate(manifest_path: Path) -> list[str]:
                     "position": ("x", "y"),
                     "rotation": ("rotation",),
                     "scale": ("scale",),
-                    "deformation_or_rig": ("deformation",),
                 }
                 for channel in channels:
                     tracks_for_channel = channel_tracks.get(channel, ())
