@@ -123,6 +123,9 @@ def validate(manifest_path: Path) -> list[str]:
                 for name, default in (("frame", None), ("x", None), ("y", None),
                                       ("rotation", 0), ("scale", 1), ("opacity", 1)):
                     value = keyframe.get(name, default)
+                    if name == "frame" and name not in keyframe:
+                        errors.append(f"{key_prefix}.frame is required.")
+                        continue
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
                         errors.append(f"{key_prefix}.{name} must be a finite number.")
                         continue
@@ -147,6 +150,9 @@ def validate(manifest_path: Path) -> list[str]:
                     errors.append(f"{prefix}: authored keyframes must produce visible layer motion; static tracks are not animation.")
 
         channels = layer.get("motion_channels")
+        if channels is not None:
+            if not isinstance(channels, list) or any(channel not in MOTION_CHANNELS for channel in channels):
+                errors.append(f"{prefix}: motion_channels may contain only supported channels: {sorted(MOTION_CHANNELS)}.")
         if role == "background" and not keyframes:
             if channels not in (None, []):
                 if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
