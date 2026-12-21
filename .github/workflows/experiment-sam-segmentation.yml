@@ -6,12 +6,11 @@ on:
       source_run_id:
         description: GitHub Actions run containing the existing review-only artwork artifact
         required: true
-        default: "50653065924"
         type: string
       source_image:
         description: Image path inside the downloaded artifact
         required: true
-        default: "living-blueprint/shot-01.jpg"
+        default: "living-blueprint/the-umbrella-house-rescue-01/shot-01.jpg"
         type: string
       model:
         description: Segmentation candidate to evaluate
@@ -24,7 +23,6 @@ on:
       prompt_json:
         description: JSON with object_id, positive point(s), and optional negative point(s), in source-image pixel coordinates
         required: true
-        default: '{"object_id":"traveller","positive":[[650,1120]],"negative":[[100,1120],[1000,1200]]}'
         type: string
 
 permissions:
