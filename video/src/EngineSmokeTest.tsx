@@ -1,4 +1,5 @@
 import React from 'react';
+import {MotionLayer} from './MotionLayer';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
 const cyan = '#72E5E0';
@@ -24,7 +25,13 @@ export const EngineSmokeTest: React.FC = () => {
       </div>
       <div style={{position:'absolute',width:440,height:440,left:140,top:420,borderRadius:'50%',border:'1px solid rgba(114,229,224,.24)',transform:`scale(${pulse}) rotate(${orbit}deg)`,boxShadow:`0 0 70px rgba(70,210,220,${glow*.22}), inset 0 0 70px rgba(70,210,220,.08)`}} />
       <div style={{position:'absolute',width:330,height:330,left:195,top:475,borderRadius:'50%',border:'2px solid rgba(114,229,224,.45)',transform:`rotate(${-orbit*1.6}deg) scale(${pulse})`}} />
-      <div style={{position:'absolute',width:190,height:190,left:265,top:545,borderRadius:'50%',background:'radial-gradient(circle at 35% 30%, #C6FFFF 0%, #72E5E0 18%, #197B91 58%, #0A263E 100%)',boxShadow:`0 0 ${40+glow*50}px rgba(80,225,225,.5)`,transform:`scale(${entrance})`}} />
+      <MotionLayer keyframes={[
+        {frame:0,x:-28,y:20,rotation:-18,scale:0.82,opacity:0.55},
+        {frame:45,x:0,y:-24,rotation:180,scale:1.08,opacity:1},
+        {frame:89,x:28,y:12,rotation:360,scale:0.94,opacity:0.8},
+      ]}>
+        <div style={{position:'absolute',width:190,height:190,left:265,top:545,borderRadius:'50%',background:'radial-gradient(circle at 35% 30%, #C6FFFF 0%, #72E5E0 18%, #197B91 58%, #0A263E 100%)',boxShadow:`0 0 ${40+glow*50}px rgba(80,225,225,.5)`,transform:`scale(${entrance})`}} />
+      </MotionLayer>
       {[0,1,2].map((i)=> {
         const angle=(orbit*(i%2===0?1:-1)+i*120)*Math.PI/180;
         const x=360+Math.cos(angle)*(230+i*12);
