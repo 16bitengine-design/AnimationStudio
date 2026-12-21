@@ -544,3 +544,13 @@ A storyboard image or flattened illustration is not an animated scene. Before re
 ### Meaningful alpha coverage (validator-enforced)
 
 Every non-background PNG/WebP layer must preserve an alpha channel and contain at least 0.1% fully transparent pixels and at least 0.1% visible pixels. This rejects token one-pixel transparency and nearly empty layers while remaining permissive for sparse environmental overlays. A passing coverage check is only a structural separation signal; it does not prove that the mask follows the correct subject silhouette or that the layer is visually approved.
+
+## Segmentation and background reconstruction gate
+
+The current experimental segmentation candidate is rembg with the IS-Net `isnet-general-use` model, whose model licence is listed as Apache-2.0; rembg's wrapper code is MIT. Model-weight licences are independent of wrapper-code licences and must be recorded. This candidate is not yet benchmarked or production-approved. Use only a no-cost CPU experiment on a public GitHub Actions runner; do not invoke hosted inference APIs or paid services.
+
+A single foreground matte is not enough when a character and several props need independent movement. Every independently animated subject or story-critical prop needs its own accurate mask and transparent cutout. The original image must be retained, and a clean background plate must be reconstructed and inspected after removing each object. A cutout does not restore hidden background pixels. Keep all outputs pending human visual review and separate rights review; never infer production approval from alpha coverage or a successful segmentation run.
+
+Do not adopt BRIA RMBG 2.0 weights for public/monetized production without a suitable commercial licence. Exclude MAT absent explicit permission because its official repository describes the code/models as research-purpose only. Do not adopt LaMa pretrained weights until the exact selected weight licence is independently verified; the code repository's licence alone is not enough. See `research/free-segmentation-and-background-reconstruction-audit.md` and `production/scene-layer-contract.json`.
+
+Before any production approval, benchmark at least five representative images and inspect masks/cutouts/background plates at full resolution and phone size. Reject halos, missing limbs or prop details, holes, false foreground, edge chatter, and reconstruction artifacts. This gate does not solve the separate image-to-video, animation, audio, or daily throughput blockers.
