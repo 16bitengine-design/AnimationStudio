@@ -73,9 +73,10 @@ def validate(manifest_path: Path) -> list[str]:
                 with Image.open(image_path) as image:
                     if image.size != (1080, 1920):
                         errors.append(f"{prefix}: layer must be 1080x1920; got {image.size}.")
-                    if layer.get("alpha_required") is True:
+                    alpha_required = role != "background" or layer.get("alpha_required") is True
+                    if alpha_required:
                         if image.mode not in {"RGBA", "LA"}:
-                            errors.append(f"{prefix}: transparent layer must preserve an alpha channel.")
+                            errors.append(f"{prefix}: non-background layer must preserve an alpha channel.")
                         else:
                             alpha = image.getchannel("A")
                             if alpha.getextrema() == (255, 255):
