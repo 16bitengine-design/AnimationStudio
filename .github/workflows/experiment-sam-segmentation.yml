@@ -13,6 +13,14 @@ on:
         required: true
         default: "living-blueprint/shot-01.jpg"
         type: string
+      model:
+        description: Segmentation candidate to evaluate
+        required: true
+        default: sam
+        type: choice
+        options:
+          - sam
+          - isnet-general-use
       prompt_json:
         description: JSON with object_id, positive point(s), and optional negative point(s), in source-image pixel coordinates
         required: true
@@ -72,6 +80,7 @@ jobs:
           OMP_NUM_THREADS: "4"
           REMBG_HOME: ${{ runner.temp }}/rembg-models
           SOURCE_IMAGE: ${{ inputs.source_image }}
+          MODEL: ${{ inputs.model }}
         run: |
           python scripts/run_sam_segmentation_experiment.py \
             --input "source-artwork/${{ inputs.source_image }}" \
@@ -83,7 +92,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: animationstudio-sam-segmentation-review
-          path: sam-segmentation-review/
+          name: animationstudio-segmentation-review-${{ inputs.model }}
+          path: segmentation-review/
           if-no-files-found: warn
           retention-days: 14
