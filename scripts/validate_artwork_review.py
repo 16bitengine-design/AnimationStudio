@@ -20,8 +20,12 @@ def validate(record: dict, root: Path) -> list[str]:
     if not isinstance(record, dict):
         return ["review record must be an object"]
     errors=[]
-    for field in ("channel","shot_id","file","sha256","passes","rights_review","final_status"):
+    for field in ("channel","episode_id","shot_id","file","sha256","passes","rights_review","final_status"):
         if field not in record: errors.append(f"missing required field: {field}")
+    if errors: return errors
+    for identity_field in ("channel", "episode_id", "shot_id"):
+        if not isinstance(record[identity_field], str) or not record[identity_field].strip():
+            errors.append(f"{identity_field} must be a non-empty string")
     if errors: return errors
     if not isinstance(record["file"], str) or not record["file"].strip():
         return ["artwork file path must be a non-empty string"]
