@@ -74,7 +74,7 @@
     "Do not register a production composition until all referenced layers exist and pass validation."
   ],
   "segmentation_and_background_reconstruction": {
-    "status": "sam_experiment_code_and_manual_workflow_implemented_first_run_pending",
+    "status": "sam_and_isnet_experiment_code_implemented_ci_pending_manual_runs",
     "candidate": {
       "primary_experiment": {
         "tool": "rembg",
@@ -127,17 +127,18 @@
       "script": "scripts/run_sam_segmentation_experiment.py",
       "workflow": ".github/workflows/experiment-sam-segmentation.yml",
       "test": "tests/test_sam_segmentation_experiment.py",
-      "execution": "manual workflow_dispatch; CPU-only; one object per run",
+      "execution": "manual workflow_dispatch; CPU-only; selectable SAM prompted single-object candidate or IS-Net automatic foreground baseline",
       "source_artifact_run_id": 50653065924,
       "default_sample": "living-blueprint/shot-01.jpg",
       "default_object": "traveller",
       "outputs": [
-        "grayscale object mask",
+        "grayscale foreground/object mask",
         "transparent PNG cutout",
         "checkerboard preview",
-        "hash and prompt manifest"
+        "hash and prompt manifest",
+        "model and segmentation-semantics metadata"
       ],
-      "approval_status": "not_run_not_visually_reviewed_not_production_approved"
+      "approval_status": "code_implemented_ci_pending_manual_sam_and_isnet_runs_visual_review_pending_not_production_approved"
     }
   }
 }
