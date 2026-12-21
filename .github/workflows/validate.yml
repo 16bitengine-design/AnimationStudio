@@ -68,6 +68,10 @@ jobs:
         run: python scripts/validate_story.py episodes/living-blueprint/the-umbrella-house-rescue-01/story.json
       - name: Validate episode-specific storyboard-to-animation prompt coverage
         run: python scripts/validate_episode_animation_prompts.py episodes/living-blueprint/the-umbrella-house-rescue-01/story.json episodes/living-blueprint/the-umbrella-house-rescue-01/animation-prompts.json
+      - name: Build and validate Umbrella artwork briefs without provider calls
+        run: |
+          python scripts/build_episode_artwork_briefs.py --episode-dir episodes/living-blueprint/the-umbrella-house-rescue-01 --output "$RUNNER_TEMP/umbrella-artwork-briefs.json"
+          python scripts/generate_inspection_pilot_artwork.py --validate-only --briefs "$RUNNER_TEMP/umbrella-artwork-briefs.json" --episode-id the-umbrella-house-rescue-01 --channel living-blueprint
       - name: Validate fail-closed video-generation provider gate
         run: python scripts/validate_video_generation_provider.py scripts/validate_scene_layers.py
       - name: Discover and validate every production scene-layer manifest
@@ -75,7 +79,7 @@ jobs:
       - name: Validate mandatory artwork quality standard
         run: python scripts/validate_artwork_quality_standard.py
       - name: Syntax-check artwork generation and daily delivery packager
-        run: python -m py_compile scripts/generate_inspection_pilot_artwork.py scripts/package_daily_delivery.py scripts/select_daily_channels.py scripts/validate_artwork_review.py scripts/create_artwork_review_template.py scripts/validate_inspection_pilot_animation_prompts.py scripts/validate_episode_animation_prompts.py scripts/validate_story.py scripts/validate_video_generation_provider.py scripts/validate_scene_layers.py scripts/validate_all_scene_layers.py scripts/run_sam_segmentation_experiment.py scripts/validate_creative_originality_standard.py scripts/compare_episode_history.py scripts/create_episode_originality_report.py scripts/create_episode_originality_review_template.py scripts/validate_episode_originality_delivery.py
+        run: python -m py_compile scripts/generate_inspection_pilot_artwork.py scripts/build_episode_artwork_briefs.py scripts/package_daily_delivery.py scripts/select_daily_channels.py scripts/validate_artwork_review.py scripts/create_artwork_review_template.py scripts/validate_inspection_pilot_animation_prompts.py scripts/validate_episode_animation_prompts.py scripts/validate_story.py scripts/validate_video_generation_provider.py scripts/validate_scene_layers.py scripts/validate_all_scene_layers.py scripts/run_sam_segmentation_experiment.py scripts/validate_creative_originality_standard.py scripts/compare_episode_history.py scripts/create_episode_originality_report.py scripts/create_episode_originality_review_template.py scripts/validate_episode_originality_delivery.py
       - name: Smoke-test episode-history comparison against archived episodes and pilots
         run: python scripts/create_episode_originality_report.py episodes/consequence-engine/the-paper-boat-detour-01/story.json --output "$RUNNER_TEMP/episode-history-comparison.json"
       - name: Run automated tests
