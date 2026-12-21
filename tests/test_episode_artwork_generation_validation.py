@@ -1,0 +1,46 @@
+import importlib.util
+from pathlib import Path
+
+SPEC = importlib.util.spec_from_file_location(
+    "generate_inspection_pilot_artwork",
+    Path(__file__).parents[1] / "scripts/generate_inspection_pilot_artwork.py",
+)
+MOD = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MOD)
+
+
+def sample_briefs():
+    return {"shots": [
+        {"episode_id": "umbrella-01", "channel": "living-blueprint",
+         "shot_id": f"{i:02d}", "artwork_direction": f"Clear physical action {i}"}
+        for i in range(1, 11)
+    ]}
+
+
+def test_validate_briefs_accepts_episode_scoped_shots():
+    shots = MOD.validate_briefs(sample_briefs(), "living-blueprint", "umbrella-01")
+    assert len(shots) == 10
+
+
+def test_validate_briefs_rejects_wrong_episode_or_channel():
+    import pytest
+    with pytest.raises(ValueError, match="No briefs found"):
+        MOD.validate_briefs(sample_briefs(), "living-blueprint", "wrong-episode")
+    with pytest.raises(ValueError, match="No briefs found"):
+        MOD.validate_briefs(sample_briefs(), "consequence-engine", "umbrella-01")
+
+
+def test_validate_briefs_rejects_duplicate_shot_identity():
+    import pytest
+    data = sample_briefs()
+    data["shots"][1]["shot_id"] = "01"
+    with pytest.raises(ValueError, match="duplicate"):
+        MOD.validate_briefs(data, "living-blueprint", "umbrella-01")
+
+
+def test_validate_briefs_rejects_empty_prompt():
+    import pytest
+    data = sample_briefs()
+    data["shots"][0]["artwork_direction"] = " "
+    with pytest.raises(ValueError, match="non-empty"):
+        MOD.validate_briefs(data, "living-blueprint", "umbrella-01")
