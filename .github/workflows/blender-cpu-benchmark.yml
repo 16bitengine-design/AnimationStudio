@@ -30,6 +30,9 @@ jobs:
         run: |
           mkdir -p benchmark-output
           blender --background --factory-startup --python scripts/blender_cpu_benchmark.py -- --output-dir benchmark-output
+      - name: Encode benchmark frames to MP4
+        run: |
+          ffmpeg -y -v error -framerate 24 -start_number 1 -i benchmark-output/frame_%04d.png -frames:v 24 -c:v libx264 -pix_fmt yuv420p -movflags +faststart benchmark-output/benchmark.mp4
       - name: Validate benchmark report and video
         run: |
           python - <<'PY'

@@ -22,7 +22,7 @@ def build_scene():
     scene.render.fps = 24
     scene.frame_start = 1
     scene.frame_end = 24
-    scene.render.image_settings.file_format = "FFMPEG"
+    scene.render.image_settings.file_format = "PNG"
     scene.render.ffmpeg.format = "MPEG4"
     scene.render.ffmpeg.codec = "H264"
     scene.render.ffmpeg.constant_rate_factor = "MEDIUM"
@@ -85,16 +85,10 @@ def main():
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     scene = build_scene()
-    scene.render.filepath = str((args.output_dir / "benchmark").resolve())
+    scene.render.filepath = str((args.output_dir / "frame_").resolve())
     started = time.monotonic()
     bpy.ops.render.render(animation=True)
     elapsed = time.monotonic() - started
-    video = args.output_dir / "benchmark0001-0024.mp4"
-    # Blender's FFmpeg output naming may vary by build; discover the single MP4.
-    videos = list(args.output_dir.glob("*.mp4"))
-    if len(videos) != 1:
-        raise RuntimeError(f"Expected exactly one benchmark MP4, found {len(videos)}.")
-    video = videos[0]
     report = {
         "benchmark_id": "animationstudio-blender-cpu-24-frame",
         "purpose": "bounded_renderer_feasibility_only_not_episode_artwork",
@@ -110,7 +104,6 @@ def main():
         "estimated_50_second_episode_seconds_at_linear_rate": round(
             elapsed / (scene.frame_end - scene.frame_start + 1) * 24 * 50, 1
         ),
-        "video_bytes": video.stat().st_size,
         "production_artwork": False,
         "production_approval": False,
     }
