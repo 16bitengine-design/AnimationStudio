@@ -1,0 +1,49 @@
+name: Benchmark Blender CPU rendering (bounded)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: animationstudio-blender-cpu-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y blender
+      - name: Render bounded CPU benchmark
+        run: |
+          mkdir -p benchmark-output
+          blender --background --factory-startup --python scripts/blender_cpu_benchmark.py -- --output-dir benchmark-output
+      - name: Validate benchmark report and video
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("benchmark-output/benchmark-report.json").read_text())
+          videos = list(Path("benchmark-output").glob("*.mp4"))
+          assert report["purpose"] == "bounded_renderer_feasibility_only_not_episode_artwork"
+          assert report["production_artwork"] is False
+          assert report["production_approval"] is False
+          assert report["frames"] == 24
+          assert report["resolution"] == [480, 854]
+          assert report["elapsed_seconds"] > 0
+          assert len(videos) == 1 and videos[0].stat().st_size > 0
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Upload benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: animationstudio-blender-cpu-benchmark
+          path: benchmark-output/
+          retention-days: 14
