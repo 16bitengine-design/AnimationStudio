@@ -575,3 +575,7 @@ This standard applies to every topic, script, storyboard, shot, asset, thumbnail
 - When an idea feels generic, familiar, forced, or too similar to recent output, rewrite or reject it. Never lower the standard to meet a daily quota.
 
 Every episode's creative review record must document closest prior comparisons, meaningful differences in premise and structure, viewer-experience rationale, authenticity/internal-logic notes, dimension scores, reviewer, UTC review time, decision, and repairs. Do not label an episode original or authentic solely because an automated validator passed.
+
+
+### Mandatory video-to-video rule
+Compare each new episode video-to-video against the complete available episode history: every prior video in its own channel and every prior video in the other four channels. Same-channel comparisons are mandatory. Compare premise, causal mechanism, story structure, motivations, emotional journey, opening, escalation, turning point, reveal, ending, visual language, shot patterns, pacing, and distinctive audio. Cosmetic changes do not count as originality. Record closest same-channel and cross-channel comparisons separately; reject or redesign any materially similar concept. A recent-episode repetition scan is additional and never replaces full-history comparison.
