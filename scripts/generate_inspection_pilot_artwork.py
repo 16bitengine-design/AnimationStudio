@@ -287,7 +287,7 @@ def main() -> int:
     if not selected:
         print("All requested review images already exist; nothing new to generate.")
         (args.output / "review-manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         return 0
 
