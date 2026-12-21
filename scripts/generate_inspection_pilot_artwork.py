@@ -19,13 +19,18 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image
 
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 MODEL_URL = "https://developers.cloudflare.com/workers-ai/models/flux-2-klein-4b/"
 MODEL_LICENSE_URL = "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
-WIDTH, HEIGHT = 768, 1365
+WIDTH, HEIGHT = 1080, 1920
 MAX_RESPONSE_BYTES = 25 * 1024 * 1024
+
+
+def seed_for_shot(base_seed: int, channel: str, shot_id: str) -> int:
+    """Return a stable but shot-specific seed for reproducible visual variety."""
+    return base_seed + sum(ord(char) for char in channel) + int(shot_id)
 
 
 def multipart(fields: dict[str, str], files: dict[str, bytes]) -> tuple[bytes, str]:
@@ -242,7 +247,7 @@ def main() -> int:
         "generation_provider": "Cloudflare Workers AI",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "requested_dimensions": f"{WIDTH}x{HEIGHT}",
-        "final_dimensions": "1080x1920 (Lanczos upscale from generated source)",
+        "final_dimensions": "1080x1920 (native model output; no upscaling)",
         "rights_notice": "Model licence reference is not a substitute for reviewing provider terms, third-party rights, prompts, and each output. No asset is rights-approved by this script.",
         "assets": [{k: v for k, v in item.items() if k != "_shot_order"} for item in existing_assets],
     }
@@ -264,13 +269,16 @@ def main() -> int:
             prompt = str(shot["artwork_direction"])
             print(f"[{index}/{len(selected)}] {channel} shot {shot_id}", flush=True)
             raw = generate(prompt, anchors.get(channel), previous.get(channel),
-                           args.seed + sum(ord(c) for c in channel), account, token)
+                           seed_for_shot(args.seed, channel, shot_id), account, token)
             with Image.open(io.BytesIO(raw)) as image:
-                image = image.convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS)
-                # A restrained finishing pass counters interpolation softness; it cannot
-                # recover detail absent from the model's source resolution.
-                image = image.filter(ImageFilter.UnsharpMask(radius=1.15, percent=115, threshold=4))
-                image.save(target, format="JPEG", quality=96, subsampling=0, optimize=True)
+                if image.size != (WIDTH, HEIGHT):
+                    raise RuntimeError(
+                        f"Model returned {image.width}x{image.height}; "
+                        f"required native output is {WIDTH}x{HEIGHT}."
+                    )
+                image.convert("RGB").save(
+                    target, format="JPEG", quality=96, subsampling=0, optimize=True
+                )
             if channel not in anchors:
                 anchors[channel] = target
             previous[channel] = target
