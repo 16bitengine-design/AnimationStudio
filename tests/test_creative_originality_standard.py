@@ -29,6 +29,16 @@ class CreativeOriginalityStandardTests(unittest.TestCase):
         policy["viewer_experience"].pop()
         self.assertTrue(any("viewer-experience" in error for error in validate(policy)))
 
+    def test_rejects_missing_video_to_video_comparison(self):
+        policy = copy.deepcopy(self.policy)
+        del policy["video_to_video_comparison"]["mandatory_pairwise_rule"]
+        self.assertTrue(any("video-to-video" in error for error in validate(policy)))
+
+    def test_rejects_missing_same_channel_history_record(self):
+        policy = copy.deepcopy(self.policy)
+        policy["episode_review_record"]["required_fields"].remove("closest_same_channel_video_comparisons")
+        self.assertTrue(any("episode review fields" in error for error in validate(policy)))
+
     def test_rejects_disabled_quality_over_quantity(self):
         policy = copy.deepcopy(self.policy)
         policy["production_policy"]["quality_over_quantity"] = False
