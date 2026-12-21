@@ -1,4 +1,4 @@
-name: Experiment with SAM object segmentation (review only)
+name: Compare SAM and IS-Net object segmentation (review only)
 
 on:
   workflow_dispatch:
