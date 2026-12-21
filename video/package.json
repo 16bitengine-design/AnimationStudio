@@ -7,7 +7,8 @@
     "studio": "remotion studio src/index.ts",
     "render:smoke": "remotion render src/index.ts EngineSmokeTest out/engine-smoke-test.mp4 --codec=h264",
     "typecheck": "tsc --noEmit",
-    "preview:image-sequence": "remotion render src/index.ts consequence-engine out/nonproduction-image-sequence-preview.mp4 --codec=h264"
+    "preview:image-sequence": "remotion render src/index.ts consequence-engine out/nonproduction-image-sequence-preview.mp4 --codec=h264",
+    "render:paper-boat-preview": "remotion render src/index.ts PaperBoatDevelopmentPreview out/paper-boat-development-preview.mp4 --codec=h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
