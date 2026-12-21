@@ -16,7 +16,9 @@ REQUIRED_REVIEW_FIELDS = {
     "closest_prior_episode_comparisons", "premise_and_structure_difference",
     "distinctive_viewer_experience", "authenticity_and_internal_logic_notes",
     "creative_review_scores", "reviewer", "reviewed_at_utc", "decision",
-    "repair_notes",
+    "repair_notes", "closest_same_channel_video_comparisons",
+    "closest_cross_channel_video_comparisons", "pairwise_similarity_findings",
+    "full_history_comparison_completed",
 }
 REQUIRED_VIEWER_EXPERIENCE = {
     "Open with an intriguing image, action, question, anomaly, or emotional situation that belongs naturally to this story.",
@@ -37,6 +39,13 @@ def validate(data: dict) -> list[str]:
         errors.append(f"missing prohibited-content rules: {sorted(missing)}")
     if not data.get("originality_checks"):
         errors.append("originality comparison checks are required")
+    pairwise = data.get("video_to_video_comparison", {})
+    if not pairwise.get("scope") or not pairwise.get("mandatory_pairwise_rule"):
+        errors.append("mandatory same-channel and cross-channel video-to-video comparison is required")
+    if not pairwise.get("compare_dimensions") or len(pairwise["compare_dimensions"]) < 6:
+        errors.append("video-to-video comparison must cover multiple creative dimensions")
+    if not pairwise.get("history_requirement"):
+        errors.append("full available episode-history comparison is required")
     missing_viewer = REQUIRED_VIEWER_EXPERIENCE - set(data.get("viewer_experience", []))
     if missing_viewer:
         errors.append(f"missing viewer-experience rules: {sorted(missing_viewer)}")
