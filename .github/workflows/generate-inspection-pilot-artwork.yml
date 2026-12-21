@@ -63,6 +63,10 @@ jobs:
         run: |
           python scripts/build_episode_artwork_briefs.py --episode-dir "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}"
 
+      - name: Validate episode artwork briefs without spending credits
+        run: |
+          python scripts/generate_inspection_pilot_artwork.py --validate-only --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" --channel "${{ inputs.channel }}"
+
       - name: Generate review-only artwork
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
