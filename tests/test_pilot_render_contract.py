@@ -24,7 +24,7 @@ export const Root = () => <Composition id="EngineSmokeTest" component={EngineSmo
         self.assertTrue(any("still-image pilot previews" in e for e in errors))
 
     def test_extra_composition_fails(self):
-        root = self.root.replace("</Composition>", "</Composition><Composition id='pilot' />")
+        root = self.root + "\n<Composition id='pilot' />"
         errors = validate(root, self.episode, self.storyboards, self.workflow)
         self.assertTrue(any("single internal smoke-test" in e for e in errors))
 
