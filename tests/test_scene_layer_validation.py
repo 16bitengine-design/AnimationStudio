@@ -12,9 +12,11 @@ from scripts.validate_scene_layers import validate
 class SceneLayerValidationTests(unittest.TestCase):
     def _manifest(self, root: Path) -> Path:
         layers = []
-        for layer_id, role in (("bg", "background"), ("hero", "subject"), ("rain", "environment")):
+        for index, (layer_id, role) in enumerate((("bg", "background"), ("hero", "subject"), ("rain", "environment"))):
             path = root / f"{layer_id}.png"
-            image = Image.new("RGBA", (1080, 1920), (20, 30, 40, 255))
+            image = Image.new("RGBA", (1080, 1920), (20 + index * 30, 30, 40, 255))
+            if role != "background":
+                image.putpixel((0, 0), (0, 0, 0, 0))
             image.save(path)
             layers.append({
                 "layer_id": layer_id, "role": role, "file": path.name,
@@ -53,6 +55,29 @@ class SceneLayerValidationTests(unittest.TestCase):
             next(x for x in data["layers"] if x["role"] == "subject")["role"] = "foreground"
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("subject or story-critical prop" in e for e in validate(target)))
+
+    def test_fully_opaque_alpha_does_not_count_as_separation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            image_path = target.parent / subject["file"]
+            Image.new("RGBA", (1080, 1920), (200, 100, 50, 255)).save(image_path)
+            subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("fully opaque" in e for e in validate(target)))
+
+    def test_duplicate_layer_content_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            first, second = data["layers"][:2]
+            source = target.parent / first["file"]
+            duplicate = target.parent / second["file"]
+            duplicate.write_bytes(source.read_bytes())
+            second["sha256"] = hashlib.sha256(duplicate.read_bytes()).hexdigest()
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("duplicate image content" in e for e in validate(target)))
 
     def test_unreviewed_rights_fail(self):
         with tempfile.TemporaryDirectory() as tmp:
