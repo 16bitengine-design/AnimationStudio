@@ -28,6 +28,10 @@ class EpisodeAtmosphereContinuityTests(unittest.TestCase):
         self.assertIn("layer.motion_keyframes[layer.motion_keyframes.length - 1].frame !== durationInFrames - 1", EPISODE)
         self.assertIn("must cover every frame from 0 through", EPISODE)
 
+    def test_ambient_layers_must_have_real_motion_not_static_overlays(self):
+        self.assertIn("const hasActualMovement = layer.motion_keyframes.slice(1).some", EPISODE)
+        self.assertIn("must contain real animated movement, not a static overlay", EPISODE)
+
     def test_motion_validator_supports_both_shot_and_episode_ranges(self):
         self.assertIn("maxFrame = 149", MOTION)
         self.assertIn("keyframes: MotionKeyframe[]", MOTION)
