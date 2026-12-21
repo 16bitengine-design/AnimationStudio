@@ -1,0 +1,48 @@
+name: Package AnimationStudio skill
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'SKILL.md'
+      - '.claude/skills/animationstudio/SKILL.md'
+      - '.github/workflows/package-animationstudio-skill.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Assemble skill package
+        run: |
+          mkdir -p dist/AnimationStudio-Skill/.claude/skills/animationstudio
+          cp SKILL.md dist/AnimationStudio-Skill/SKILL.md
+          cp .claude/skills/animationstudio/SKILL.md dist/AnimationStudio-Skill/.claude/skills/animationstudio/SKILL.md
+          cat > dist/AnimationStudio-Skill/README.txt <<'EOF'
+          AnimationStudio skill package
+
+          Included:
+          - SKILL.md: repository-level production skill
+          - .claude/skills/animationstudio/SKILL.md: Claude Code skill definition
+
+          Install/use the Claude Code skill by placing the .claude directory in the
+          root of the target repository. Keep SKILL.md at repository root as the
+          project-wide production specification.
+
+          Source repository: https://github.com/16bitengine-design/AnimationStudio
+          EOF
+          cd dist
+          zip -r AnimationStudio-Skill.zip AnimationStudio-Skill
+          unzip -t AnimationStudio-Skill.zip
+      - name: Upload skill ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnimationStudio-Skill
+          path: dist/AnimationStudio-Skill.zip
+          if-no-files-found: error
+          retention-days: 30
