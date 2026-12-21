@@ -143,7 +143,11 @@ def validate(manifest_path: Path) -> list[str]:
                     errors.append(f"{prefix}: authored keyframes must produce visible layer motion; static tracks are not animation.")
 
         channels = layer.get("motion_channels")
-        if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
+        if role == "background" and not keyframes:
+            if channels not in (None, []):
+                if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
+                    errors.append(f"{prefix}: declared background motion channels must be supported.")
+        elif not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
             errors.append(f"{prefix}: at least one actual layer motion channel is required.")
         if not isinstance(layer.get("animation_prompt"), str) or len(layer["animation_prompt"].strip()) < 30:
             errors.append(f"{prefix}: specific animation_prompt (30+ characters) is required.")
