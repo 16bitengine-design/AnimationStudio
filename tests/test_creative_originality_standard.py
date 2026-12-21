@@ -39,6 +39,11 @@ class CreativeOriginalityStandardTests(unittest.TestCase):
         policy["episode_review_record"]["required_fields"].remove("closest_same_channel_video_comparisons")
         self.assertTrue(any("episode review fields" in error for error in validate(policy)))
 
+    def test_rejects_fixed_story_beat_sequence(self):
+        policy = copy.deepcopy(self.policy)
+        policy["production_policy"]["no_fixed_story_beat_sequence"] = False
+        self.assertTrue(any("universal story beat sequence" in error for error in validate(policy)))
+
     def test_rejects_disabled_quality_over_quantity(self):
         policy = copy.deepcopy(self.policy)
         policy["production_policy"]["quality_over_quantity"] = False
