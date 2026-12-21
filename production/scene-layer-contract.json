@@ -24,8 +24,7 @@
     "layer_motion_channels": [
       "position",
       "rotation",
-      "scale",
-      "deformation_or_rig"
+      "scale"
     ],
     "at_least_one_non_camera_motion_channel": true
   },
