@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import sys
 from pathlib import Path
 
 import bpy
@@ -76,7 +77,12 @@ def build_scene():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, required=True)
-    args = parser.parse_args()
+    argv = sys.argv
+    if "--" in argv:
+        argv = argv[argv.index("--") + 1:]
+    else:
+        argv = []
+    args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     scene = build_scene()
     scene.render.filepath = str((args.output_dir / "benchmark").resolve())
