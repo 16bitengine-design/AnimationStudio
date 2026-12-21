@@ -67,6 +67,15 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("static tracks are not animation" in e for e in validate(target)))
 
+    def test_fractional_keyframe_index_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"][1]["frame"] = 12.5
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("whole-number frame index" in e for e in validate(target)))
+
     def test_keyframes_cannot_reference_frame_150(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
