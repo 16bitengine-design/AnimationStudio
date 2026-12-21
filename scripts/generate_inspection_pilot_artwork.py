@@ -170,7 +170,7 @@ def write_manifest(path: Path, manifest: dict) -> None:
     """Atomically persist progress so interrupted runs can safely resume."""
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     temporary.replace(path)
