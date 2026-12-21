@@ -23,7 +23,7 @@ on:
       replace_channel_assets:
         description: Replace only this episode's existing review images before generating
         required: true
-        default: true
+        default: false
         type: boolean
       previous_run_id:
         description: Earlier workflow run containing this episode's review artwork
