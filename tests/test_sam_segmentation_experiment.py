@@ -70,6 +70,34 @@ class SamSegmentationExperimentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside image bounds"):
                 parse_points(self.prompts, image.size)
 
+    def test_rejects_non_object_json_root(self):
+        self.prompts.write_text(json.dumps([{"object_id": "object"}]), encoding="utf-8")
+        with Image.open(self.source) as image:
+            with self.assertRaisesRegex(ValueError, "root must be an object"):
+                parse_points(self.prompts, image.size)
+
+    def test_rejects_boolean_coordinates(self):
+        self.prompts.write_text(json.dumps({
+            "object_id": "object", "positive": [[True, 80]], "negative": [],
+        }), encoding="utf-8")
+        with Image.open(self.source) as image:
+            with self.assertRaisesRegex(ValueError, "finite integers"):
+                parse_points(self.prompts, image.size)
+
+    def test_rejects_fractional_coordinates_instead_of_truncating(self):
+        self.prompts.write_text(json.dumps({
+            "object_id": "object", "positive": [[60.5, 80]], "negative": [],
+        }), encoding="utf-8")
+        with Image.open(self.source) as image:
+            with self.assertRaisesRegex(ValueError, "finite integers"):
+                parse_points(self.prompts, image.size)
+
+    def test_rejects_non_finite_coordinates(self):
+        self.prompts.write_text('{"object_id":"object","positive":[[NaN,80]],"negative":[]}', encoding="utf-8")
+        with Image.open(self.source) as image:
+            with self.assertRaisesRegex(ValueError, "finite integers"):
+                parse_points(self.prompts, image.size)
+
     def test_rejects_unsafe_object_identifier(self):
         self.prompts.write_text(json.dumps({
             "object_id": "../escape", "positive": [[60, 80]], "negative": [],
