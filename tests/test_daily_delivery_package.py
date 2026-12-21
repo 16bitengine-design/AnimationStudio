@@ -47,11 +47,16 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         pass_ids = MODULE.validate_artwork_review.__globals__["PASS_IDS"]
         scores = ["story_action_clarity", "object_accuracy", "detail_and_edge_quality", "lighting_and_color", "composition_and_phone_readability", "anatomy_and_physical_coherence", "continuity"]
         reviews = []
+        artwork_paths = []
         for shot in range(1, 11):
+            artwork_path = MODULE.ROOT / "out" / f"test-artwork-{channel}-{shot:02d}.jpg"
+            Image.new("RGB", (1080, 1920), (shot * 10, 50, 60)).save(artwork_path, format="JPEG")
+            artwork_paths.append(artwork_path)
+            artwork_digest = hashlib.sha256(artwork_path.read_bytes()).hexdigest()
             reviews.append({
-                "channel": channel, "shot_id": f"{shot:02d}", "file": "out/test-video.mp4", "sha256": digest,
+                "channel": channel, "shot_id": f"{shot:02d}", "file": str(artwork_path.relative_to(MODULE.ROOT)), "sha256": artwork_digest,
                 "passes": [{"pass_id": pid, "reviewer": "reviewer", "reviewed_at_utc": "2026-12-20T10:00:00Z",
-                    "file_sha256": digest, "checks": {key: "pass" for key in MODULE.validate_artwork_review.__globals__["PASS_CHECKS"][pid]},
+                    "file_sha256": artwork_digest, "checks": {key: "pass" for key in MODULE.validate_artwork_review.__globals__["PASS_CHECKS"][pid]},
                     "scores": {key: 4 for key in scores}, "critical_defects": [], "findings": "Checked."} for pid in pass_ids],
                 "rights_review": {"reviewed": True, "commercial_use_approved": True, "licence_evidence": "test evidence"},
                 "final_status": "approved"
@@ -59,6 +64,8 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         review_path = MODULE.ROOT / "out" / f"test-review-{channel}.json"
         review_path.write_text(json.dumps({"reviews": reviews}), encoding="utf-8")
         self.review_files.append(review_path)
+        for artwork_path in artwork_paths:
+            self.addCleanup(lambda path=artwork_path: path.unlink(missing_ok=True))
         self.addCleanup(lambda path=review_path: path.unlink(missing_ok=True))
         story_path = MODULE.ROOT / "out" / f"test-story-{channel}.json"
         story = {"episode_id": f"test-{channel}", "channel_id": channel, "logline": "A distinct test premise.",
