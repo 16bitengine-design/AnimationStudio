@@ -113,7 +113,7 @@ def validate(manifest_path: Path) -> list[str]:
             errors.append(f"{prefix}: moving layers require at least two authored motion_keyframes.")
         elif keyframes:
             previous_frame = None
-            tracks = {name: [] for name in ("x", "y", "rotation", "scale", "opacity")}
+            tracks = {name: [] for name in ("x", "y", "rotation", "scale", "opacity", "deformation")}
             for key_index, keyframe in enumerate(keyframes):
                 key_prefix = f"{prefix}.motion_keyframes[{key_index}]"
                 if not isinstance(keyframe, dict):
@@ -121,7 +121,7 @@ def validate(manifest_path: Path) -> list[str]:
                     continue
                 values = {}
                 for name, default in (("frame", None), ("x", None), ("y", None),
-                                      ("rotation", 0), ("scale", 1), ("opacity", 1)):
+                                      ("rotation", 0), ("scale", 1), ("opacity", 1), ("deformation", 0)):
                     value = keyframe.get(name, default)
                     if name == "frame" and name not in keyframe:
                         errors.append(f"{key_prefix}.frame is required.")
@@ -155,10 +155,23 @@ def validate(manifest_path: Path) -> list[str]:
                 errors.append(f"{prefix}: motion_channels may contain only supported channels: {sorted(MOTION_CHANNELS)}.")
         if role == "background" and not keyframes:
             if channels not in (None, []):
-                if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
-                    errors.append(f"{prefix}: declared background motion channels must be supported.")
-        elif not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
-            errors.append(f"{prefix}: at least one actual layer motion channel is required.")
+                errors.append(f"{prefix}: a static background cannot declare motion channels.")
+        else:
+            if not isinstance(channels, list) or not channels:
+                errors.append(f"{prefix}: at least one actual layer motion channel is required.")
+            elif isinstance(channels, list) and keyframes:
+                channel_tracks = {
+                    "position": ("x", "y"),
+                    "rotation": ("rotation",),
+                    "scale": ("scale",),
+                    "deformation_or_rig": ("deformation",),
+                }
+                for channel in channels:
+                    tracks_for_channel = channel_tracks.get(channel, ())
+                    if not any(len(set(tracks[name])) > 1 for name in tracks_for_channel):
+                        errors.append(
+                            f"{prefix}: declared motion channel {channel!r} has no changing keyframe values."
+                        )
         if not isinstance(layer.get("animation_prompt"), str) or len(layer["animation_prompt"].strip()) < 30:
             errors.append(f"{prefix}: specific animation_prompt (30+ characters) is required.")
         for field in ("source_url", "creator", "license", "license_url"):
