@@ -66,8 +66,33 @@ def validate(story_path: Path, report_path: Path, review_path: Path, history_roo
         for dimension, score in scores.items():
             if not isinstance(score, int) or isinstance(score, bool) or not 4 <= score <= 5:
                 errors.append(f"originality score {dimension} must be 4 or 5.")
-    for field in ("closest_prior_episode_comparisons", "closest_same_channel_video_comparisons",
-                  "closest_cross_channel_video_comparisons", "pairwise_similarity_findings"):
-        if not isinstance(review.get(field), list):
+    comparison_rows = report.get("comparisons", []) if isinstance(report.get("comparisons"), list) else []
+    expected_ids = [row.get("episode_id") for row in comparison_rows if isinstance(row, dict)]
+    expected_same = [row.get("episode_id") for row in comparison_rows if isinstance(row, dict) and row.get("same_channel") is True]
+    expected_cross = [row.get("episode_id") for row in comparison_rows if isinstance(row, dict) and row.get("same_channel") is False]
+    for field, expected_ids_for_field in (
+        ("closest_prior_episode_comparisons", expected_ids),
+        ("closest_same_channel_video_comparisons", expected_same),
+        ("closest_cross_channel_video_comparisons", expected_cross),
+    ):
+        actual = review.get(field)
+        if not isinstance(actual, list):
             errors.append(f"originality review field {field} must be a list.")
+        elif actual != expected_ids_for_field:
+            errors.append(f"originality review field {field} must match every corresponding comparison in the report, in order.")
+    findings = review.get("pairwise_similarity_findings")
+    if not isinstance(findings, list):
+        errors.append("originality review field pairwise_similarity_findings must be a list.")
+    elif [item.get("episode_id") for item in findings if isinstance(item, dict)] != expected_ids or len(findings) != len(expected_ids):
+        errors.append("pairwise review findings must cover every reported prior episode exactly once and in order.")
+    else:
+        for item in findings:
+            if not isinstance(item, dict):
+                errors.append("each pairwise similarity finding must be an object.")
+                continue
+            for field in ("human_assessment", "substantive_difference", "viewer_experience_difference"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    errors.append(f"pairwise finding {item.get('episode_id')} requires a non-empty {field}.")
+            if item.get("decision") != "distinct":
+                errors.append(f"pairwise finding {item.get('episode_id')} must be marked distinct before overall approval.")
     return errors
