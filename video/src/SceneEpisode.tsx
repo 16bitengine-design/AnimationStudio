@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Series} from 'remotion';
+import {AbsoluteFill, Img, Series, staticFile} from 'remotion';
+import {MotionLayer, validateMotionKeyframes} from './MotionLayer';
 import {SceneShot, SceneShotLayer} from './SceneShot';
 
 export type SceneEpisodeShot = {
@@ -10,13 +11,15 @@ export type SceneEpisodeShot = {
 
 export type SceneEpisodeProps = {
   shots: SceneEpisodeShot[];
+  /** Persistent animated atmosphere (e.g. rain, snow, drifting fog) spanning every cut. */
+  ambientLayers?: SceneShotLayer[];
 };
 
 /**
- * Plays authored five-second shots in sequence with no implicit gaps.
- * The caller must supply real, independently separated layer assets.
+ * Plays authored five-second shots without gaps. Episode-level atmosphere is
+ * mounted above the shot sequence, so it is never reset at a cut.
  */
-export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots}) => {
+export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots, ambientLayers = []}) => {
   if (!Array.isArray(shots) || shots.length < 9 || shots.length > 12) {
     throw new Error('SceneEpisode must contain 9–12 five-second shots (45–60 seconds total).');
   }
@@ -30,6 +33,26 @@ export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots}) => {
       throw new Error(`Shot "${shot.shot_id}" must contain a layer array.`);
     }
   }
+  const durationInFrames = shots.length * 150;
+  const ambientIds = new Set<string>();
+  const ambientFiles = new Set<string>();
+  for (const layer of ambientLayers) {
+    if (!layer.layer_id?.trim() || ambientIds.has(layer.layer_id)) {
+      throw new Error('Episode ambient layer IDs must be non-empty and unique.');
+    }
+    if (!layer.file?.trim() || layer.file.startsWith('/') || layer.file.includes('..') || ambientFiles.has(layer.file)) {
+      throw new Error('Episode ambient layer files must be safe and unique public asset paths.');
+    }
+    if (layer.role !== 'environment' && layer.role !== 'foreground') {
+      throw new Error('Episode ambient layers must use environment or foreground roles.');
+    }
+    if (!layer.motion_keyframes) {
+      throw new Error(`Episode ambient layer "${layer.layer_id}" requires continuous authored keyframes.`);
+    }
+    validateMotionKeyframes(layer.motion_keyframes, durationInFrames - 1);
+    ambientIds.add(layer.layer_id);
+    ambientFiles.add(layer.file);
+  }
 
   return (
     <AbsoluteFill>
@@ -40,6 +63,16 @@ export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots}) => {
           </Series.Sequence>
         ))}
       </Series>
+      {ambientLayers.map((layer) => (
+        <MotionLayer
+          key={layer.layer_id}
+          keyframes={layer.motion_keyframes!}
+          maxFrame={durationInFrames - 1}
+        >
+          <Img src={staticFile(layer.file)} alt=""
+            style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'contain'}} />
+        </MotionLayer>
+      ))}
     </AbsoluteFill>
   );
 };
