@@ -51,6 +51,7 @@ class SceneLayerValidationTests(unittest.TestCase):
             data = json.loads(target.read_text())
             background = next(x for x in data["layers"] if x["role"] == "background")
             background.pop("motion_keyframes")
+            background.pop("motion_channels")
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertEqual(validate(target), [])
 
