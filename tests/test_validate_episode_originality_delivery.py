@@ -35,7 +35,7 @@ class EpisodeOriginalityDeliveryTests(unittest.TestCase):
             "closest_prior_episode_comparisons": ["prior-01"],
             "closest_same_channel_video_comparisons": [],
             "closest_cross_channel_video_comparisons": ["prior-01"],
-            "pairwise_similarity_findings": [{"episode_id": "prior-01", "notes": "Different causal mechanism and viewer experience."}],
+            "pairwise_similarity_findings": [{"episode_id": "prior-01", "human_assessment": "The stories differ in premise and visual logic.", "substantive_difference": "A boat redirects water rather than a kite redirecting wind.", "viewer_experience_difference": "The episode focuses on a community receiving water.", "decision": "distinct"}],
             "premise_and_structure_difference": "The boat redirects water; the prior episode redirects wind.",
             "distinctive_viewer_experience": "A quiet visual chain reaction with an unexpected environmental consequence.",
             "authenticity_and_internal_logic_notes": "The cause and resulting water movement are visually established.",
@@ -76,6 +76,21 @@ class EpisodeOriginalityDeliveryTests(unittest.TestCase):
         errors = validate(self.story_path, self.report_path, self.review_path, self.history_root)
         self.assertTrue(any("must be approved" in error for error in errors))
         self.assertTrue(any("visual_distinctiveness" in error for error in errors))
+
+
+    def test_review_cannot_omit_or_reorder_reported_comparisons(self):
+        self.review["closest_cross_channel_video_comparisons"] = []
+        self.write_review()
+        errors = validate(self.story_path, self.report_path, self.review_path, self.history_root)
+        self.assertTrue(any("must match every corresponding comparison" in error for error in errors))
+
+    def test_pairwise_review_requires_substantive_difference_and_distinct_decision(self):
+        self.review["pairwise_similarity_findings"][0]["decision"] = "pending"
+        self.review["pairwise_similarity_findings"][0]["substantive_difference"] = ""
+        self.write_review()
+        errors = validate(self.story_path, self.report_path, self.review_path, self.history_root)
+        self.assertTrue(any("must be marked distinct" in error for error in errors))
+        self.assertTrue(any("substantive_difference" in error for error in errors))
 
     def test_missing_review_fails_closed(self):
         self.review_path.unlink()
