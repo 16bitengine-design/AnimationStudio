@@ -9,6 +9,11 @@ on:
         default: consequence-engine
         type: choice
         options: [consequence-engine, feelings-have-physics, civilizations-of-the-impossible, living-blueprint, the-unseen-connection]
+      episode_id:
+        description: Stable episode ID matching the episode folder
+        required: true
+        default: the-umbrella-house-rescue-01
+        type: string
       limit:
         description: Maximum number of new shot images for this episode
         required: true
@@ -30,7 +35,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: animationstudio-pilot-artwork-generation
+  group: animationstudio-episode-artwork-generation
   cancel-in-progress: false
 
 jobs:
@@ -45,7 +50,7 @@ jobs:
         if: ${{ inputs.previous_run_id != '' }}
         uses: actions/download-artifact@v4
         with:
-          name: animationstudio-pilot-artwork-review
+          name: animationstudio-episode-artwork-review
           run-id: ${{ inputs.previous_run_id }}
           repository: ${{ github.repository }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -53,6 +58,10 @@ jobs:
 
       - name: Install image processing dependency
         run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+
+      - name: Build episode-scoped artwork briefs
+        run: |
+          python scripts/build_episode_artwork_briefs.py \\\n            --episode-dir "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}"
 
       - name: Generate review-only artwork
         env:
@@ -70,14 +79,6 @@ jobs:
             --resume-existing \
             $REPLACE_ARGS \
             --output artwork-review
-
-      - name: Create unapproved four-pass review template
-        run: |
-          python scripts/create_artwork_review_template.py \
-            --channel "${{ inputs.channel }}" \
-            --manifest artwork-review/review-manifest.json \
-            --root . \
-            --output "artwork-review/${{ inputs.channel }}/review-record-template.json"
 
       - name: Upload generated artwork and review manifest
         if: always()
