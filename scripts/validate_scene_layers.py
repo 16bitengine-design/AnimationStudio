@@ -31,8 +31,17 @@ def validate(manifest_path: Path) -> list[str]:
         return ["Template manifests are not production assets."]
     if data.get("production_ready") is not True:
         errors.append("production_ready must be true only after real layer assets are complete.")
+    if not isinstance(data.get("episode_id"), str) or not data["episode_id"].strip():
+        errors.append("episode_id is required.")
     if not isinstance(data.get("shot_id"), str) or not data["shot_id"].strip():
         errors.append("shot_id is required.")
+    composition = data.get("composition")
+    if not isinstance(composition, dict):
+        errors.append("composition must declare width, height, and fps.")
+    else:
+        for field, expected in (("width", 1080), ("height", 1920), ("fps", 30)):
+            if composition.get(field) != expected:
+                errors.append(f"composition.{field} must be {expected}.")
     if data.get("duration_seconds") != 5:
         errors.append("Each pilot shot must be exactly five seconds.")
 
