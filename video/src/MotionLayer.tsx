@@ -37,6 +37,9 @@ export const validateMotionKeyframes = (keyframes: MotionKeyframe[]): void => {
     if (!numericValues.every(Number.isFinite)) {
       throw new Error('MotionLayer keyframe channels must all be finite numbers.');
     }
+    if (!Number.isInteger(keyframe.frame) || keyframe.frame < 0 || keyframe.frame >= 150) {
+      throw new Error('MotionLayer frame indices must be whole numbers from 0 through 149.');
+    }
     if (index > 0 && keyframe.frame <= keyframes[index - 1].frame) {
       throw new Error('MotionLayer keyframe frames must be strictly increasing.');
     }
