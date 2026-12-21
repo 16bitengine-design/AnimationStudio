@@ -1,0 +1,67 @@
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image
+
+from scripts.validate_scene_layers import validate
+
+
+class SceneLayerValidationTests(unittest.TestCase):
+    def _manifest(self, root: Path) -> Path:
+        layers = []
+        for layer_id, role in (("bg", "background"), ("hero", "subject"), ("rain", "environment")):
+            path = root / f"{layer_id}.png"
+            image = Image.new("RGBA", (1080, 1920), (20, 30, 40, 255))
+            image.save(path)
+            layers.append({
+                "layer_id": layer_id, "role": role, "file": path.name,
+                "alpha_required": role != "background",
+                "motion_channels": ["position"],
+                "animation_prompt": "The layer performs a visible physical movement with clear timing.",
+                "source_url": "https://example.org/asset", "creator": "Original creator",
+                "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+                "commercial_use": True, "rights_reviewed": True,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            })
+        manifest = {
+            "status": "assets_created", "production_ready": True, "shot_id": "01",
+            "duration_seconds": 5, "layers": layers,
+            "camera_prompt": "Track the moving subject without hiding its action.",
+            "audio_prompt": "Synchronize rain and contact sounds with the visible movement.",
+        }
+        target = root / "manifest.json"
+        target.write_text(json.dumps(manifest), encoding="utf-8")
+        return target
+
+    def test_valid_independent_layers_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(validate(self._manifest(Path(tmp))), [])
+
+    def test_template_is_never_accepted_as_assets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "manifest.json"
+            target.write_text(json.dumps({"status": "template_not_assets"}), encoding="utf-8")
+            self.assertTrue(any("Template manifests" in e for e in validate(target)))
+
+    def test_camera_only_or_missing_subject_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            data["layers"] = [x for x in data["layers"] if x["role"] != "subject"]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("subject or story-critical prop" in e for e in validate(target)))
+
+    def test_unreviewed_rights_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            data["layers"][1]["rights_reviewed"] = False
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("rights review" in e for e in validate(target)))
+
+
+if __name__ == "__main__":
+    unittest.main()
