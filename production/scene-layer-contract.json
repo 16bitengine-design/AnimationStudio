@@ -76,12 +76,23 @@
   "segmentation_and_background_reconstruction": {
     "status": "experimental_candidate_only_not_implemented",
     "candidate": {
-      "tool": "rembg",
-      "model": "isnet-general-use",
-      "model_license": "Apache-2.0",
-      "wrapper_license": "MIT",
-      "intended_execution": "public_github_actions_cpu_runner",
-      "approval_status": "not_benchmarked_not_production_approved"
+      "primary_experiment": {
+        "tool": "rembg",
+        "model": "sam",
+        "prompt_mode": "explicit_positive_point_prompts",
+        "model_license": "Apache-2.0",
+        "wrapper_license": "MIT",
+        "intended_execution": "public_github_actions_cpu_runner",
+        "approval_status": "not_benchmarked_not_production_approved"
+      },
+      "baseline_experiment": {
+        "tool": "rembg",
+        "model": "isnet-general-use",
+        "model_license": "Apache-2.0",
+        "wrapper_license": "MIT",
+        "intended_execution": "public_github_actions_cpu_runner",
+        "approval_status": "not_benchmarked_not_production_approved"
+      }
     },
     "requirements": [
       "Create a distinct object mask for every independently animated subject or story-critical prop; a single combined foreground matte is insufficient.",
@@ -89,7 +100,8 @@
       "Create and visually inspect a clean background plate after object removal; transparent cutouts alone do not reconstruct hidden pixels.",
       "Record model name, version, weight source, weight SHA-256, code licence, model licence, runtime, and review status.",
       "Keep generated layers and reconstructed backgrounds pending human visual review and separate rights review.",
-      "Reject halos, missing limbs or prop details, holes, false foreground, edge chatter, and background reconstruction artifacts."
+      "Reject halos, missing limbs or prop details, holes, false foreground, edge chatter, and background reconstruction artifacts.",
+      "For promptable SAM experiments, record each object's positive point/box prompt coordinates and run a separate mask operation for every independently movable object."
     ],
     "excluded_candidates": [
       {
