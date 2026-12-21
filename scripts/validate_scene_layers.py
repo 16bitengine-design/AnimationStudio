@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Validate genuinely separable, independently animatable scene-layer manifests."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+REQUIRED_ROLES = {"background", "environment"}
+SUBJECT_ROLES = {"subject", "prop"}
+MOTION_CHANNELS = {"position", "rotation", "scale", "deformation_or_rig"}
+
+
+def validate(manifest_path: Path) -> list[str]:
+    errors: list[str] = []
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"Cannot read scene-layer manifest: {exc}"]
+
+    if data.get("status") == "template_not_assets":
+        return ["Template manifests are not production assets."]
+    if data.get("production_ready") is not True:
+        errors.append("production_ready must be true only after real layer assets are complete.")
+    if not isinstance(data.get("shot_id"), str) or not data["shot_id"].strip():
+        errors.append("shot_id is required.")
+    if data.get("duration_seconds") != 5:
+        errors.append("Each pilot shot must be exactly five seconds.")
+
+    layers = data.get("layers")
+    if not isinstance(layers, list) or len(layers) < 3:
+        return errors + ["At least three independent layers are required per shot."]
+    ids: set[str] = set()
+    files: set[str] = set()
+    roles: set[str] = set()
+    has_subject = False
+    for index, layer in enumerate(layers):
+        prefix = f"layers[{index}]"
+        if not isinstance(layer, dict):
+            errors.append(f"{prefix} must be an object.")
+            continue
+        layer_id, role, filename = layer.get("layer_id"), layer.get("role"), layer.get("file")
+        if not isinstance(layer_id, str) or not layer_id.strip() or layer_id in ids:
+            errors.append(f"{prefix}: layer_id must be nonempty and unique.")
+        else:
+            ids.add(layer_id)
+        if role not in REQUIRED_ROLES | SUBJECT_ROLES | {"foreground"}:
+            errors.append(f"{prefix}: unsupported layer role {role!r}.")
+        else:
+            roles.add(role)
+            has_subject = has_subject or role in SUBJECT_ROLES
+        if not isinstance(filename, str) or not filename.strip() or filename in files:
+            errors.append(f"{prefix}: file must be nonempty and unique.")
+            continue
+        files.add(filename)
+        image_path = manifest_path.parent / filename
+        if not image_path.is_file():
+            errors.append(f"{prefix}: missing layer file {filename!r}.")
+        else:
+            try:
+                with Image.open(image_path) as image:
+                    image.verify()
+                with Image.open(image_path) as image:
+                    if image.size != (1080, 1920):
+                        errors.append(f"{prefix}: layer must be 1080x1920; got {image.size}.")
+                    if layer.get("alpha_required") is True and image.mode not in {"RGBA", "LA"}:
+                        errors.append(f"{prefix}: transparent layer must preserve an alpha channel.")
+                    digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
+                    if layer.get("sha256") != digest:
+                        errors.append(f"{prefix}: SHA-256 does not match layer file.")
+            except Exception as exc:
+                errors.append(f"{prefix}: invalid image: {exc}")
+        channels = layer.get("motion_channels")
+        if not isinstance(channels, list) or not set(channels).intersection(MOTION_CHANNELS):
+            errors.append(f"{prefix}: at least one actual layer motion channel is required.")
+        if not isinstance(layer.get("animation_prompt"), str) or len(layer["animation_prompt"].strip()) < 30:
+            errors.append(f"{prefix}: specific animation_prompt (30+ characters) is required.")
+        for field in ("source_url", "creator", "license", "license_url"):
+            if not isinstance(layer.get(field), str) or not layer[field].strip():
+                errors.append(f"{prefix}: provenance field {field!r} is required.")
+        if layer.get("commercial_use") is not True or layer.get("rights_reviewed") is not True:
+            errors.append(f"{prefix}: explicit commercial permission and completed rights review are required.")
+
+    if "background" not in roles:
+        errors.append("A distinct background layer is required.")
+    if "environment" not in roles and "foreground" not in roles:
+        errors.append("A distinct environment or foreground layer is required.")
+    if not has_subject:
+        errors.append("At least one independently movable subject or story-critical prop layer is required.")
+    if not isinstance(data.get("camera_prompt"), str) or not data["camera_prompt"].strip():
+        errors.append("camera_prompt is required but does not count as layer motion.")
+    if not isinstance(data.get("audio_prompt"), str) or len(data["audio_prompt"].strip()) < 30:
+        errors.append("A shot-specific audio_prompt is required.")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", required=True, type=Path)
+    args = parser.parse_args()
+    errors = validate(args.manifest)
+    if errors:
+        print("Scene-layer production gate blocked:", file=sys.stderr)
+        for error in errors:
+            print(f"- {error}", file=sys.stderr)
+        return 1
+    print("Scene-layer manifest passed structural, asset, motion, and rights checks.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
