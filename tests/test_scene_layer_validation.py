@@ -42,6 +42,25 @@ class SceneLayerValidationTests(unittest.TestCase):
         target.write_text(json.dumps(manifest), encoding="utf-8")
         return target
 
+    def test_transformed_layer_bounds_must_stay_inside_composition(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"][-1]["x"] = -700
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("visible layer bounds leave" in e for e in validate(target)))
+
+    def test_intentional_edge_bleed_must_be_explicit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"][-1]["x"] = -700
+            subject["intentional_bleed"] = True
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertFalse(any("visible layer bounds leave" in e for e in validate(target)))
+
     def test_valid_independent_layers_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(validate(self._manifest(Path(tmp))), [])
