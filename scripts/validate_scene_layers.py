@@ -105,9 +105,11 @@ def validate(manifest_path: Path) -> list[str]:
             except Exception as exc:
                 errors.append(f"{prefix}: invalid image: {exc}")
         keyframes = layer.get("motion_keyframes")
-        if not isinstance(keyframes, list) or len(keyframes) < 2:
-            errors.append(f"{prefix}: at least two authored motion_keyframes are required.")
-        else:
+        if role == "background" and keyframes is None:
+            keyframes = []  # Background plates may remain static unless movement is motivated.
+        if not isinstance(keyframes, list) or (role != "background" and len(keyframes) < 2) or (keyframes and len(keyframes) < 2):
+            errors.append(f"{prefix}: moving layers require at least two authored motion_keyframes.")
+        elif keyframes:
             previous_frame = None
             tracks = {name: [] for name in ("x", "y", "rotation", "scale", "opacity")}
             for key_index, keyframe in enumerate(keyframes):
@@ -127,7 +129,7 @@ def validate(manifest_path: Path) -> list[str]:
                         tracks[name].append(value)
                 frame_value = values.get("frame")
                 if frame_value is not None:
-                    if not 0 <= frame_value <= 150:
+                    if not 0 <= frame_value < 150:
                         errors.append(f"{key_prefix}.frame must be within the five-second shot (0–150).")
                     if previous_frame is not None and frame_value <= previous_frame:
                         errors.append(f"{prefix}: motion_keyframes must have strictly increasing frames.")
@@ -136,7 +138,7 @@ def validate(manifest_path: Path) -> list[str]:
                     errors.append(f"{key_prefix}.scale must be greater than zero.")
                 if not 0 <= values.get("opacity", 1) <= 1:
                     errors.append(f"{key_prefix}.opacity must be between 0 and 1.")
-            if all(len(values) == len(keyframes) for values in tracks.values()):
+            if role != "background" and all(len(values) == len(keyframes) for values in tracks.values()):
                 if not any(len(set(values)) > 1 for values in tracks.values()):
                     errors.append(f"{prefix}: authored keyframes must produce visible layer motion; static tracks are not animation.")
 
