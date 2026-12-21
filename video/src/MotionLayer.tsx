@@ -4,11 +4,49 @@ import {interpolate, useCurrentFrame} from 'remotion';
 export type MotionKeyframe = {
   /** Absolute frame within the Remotion composition. */
   frame: number;
+  /** Translation in composition pixels. */
   x: number;
+  /** Translation in composition pixels. */
   y: number;
   rotation?: number;
   scale?: number;
   opacity?: number;
+};
+
+/**
+ * Validate authored object-motion data before it reaches the renderer.
+ * Rejecting malformed optional channels prevents NaN transforms and invisible
+ * or mirrored subjects from silently entering a rendered episode.
+ */
+export const validateMotionKeyframes = (keyframes: MotionKeyframe[]): void => {
+  if (keyframes.length < 2) {
+    throw new Error('MotionLayer requires at least two authored keyframes.');
+  }
+
+  for (let index = 0; index < keyframes.length; index++) {
+    const keyframe = keyframes[index];
+    const numericValues = [
+      keyframe.frame,
+      keyframe.x,
+      keyframe.y,
+      keyframe.rotation ?? 0,
+      keyframe.scale ?? 1,
+      keyframe.opacity ?? 1,
+    ];
+
+    if (!numericValues.every(Number.isFinite)) {
+      throw new Error('MotionLayer keyframe channels must all be finite numbers.');
+    }
+    if (index > 0 && keyframe.frame <= keyframes[index - 1].frame) {
+      throw new Error('MotionLayer keyframe frames must be strictly increasing.');
+    }
+    if ((keyframe.scale ?? 1) <= 0) {
+      throw new Error('MotionLayer scale must be greater than zero.');
+    }
+    if ((keyframe.opacity ?? 1) < 0 || (keyframe.opacity ?? 1) > 1) {
+      throw new Error('MotionLayer opacity must be between 0 and 1.');
+    }
+  }
 };
 
 export type MotionLayerProps = {
@@ -28,21 +66,7 @@ export const MotionLayer: React.FC<MotionLayerProps> = ({
   transformOrigin = '50% 50%',
 }) => {
   const frame = useCurrentFrame();
-
-  if (keyframes.length < 2) {
-    throw new Error('MotionLayer requires at least two authored keyframes.');
-  }
-  for (let index = 0; index < keyframes.length; index++) {
-    const keyframe = keyframes[index];
-    if (
-      !Number.isFinite(keyframe.frame) ||
-      !Number.isFinite(keyframe.x) ||
-      !Number.isFinite(keyframe.y) ||
-      (index > 0 && keyframe.frame <= keyframes[index - 1].frame)
-    ) {
-      throw new Error('MotionLayer keyframes must have finite values and strictly increasing frames.');
-    }
-  }
+  validateMotionKeyframes(keyframes);
 
   const frames = keyframes.map((keyframe) => keyframe.frame);
   const valueAt = (read: (keyframe: MotionKeyframe) => number) =>
