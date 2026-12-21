@@ -45,8 +45,8 @@ class OriginalityReviewTemplateTests(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             raw = output.read_bytes()
-            self.assertTrue(raw.endswith(b"\\n"))
-            self.assertFalse(raw.endswith(b"\\\\n"))
+            self.assertTrue(raw.endswith(b"\n"))
+            self.assertFalse(raw.endswith(b"\\n"))
             self.assertIsInstance(json.loads(raw), dict)
 
     def test_malformed_comparison_is_rejected(self):
