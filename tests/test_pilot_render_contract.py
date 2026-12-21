@@ -7,7 +7,11 @@ class PilotRenderContractTests(unittest.TestCase):
     def setUp(self):
         self.root = """import {Composition} from 'remotion';
 import {EngineSmokeTest} from './EngineSmokeTest';
-export const Root = () => <Composition id="EngineSmokeTest" component={EngineSmokeTest} />;"""
+import {PaperBoatEpisode} from './PaperBoatEpisode';
+export const Root = () => <>
+<Composition id="EngineSmokeTest" component={EngineSmokeTest} />
+<Composition id="PaperBoatDevelopmentPreview" component={PaperBoatEpisode} />
+</>;"""
         self.episode = "const shotFrames = 5 * fps; const pilotDurationInFrames = 50 * 30; const source = staticFile(shotFiles[shotIndex]); return <Img src={source} />;"
         self.workflow = "npm run render:smoke\nvideo/out/engine-smoke-test.mp4"
         self.storyboards = {"pilots": [
@@ -26,7 +30,7 @@ export const Root = () => <Composition id="EngineSmokeTest" component={EngineSmo
     def test_extra_composition_fails(self):
         root = self.root + "\n<Composition id='pilot' />"
         errors = validate(root, self.episode, self.storyboards, self.workflow)
-        self.assertTrue(any("single internal smoke-test" in e for e in errors))
+        self.assertTrue(any("only the smoke test" in e for e in errors))
 
     def test_wrong_duration_fails(self):
         errors = validate(self.root, self.episode.replace("50 * 30", "49 * 30"), self.storyboards, self.workflow)
