@@ -83,6 +83,7 @@ def process_image(
     session_factory=None,
     remove_fn=None,
     model_dir: Path | None = None,
+    model_name: str = "sam",
 ) -> dict[str, Any]:
     with Image.open(input_path) as opened:
         source = opened.convert("RGB")
@@ -94,19 +95,21 @@ def process_image(
         remove_fn = remove_fn or remove
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    session = session_factory(MODEL, sam_quant=True)
-    mask = remove_fn(
-        source,
-        session=session,
-        only_mask=True,
-        sam_quant=True,
-        sam_prompt=prompts,
-    )
+    if model_name not in {"sam", "isnet-general-use"}:
+        raise ValueError("model_name must be sam or isnet-general-use.")
+    if model_name == "sam":
+        session = session_factory(model_name, sam_quant=True)
+        mask = remove_fn(source, session=session, only_mask=True,
+                         sam_quant=True, sam_prompt=prompts)
+    else:
+        # IS-Net is an automatic foreground baseline, not a prompted single-object mask.
+        session = session_factory(model_name)
+        mask = remove_fn(source, session=session, only_mask=True)
     if not isinstance(mask, Image.Image):
-        raise TypeError("SAM did not return a Pillow mask image.")
+        raise TypeError(f"{model_name} did not return a Pillow mask image.")
     mask = mask.convert("L")
     if mask.size != source.size:
-        raise ValueError(f"SAM mask size {mask.size} does not match source {source.size}.")
+        raise ValueError(f"{model_name} mask size {mask.size} does not match source {source.size}.")
 
     histogram = mask.histogram()
     pixel_count = mask.width * mask.height
@@ -114,8 +117,8 @@ def process_image(
     visible_fraction = (pixel_count - histogram[0]) / pixel_count
     if transparent_fraction < MIN_COVERAGE or visible_fraction < MIN_COVERAGE:
         raise ValueError(
-            "SAM returned an empty or full-frame mask; adjust the positive/negative prompts "
-            "and rerun. This is not a valid object cutout."
+            f"{model_name} returned an empty or full-frame mask; inspect the source and rerun. "
+            "This is not a valid foreground cutout."
         )
 
     bbox = mask.getbbox()
@@ -162,8 +165,9 @@ def process_image(
         "source_image": str(input_path),
         "source_sha256": sha256(input_path),
         "source_dimensions": {"width": source.width, "height": source.height},
-        "model": MODEL,
-        "model_variant": "sam_vit_b_01ec64_quantized",
+        "model": model_name,
+        "model_variant": ("sam_vit_b_01ec64_quantized" if model_name == "sam" else "isnet-general-use"),
+        "segmentation_semantics": ("prompted_single_object_candidate" if model_name == "sam" else "automatic_foreground_baseline"),
         "model_package": "rembg",
         "model_package_version": _package_version(),
         "model_license_reference": MODEL_LICENSE_URL,
@@ -204,14 +208,15 @@ def main() -> int:
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--prompts", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--model-dir", type=Path, default=Path.home() / ".rembg/models/sam")
+    parser.add_argument("--model-dir", type=Path, default=Path.home() / ".rembg/models")
+    parser.add_argument("--model", choices=("sam", "isnet-general-use"), default="sam")
     args = parser.parse_args()
     if not args.input.is_file() or not args.prompts.is_file():
         parser.error("Input image and prompt JSON must both exist.")
     try:
-        result = process_image(args.input, args.prompts, args.output, model_dir=args.model_dir)
+        result = process_image(args.input, args.prompts, args.output, model_dir=args.model_dir, model_name=args.model)
     except Exception as exc:
-        print(f"SAM SEGMENTATION EXPERIMENT FAILED: {exc}", file=sys.stderr)
+        print(f"SEGMENTATION EXPERIMENT FAILED: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({
         "status": result["status"],
