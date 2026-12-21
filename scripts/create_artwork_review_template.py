@@ -28,7 +28,7 @@ def build(manifest:dict, channel:str, root:Path, story:dict, episode_id:str|None
         title = pilot.get("title", "")
         shot_specs={str(item[0]).zfill(2):{"action":item[2],"visual_requirement":item[3]} for item in pilot.get("shots",[])}
     assets=[a for a in manifest.get("assets",[]) if a.get("channel")==channel and (not episode_id or a.get("episode_id")==episode_id)]
-    if not 1 <= len(assets) <= 50: raise ValueError(f"{channel}: expected between one and ten generated artwork assets, found {len(assets)}")
+    if not 1 <= len(assets) <= 50: raise ValueError(f"{channel}: expected between one and fifty generated artwork assets, found {len(assets)}")
     shot_ids=[str(a.get("shot_id","")).zfill(2) for a in assets]
     if len(set(shot_ids)) != len(shot_ids) or set(shot_ids)-set(shot_specs): raise ValueError(f"{channel}: artwork manifest contains duplicate or unknown storyboard shot IDs")
     reviews=[]
