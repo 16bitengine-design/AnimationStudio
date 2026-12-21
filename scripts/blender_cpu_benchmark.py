@@ -58,7 +58,7 @@ def build_scene():
         light.data.energy = energy
         light.data.shape = "DISK"
         light.data.size = size
-        direction = (0, 0, 0) - light.location
+        direction = -light.location
         light.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
     bpy.ops.object.camera_add(location=(4.2, -7.5, 3.1))
