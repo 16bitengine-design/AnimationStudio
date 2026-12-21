@@ -166,6 +166,16 @@ def validate_briefs(briefs: dict, channel: str | None, episode_id: str | None) -
     return selected
 
 
+def write_manifest(path: Path, manifest: dict) -> None:
+    """Atomically persist progress so interrupted runs can safely resume."""
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--briefs", type=Path, default=Path("production/inspection-pilot-artwork-briefs.json"))
@@ -291,6 +301,9 @@ def main() -> int:
         )
         return 0
 
+    # Persist the verified prior batch before making any provider calls. This
+    # also ensures an interrupted first batch leaves a valid resumable manifest.
+    write_manifest(manifest_path, manifest)
     try:
         for index, shot in enumerate(selected, start=1):
             channel = str(shot["channel"])
@@ -327,6 +340,7 @@ def main() -> int:
                 "commercial_use": False, "rights_reviewed": False,
                 "consumed_by_renderer": False, "status": "generated_pending_human_review",
             })
+            write_manifest(manifest_path, manifest)
         (args.output / "review-manifest.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
