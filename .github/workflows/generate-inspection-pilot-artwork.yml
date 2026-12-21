@@ -1,4 +1,4 @@
-name: Generate inspection pilot artwork (review only)
+name: Generate episode artwork (review only)
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       channel:
         description: The single episode to generate artwork for
         required: true
-        default: consequence-engine
+        default: living-blueprint
         type: choice
         options: [consequence-engine, feelings-have-physics, civilizations-of-the-impossible, living-blueprint, the-unseen-connection]
       episode_id:
@@ -21,12 +21,12 @@ on:
         type: choice
         options: ["1", "5", "10"]
       replace_channel_assets:
-        description: true starts over and replaces this episode images; for later batches set false and provide previous_run_id
+        description: Replace only this episode's existing review images before generating
         required: true
         default: true
         type: boolean
       previous_run_id:
-        description: Optional earlier artwork workflow run ID to resume from
+        description: Earlier workflow run containing this episode's review artwork
         required: false
         type: string
 
@@ -84,7 +84,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: animationstudio-pilot-artwork-review
+          name: animationstudio-episode-artwork-review
           path: artwork-review/
           if-no-files-found: warn
           retention-days: 14
