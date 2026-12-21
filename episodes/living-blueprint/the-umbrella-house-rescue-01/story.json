@@ -1,0 +1,225 @@
+{
+  "episode_id": "the-umbrella-house-rescue-01",
+  "channel_id": "living-blueprint",
+  "topic_id": "the-umbrella-that-built-a-house",
+  "logline": "A tiny delivery robot tries to shelter from a storm with a broken umbrella, then rebuilds it into a dry refuge for a shivering stray cat.",
+  "beats": [
+    {
+      "name": "A roof that fails",
+      "visual_action": "A tiny delivery robot opens a bent umbrella; a gust flips it inside out and rain pours straight onto its head.",
+      "audience_understands": "The robot needs shelter, but the umbrella is broken."
+    },
+    {
+      "name": "A useful discovery",
+      "visual_action": "The robot notices the umbrella's springy ribs bounce back when pressed against the pavement; its camera eyes brighten.",
+      "audience_understands": "The broken frame can still support a structure."
+    },
+    {
+      "name": "First transformation",
+      "visual_action": "The robot turns the umbrella upside down, plants its handle in a crack, and spreads the ribs into a low tent frame.",
+      "audience_understands": "The umbrella becomes a roof held above the ground."
+    },
+    {
+      "name": "The leak",
+      "visual_action": "Rain pours through a torn canopy seam and lands directly on the robot's head; it looks up, unimpressed.",
+      "audience_understands": "The new shelter still has a serious leak."
+    },
+    {
+      "name": "A clever repair",
+      "visual_action": "The robot peels a broad fallen leaf from the ground and clips it over the tear with a bent umbrella spoke.",
+      "audience_understands": "A simple patch redirects the rain away from the inside."
+    },
+    {
+      "name": "The wind test",
+      "visual_action": "A gust lifts one tent edge; the robot braces the two loose ribs with its own detachable wheel guards.",
+      "audience_understands": "The shelter needs anchoring to survive the storm."
+    },
+    {
+      "name": "A new visitor",
+      "visual_action": "A soaked kitten appears at the edge, shivers, and tries to squeeze under the tiny roof but cannot fit beside the robot.",
+      "audience_understands": "The shelter works, but it is too small to help both."
+    },
+    {
+      "name": "Make room",
+      "visual_action": "The robot releases a hidden hinge; the umbrella ribs telescope outward and the canopy unfolds into a wider double bay.",
+      "audience_understands": "The robot redesigns the shelter to include the kitten."
+    },
+    {
+      "name": "The proof",
+      "visual_action": "A strong gust hits; the anchored frame flexes but holds, while two clean streams of water run off the patched roof.",
+      "audience_understands": "The repaired structure now works in the storm."
+    },
+    {
+      "name": "The warm payoff",
+      "visual_action": "The kitten curls safely inside; the robot remains just outside in the rain, then the kitten reaches out and pulls the robot's antenna under the roof.",
+      "audience_understands": "The shelter becomes a shared refuge, with a small affectionate surprise."
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "shot-01",
+      "start_seconds": 0,
+      "end_seconds": 5,
+      "visual_action": "A storm gust flips the umbrella inside out above the robot; rain splashes its face as it scrambles to hold the handle.",
+      "camera": "Wide low-angle shot; quick push toward the umbrella snapping open.",
+      "transition": "Hard cut on the umbrella's snap.",
+      "continuity_notes": "The robot has a cream body, teal eye display and one short antenna; the umbrella is faded mustard yellow with a red hooked handle."
+    },
+    {
+      "shot_id": "shot-02",
+      "start_seconds": 5,
+      "end_seconds": 10,
+      "visual_action": "The robot shakes water from its head, studies the springy ribs, and presses one bent rib against the pavement; it springs back.",
+      "camera": "Medium close-up; tilt from the robot's puzzled eyes to the rebounding rib.",
+      "transition": "Match cut on the rib springing.",
+      "continuity_notes": "Keep the same umbrella damage: one bent rib and a triangular tear near the canopy edge."
+    },
+    {
+      "shot_id": "shot-03",
+      "start_seconds": 10,
+      "end_seconds": 15,
+      "visual_action": "The robot plants the hooked handle into a pavement crack and spreads the umbrella ribs upside down; the canopy forms a low dome.",
+      "camera": "Fast overhead-to-side reveal as the ribs lock into place.",
+      "transition": "Cut as the last rib clicks.",
+      "continuity_notes": "The umbrella is inverted; handle anchored at the same pavement crack; canopy forms a small shelter."
+    },
+    {
+      "shot_id": "shot-04",
+      "start_seconds": 15,
+      "end_seconds": 20,
+      "visual_action": "A stream of rain finds the triangular tear and splashes onto the robot; it slowly turns its eyes toward the hole.",
+      "camera": "Tight close-up on falling water, then rack focus to the robot's deadpan expression.",
+      "transition": "Cut on the robot's upward glance.",
+      "continuity_notes": "Rain direction remains diagonal left-to-right; the leak is only at the triangular tear."
+    },
+    {
+      "shot_id": "shot-05",
+      "start_seconds": 20,
+      "end_seconds": 25,
+      "visual_action": "A broad green leaf skids across the wet pavement; the robot catches it and clips it over the tear using a loose bent spoke.",
+      "camera": "Macro insert on the leaf patch and spoke clip; short lateral track.",
+      "transition": "Match cut from the clip snapping shut.",
+      "continuity_notes": "The same leaf becomes a roof patch; do not change its shape or colour."
+    },
+    {
+      "shot_id": "shot-06",
+      "start_seconds": 25,
+      "end_seconds": 30,
+      "visual_action": "A gust lifts the left edge of the canopy; the robot removes two wheel guards and wedges them under the outer ribs as anchors.",
+      "camera": "Low tracking shot following the lifted edge; quick tilt down to the anchors.",
+      "transition": "Cut as the canopy settles.",
+      "continuity_notes": "Robot temporarily has two exposed wheels; both guards remain visible as anchors."
+    },
+    {
+      "shot_id": "shot-07",
+      "start_seconds": 30,
+      "end_seconds": 35,
+      "visual_action": "A small soaked ginger kitten approaches, shakes water from its fur, and squeezes toward the shelter; its head fits but its body does not.",
+      "camera": "Medium shot at kitten height; gentle push-in to its shivering paws.",
+      "transition": "Cut on the kitten looking up.",
+      "continuity_notes": "Kitten is small ginger-and-white, wet fur clumped, with one white front paw."
+    },
+    {
+      "shot_id": "shot-08",
+      "start_seconds": 35,
+      "end_seconds": 40,
+      "visual_action": "The robot spots the kitten, releases a central hinge, and pulls the two outer ribs apart; the canopy telescopes into a wider double bay.",
+      "camera": "Dynamic three-quarter orbit kept modest; show hinge, ribs and canopy physically extending.",
+      "transition": "Cut when the second bay locks.",
+      "continuity_notes": "Preserve the leaf patch and wheel-guard anchors; expanded canopy remains one continuous umbrella structure."
+    },
+    {
+      "shot_id": "shot-09",
+      "start_seconds": 40,
+      "end_seconds": 45,
+      "visual_action": "A stronger gust bends the roof; the anchored ribs flex and rebound while rain runs off in two streams, missing the dry interior.",
+      "camera": "Wide hero shot with a short push through the shelter opening; visible rain and moving canopy.",
+      "transition": "Dissolve through the rain streams.",
+      "continuity_notes": "The robot and kitten fit under the widened roof; interior stays dry; anchors stay planted."
+    },
+    {
+      "shot_id": "shot-10",
+      "start_seconds": 45,
+      "end_seconds": 50,
+      "visual_action": "The kitten curls beside the robot; the robot stays half outside, then the kitten gently tugs its antenna inward and they both fit beneath the roof.",
+      "camera": "Intimate close-up; slow pull back to reveal the storm outside and warm dry shelter within.",
+      "transition": "End on a held, affectionate composition while rain continues.",
+      "continuity_notes": "Robot's antenna bends gently but is not damaged; kitten remains ginger-and-white; umbrella remains mustard yellow with leaf patch."
+    }
+  ],
+  "continuity": [
+    {
+      "element": "Delivery robot",
+      "rule": "Small cream rounded body, teal rectangular eye display, one short flexible antenna and two dark wheels; wheel guards are removed only in shot-06 and remain as roof anchors."
+    },
+    {
+      "element": "Umbrella shelter",
+      "rule": "Faded mustard-yellow canopy, red hooked handle, one bent rib and triangular tear; it is inverted and anchored in the same pavement crack, with the leaf patch added in shot-05."
+    },
+    {
+      "element": "Kitten",
+      "rule": "One small ginger-and-white kitten with a white front paw; arrives wet in shot-07 and remains the same size, markings and proportions."
+    },
+    {
+      "element": "Storm",
+      "rule": "Diagonal left-to-right rainfall and gusts continue visibly and audibly from first frame to last; no rain gaps between shots."
+    }
+  ],
+  "mute_test": {
+    "essential_plot_is_visual": true,
+    "test_notes": "Every problem and solution is visible: the umbrella fails, its ribs become a frame, a leaf patches the leak, wheel guards anchor it, and the roof expands to shelter the kitten."
+  },
+  "visual_bible": {
+    "art_direction": "Premium handcrafted 3D-illustrated animation with expressive compact character acting, tactile miniature-set materials, cinematic depth and playful physical comedy. The robot and kitten must communicate emotion through posture, eye shape and timing without dialogue or captions.",
+    "environment": "A single sheltered-looking but rain-exposed apartment courtyard corner with textured concrete, one pavement crack for the umbrella handle, a low brick wall, a drain and a softly blurred doorway. Preserve exact geography and camera screen direction throughout.",
+    "palette": "Stormy blue-grey environment, warm mustard-yellow umbrella as the dominant focal accent, cream robot body, teal eye display, natural ginger-and-white kitten and one fresh green leaf patch. Rich but restrained colour; avoid neon saturation.",
+    "lighting": "Cool overcast storm light with wet-ground reflections; soft bounce under the canopy; slightly warmer reflected light inside the finished shelter. Keep lighting physically consistent and do not fake the emotional payoff with a sudden unrelated colour shift.",
+    "materials": "Water-beaded nylon umbrella fabric, thin metal ribs with visible joints, rubber wheel guards, damp concrete, translucent rain streaks, broad veined leaf, soft clumped kitten fur and matte painted robot shell.",
+    "hero_subjects": "A small cream delivery robot with teal digital eyes and one flexible antenna; one faded mustard umbrella with red hooked handle, bent rib and triangular tear; one small ginger-and-white kitten with a white front paw. Keep all silhouettes and markings stable.",
+    "continuity_anchors": "The handle stays planted in one pavement crack after shot-03. The leaf patch appears only after shot-05. Two wheel guards become anchors in shot-06. The umbrella expands once in shot-08 and stays expanded. Rain never stops; the robot and kitten remain the same size and appearance."
+  },
+  "causal_chains": [
+    {
+      "id": "broken-umbrella-to-shared-shelter",
+      "cause": "The robot discovers the umbrella ribs can spring back and support an inverted canopy.",
+      "visible_evidence": [
+        "shot-01",
+        "shot-02"
+      ],
+      "effect": "The umbrella becomes a tent, then the leak and wind expose two structural weaknesses.",
+      "effect_evidence": [
+        "shot-03",
+        "shot-04",
+        "shot-06"
+      ],
+      "delayed_result": "A leaf patch, wheel-guard anchors and a wider hinged bay create a stable dry refuge for both characters.",
+      "result_evidence": [
+        "shot-05",
+        "shot-08",
+        "shot-09",
+        "shot-10"
+      ]
+    }
+  ],
+  "ambient_continuity": [
+    {
+      "element": "storm rain",
+      "required": true,
+      "coverage_shots": [
+        "shot-01",
+        "shot-02",
+        "shot-03",
+        "shot-04",
+        "shot-05",
+        "shot-06",
+        "shot-07",
+        "shot-08",
+        "shot-09",
+        "shot-10"
+      ],
+      "visual_behavior": "Rain remains visible in foreground and background throughout every shot, with the same diagonal direction; gust intensity varies but rainfall never fades out or restarts at cuts.",
+      "audio_behavior": "A continuous soft-to-moderate rain bed spans the entire 50 seconds, with shot-synchronised gusts, fabric snaps, metal clicks, paw steps and water runoff; no silent gaps."
+    }
+  ],
+  "duration_seconds": 50
+}
