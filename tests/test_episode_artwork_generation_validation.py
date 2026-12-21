@@ -44,3 +44,14 @@ def test_validate_briefs_rejects_empty_prompt():
     data["shots"][0]["artwork_direction"] = " "
     with pytest.raises(ValueError, match="non-empty"):
         MOD.validate_briefs(data, "living-blueprint", "umbrella-01")
+
+
+def test_write_manifest_is_atomic_and_valid_json(tmp_path):
+    manifest_path = tmp_path / "review-manifest.json"
+    payload = {"status": "pending_review", "assets": [{"shot_id": "01"}]}
+
+    MOD.write_manifest(manifest_path, payload)
+
+    import json
+    assert json.loads(manifest_path.read_text(encoding="utf-8")) == payload
+    assert not manifest_path.with_suffix(".json.tmp").exists()
