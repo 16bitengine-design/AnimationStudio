@@ -64,7 +64,7 @@ jobs:
       - name: Validate fail-closed video-generation provider gate
         run: python scripts/validate_video_generation_provider.py scripts/validate_scene_layers.py
       - name: Discover and validate every production scene-layer manifest
-        run: python scripts/validate_all_scene_layers.py
+        run: python scripts/validate_all_scene_layers.py scripts/run_sam_segmentation_experiment.py
       - name: Validate mandatory artwork quality standard
         run: python scripts/validate_artwork_quality_standard.py
       - name: Syntax-check artwork generation and daily delivery packager
