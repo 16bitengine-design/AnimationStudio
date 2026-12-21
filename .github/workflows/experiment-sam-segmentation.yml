@@ -75,7 +75,7 @@ jobs:
       - name: Install CPU-only segmentation dependencies
         run: python -m pip install --disable-pip-version-check "rembg[cpu]==2.0.94"
 
-      - name: Run promptable SAM segmentation (local CPU inference only)
+      - name: Run selected SAM or IS-Net segmentation (local CPU inference only)
         env:
           OMP_NUM_THREADS: "4"
           REMBG_HOME: ${{ runner.temp }}/rembg-models
@@ -83,10 +83,11 @@ jobs:
           MODEL: ${{ inputs.model }}
         run: |
           python scripts/run_sam_segmentation_experiment.py \
-            --input "source-artwork/${{ inputs.source_image }}" \
+            --input "source-artwork/$SOURCE_IMAGE" \
             --prompts sam-prompts.json \
-            --output sam-segmentation-review \
-            --model-dir "$REMBG_HOME/models/sam"
+            --output segmentation-review \
+            --model-dir "$REMBG_HOME/models/$MODEL" \
+            --model "$MODEL"
 
       - name: Upload unapproved mask and cutout for visual inspection
         if: always()
