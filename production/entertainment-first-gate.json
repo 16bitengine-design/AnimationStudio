@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "status": "mandatory_preproduction_gate",
+  "principle": "Entertainment value is evaluated before artwork generation or rendering. Technical correctness cannot compensate for a weak story.",
+  "scope": "All five channels; every episode candidate.",
+  "required_review_dimensions": [
+    "opening_hook",
+    "protagonist_goal",
+    "conflict_and_stakes",
+    "escalation",
+    "visual_readability_without_dialogue",
+    "character_or_subject_expression",
+    "surprise_or_emotional_turn",
+    "payoff",
+    "rewatch_or_share_value",
+    "thumbnail_curiosity"
+  ],
+  "minimum_score_each": 4,
+  "score_scale": "1-5",
+  "hard_rejections": [
+    "No clear protagonist, subject, or focal problem.",
+    "Opening does not create immediate curiosity or tension.",
+    "Shots repeat information without advancing action, emotion, suspense, or understanding.",
+    "Conflict or stakes are arbitrary or visually unclear.",
+    "The ending has no earned payoff.",
+    "The concept is mainly a technical demonstration rather than entertainment.",
+    "A thumbnail cannot communicate a distinctive episode premise."
+  ],
+  "production_rule": "A candidate may proceed only with a complete human review, all ten dimensions scored at least 4, no hard rejection, and a recorded approval decision. Automated validation checks evidence completeness; it cannot certify that a story is entertaining.",
+  "paper_boat_rule": "The Paper Boat Detour is a technical experiment only and must never enter the publishing queue."
+}
