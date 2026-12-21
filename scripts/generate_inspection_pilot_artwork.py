@@ -80,6 +80,18 @@ def decode_response(data: bytes, content_type: str) -> bytes:
     raise RuntimeError(f"Model response did not contain image bytes (content-type: {content_type}).")
 
 
+def reference_files(anchor: Path | None, previous: Path | None) -> dict[str, bytes]:
+    """Build non-duplicated reference inputs for episode and adjacent-shot continuity."""
+    files: dict[str, bytes] = {}
+    if anchor and anchor.is_file():
+        files["input_image_0"] = reference_bytes(anchor)
+    if previous and previous.is_file():
+        same_as_anchor = anchor is not None and previous.resolve() == anchor.resolve()
+        if not same_as_anchor:
+            files["input_image_1"] = reference_bytes(previous)
+    return files
+
+
 def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
              account: str, token: str) -> bytes:
     # Reinforce exact shot action so the model does not return a generic mood image.
@@ -111,11 +123,7 @@ def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
         "seed": str(seed),
         "guidance": "3.5",
     }
-    files: dict[str, bytes] = {}
-    if anchor and anchor.is_file():
-        files["input_image_0"] = reference_bytes(anchor)
-    if previous and previous.is_file():
-        files["input_image_1"] = reference_bytes(previous)
+    files = reference_files(anchor, previous)
     body, content_type = multipart(fields, files)
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{MODEL}"
     request = urllib.request.Request(
