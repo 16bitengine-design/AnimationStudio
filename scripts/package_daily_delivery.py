@@ -127,6 +127,7 @@ def validate_manifest(data: dict) -> list[str]:
             review_path = safe_repo_file(review_path_value, f"Episode {index} artwork_review_file")
             review_data = json.loads(review_path.read_text(encoding="utf-8"))
             reviews = review_data.get("reviews") if isinstance(review_data, dict) else None
+            expected_episode_id = json.loads(originality_paths[0].read_text(encoding="utf-8")).get("episode_id")
             if not isinstance(reviews, list) or len(reviews) != 10:
                 errors.append(f"Episode {index}: exactly ten individually approved artwork review records are required.")
             else:
@@ -139,6 +140,8 @@ def validate_manifest(data: dict) -> list[str]:
                     errors.extend(f"Episode {index} artwork: {message}" for message in validate_artwork_review(review, ROOT))
                     if review.get("channel") != channel:
                         errors.append(f"Episode {index}: artwork review channel does not match target channel.")
+                    if review.get("episode_id") != expected_episode_id:
+                        errors.append(f"Episode {index}: artwork review episode ID does not match the storyboard.")
                     seen_shots.add(str(review.get("shot_id", "")).zfill(2))
                 if seen_shots != expected_shots or len(seen_shots) != len(reviews):
                     errors.append(f"Episode {index}: artwork reviews must cover shots 01 through 10 exactly once, without duplicates.")
