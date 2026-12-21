@@ -563,6 +563,7 @@ This standard applies to every topic, script, storyboard, shot, asset, thumbnail
 **Originality and viewer experience outrank production convenience, automation, and output volume.** Do not manufacture episodes by filling a schedule with formulaic or cosmetically altered ideas.
 
 - Do not impose a fixed script structure, hook formula, scene sequence, emotional arc, reveal pattern, transition package, or ending template. Choose a narrative form because it serves the particular story.
+- Do not force every story into the same beat count, beat labels, or beat order. Story structure must emerge from the individual premise; validation checks coherence and timing without prescribing a universal formula.
 - Reject templated, inauthentic, derivative, repetitive, misleading, or superficial content. A new character name, colour palette, location, or prop does not make a recycled premise original.
 - Compare every proposed episode against the full history of all five channels. Check premise, causal mechanism, motivations, conflict, discovery sequence, visual metaphor, shot grammar, emotional journey, and payoff—not only exact wording.
 - Do not reuse distinctive scripts, storyboards, scene compositions, visual sequences, sound designs, thumbnails, central twists, or generated assets across episodes. Recurring characters and world elements are allowed only when intentional and meaningful to that channel's identity, not as shortcuts for content reuse.
