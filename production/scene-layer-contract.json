@@ -72,5 +72,44 @@
     "A still image with pan, zoom, drift, or parallax alone is not an animated shot.",
     "A shot is not production-ready until its layers, motion, audio, rights, and rendered output pass review.",
     "Do not register a production composition until all referenced layers exist and pass validation."
-  ]
+  ],
+  "segmentation_and_background_reconstruction": {
+    "status": "experimental_candidate_only_not_implemented",
+    "candidate": {
+      "tool": "rembg",
+      "model": "isnet-general-use",
+      "model_license": "Apache-2.0",
+      "wrapper_license": "MIT",
+      "intended_execution": "public_github_actions_cpu_runner",
+      "approval_status": "not_benchmarked_not_production_approved"
+    },
+    "requirements": [
+      "Create a distinct object mask for every independently animated subject or story-critical prop; a single combined foreground matte is insufficient.",
+      "Preserve the original source image and the exact mask used to create each cutout.",
+      "Create and visually inspect a clean background plate after object removal; transparent cutouts alone do not reconstruct hidden pixels.",
+      "Record model name, version, weight source, weight SHA-256, code licence, model licence, runtime, and review status.",
+      "Keep generated layers and reconstructed backgrounds pending human visual review and separate rights review.",
+      "Reject halos, missing limbs or prop details, holes, false foreground, edge chatter, and background reconstruction artifacts."
+    ],
+    "excluded_candidates": [
+      {
+        "name": "BRIA RMBG 2.0",
+        "reason": "Published model weights are non-commercial absent a separate commercial agreement."
+      },
+      {
+        "name": "MAT",
+        "reason": "Official repository describes code and models as research-purpose only."
+      },
+      {
+        "name": "LaMa pretrained weights",
+        "reason": "Exact terms for the selected pretrained weights require independent verification; repository code licence alone is insufficient evidence."
+      }
+    ],
+    "benchmark_gate": {
+      "required_representative_images": 5,
+      "required_review": "full-resolution and phone-size human inspection",
+      "auto_approval": false,
+      "production_enabled": false
+    }
+  }
 }
