@@ -49,7 +49,7 @@ def main():
     data=build(story)
     target=a.output or a.episode_dir/"artwork-briefs.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\\n", encoding="utf-8")
+    target.write_text(json.dumps(data, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
     print(f"Created {len(data['shots'])} episode-scoped review briefs: {target}")
 
 if __name__=="__main__": main()
