@@ -23,6 +23,11 @@ class EpisodeAtmosphereContinuityTests(unittest.TestCase):
         self.assertIn("requires continuous authored keyframes", EPISODE)
         self.assertIn("if (!layer.motion_keyframes)", EPISODE)
 
+    def test_ambient_timeline_must_cover_first_and_last_episode_frames(self):
+        self.assertIn("layer.motion_keyframes[0].frame !== 0", EPISODE)
+        self.assertIn("layer.motion_keyframes[layer.motion_keyframes.length - 1].frame !== durationInFrames - 1", EPISODE)
+        self.assertIn("must cover every frame from 0 through", EPISODE)
+
     def test_motion_validator_supports_both_shot_and_episode_ranges(self):
         self.assertIn("maxFrame = 149", MOTION)
         self.assertIn("keyframes: MotionKeyframe[]", MOTION)
