@@ -50,6 +50,9 @@ export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots, ambientLayers 
       throw new Error(`Episode ambient layer "${layer.layer_id}" requires continuous authored keyframes.`);
     }
     validateMotionKeyframes(layer.motion_keyframes, durationInFrames - 1);
+    if (layer.motion_keyframes[0].frame !== 0 || layer.motion_keyframes[layer.motion_keyframes.length - 1].frame !== durationInFrames - 1) {
+      throw new Error(`Episode ambient layer \"${layer.layer_id}\" must cover every frame from 0 through ${durationInFrames - 1}.`);
+    }
     ambientIds.add(layer.layer_id);
     ambientFiles.add(layer.file);
   }
