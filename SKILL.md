@@ -554,3 +554,24 @@ Before any production approval, benchmark at least five representative images an
 ### Segmentation experiment implementation
 
 A manual, CPU-only experiment is implemented in `.github/workflows/experiment-sam-segmentation.yml`, using `scripts/run_sam_segmentation_experiment.py`. Select either promptable SAM (one prompted object per run) or the automatic IS-Net foreground baseline. The first sample targets the traveller in the `living-blueprint` review image. Both produce a grayscale mask, transparent cutout, checkerboard preview, and SHA-256/model/diagnostic manifest. IS-Net is a comparison baseline and may merge multiple foreground objects; it does not replace separate object masks. Outputs remain pending human inspection and rights review, and no background reconstruction is performed. CI validates the experiment code, but does not prove either model produces a usable mask. Do not claim segmentation works until actual outputs from both models are inspected at full resolution and phone size.
+
+
+## Mandatory originality, authenticity, and viewer-experience standard
+
+This standard applies to every topic, script, storyboard, shot, asset, thumbnail, soundscape, and finished episode across all five channels. Read and enforce `production/creative-originality-standard.json`.
+
+**Originality and viewer experience outrank production convenience, automation, and output volume.** Do not manufacture episodes by filling a schedule with formulaic or cosmetically altered ideas.
+
+- Do not impose a fixed script structure, hook formula, scene sequence, emotional arc, reveal pattern, transition package, or ending template. Choose a narrative form because it serves the particular story.
+- Reject templated, inauthentic, derivative, repetitive, misleading, or superficial content. A new character name, colour palette, location, or prop does not make a recycled premise original.
+- Compare every proposed episode against the full history of all five channels. Check premise, causal mechanism, motivations, conflict, discovery sequence, visual metaphor, shot grammar, emotional journey, and payoff—not only exact wording.
+- Do not reuse distinctive scripts, storyboards, scene compositions, visual sequences, sound designs, thumbnails, central twists, or generated assets across episodes. Recurring characters and world elements are allowed only when intentional and meaningful to that channel's identity, not as shortcuts for content reuse.
+- Make characters' actions and reactions credible within the story's world. Stakes, emotion, cause and effect, and resolutions must be earned rather than inserted to satisfy a formula.
+- Design for the viewer: create a natural reason to keep watching, maintain curiosity and clarity, make each moment contribute, and deliver a satisfying emotional or intellectual payoff. Never use misleading hooks or empty suspense.
+- Let pacing, shot length, camera language, transitions, sound, and visual treatment vary according to the episode. Do not repeat the same rhythm or sequence by default.
+- Protect each channel's identity while ensuring its episodes are also creatively distinct. Cross-channel differences must be conceptual and narrative, not just cosmetic.
+- Automated exact-match and semantic-similarity checks are warning systems, not proof of originality. Human creative review must examine authenticity, originality, viewer experience, and similarity to recent work.
+- Score each creative-review dimension from 1–5. Every dimension must score at least 4; any critical plagiarism, disguised reuse, misleading bait, incoherent motivation, or materially repetitive structure blocks delivery regardless of average.
+- When an idea feels generic, familiar, forced, or too similar to recent output, rewrite or reject it. Never lower the standard to meet a daily quota.
+
+Every episode's creative review record must document closest prior comparisons, meaningful differences in premise and structure, viewer-experience rationale, authenticity/internal-logic notes, dimension scores, reviewer, UTC review time, decision, and repairs. Do not label an episode original or authentic solely because an automated validator passed.
