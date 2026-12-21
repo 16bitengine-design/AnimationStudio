@@ -127,6 +127,24 @@
         "result": "clear",
         "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
       }
+    },
+    {
+      "id": "the-thief-whose-shadow-was-honest",
+      "premise": "A nimble thief sneaks through a museum stealing shiny objects, but their shadow secretly puts every item back and leaves clues that reveal why.",
+      "hook": "The thief steals everything. Their shadow returns it.",
+      "synopsis": "A masked thief tiptoes through a moonlit museum, pocketing jewels and priceless curios. Behind them, the shadow behaves independently: it carefully replaces each object, dusts its display and points at a tiny framed photograph. The thief grows furious and tries to pin the shadow down. The shadow leads them to a locked case containing a child's drawing. The thief recognises it, returns the final jewel and leaves the drawing in the case. The reveal: the thief is the now-grown child who once donated it.",
+      "visual_payoff": "Thief and shadow finally align as the thief places the childhood drawing back in its case, then quietly leaves the museum empty-handed.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 5
+      },
+      "status": "candidate",
+      "originality_notes": "New entertainment-led candidate. Requires cross-channel semantic comparison and human entertainment review before approval.",
+      "created_at": "2026-12-21T00:00:00Z"
     }
   ],
   "published_history": [],
