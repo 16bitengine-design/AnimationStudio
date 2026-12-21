@@ -13,6 +13,8 @@ from PIL import Image
 REQUIRED_ROLES = {"background", "environment"}
 SUBJECT_ROLES = {"subject", "prop"}
 MOTION_CHANNELS = {"position", "rotation", "scale", "deformation_or_rig"}
+# Reject token one-pixel alpha tricks while remaining permissive for sparse overlays.
+MIN_ALPHA_COVERAGE = 0.001
 
 
 def validate(manifest_path: Path) -> list[str]:
@@ -79,8 +81,20 @@ def validate(manifest_path: Path) -> list[str]:
                             errors.append(f"{prefix}: non-background layer must preserve an alpha channel.")
                         else:
                             alpha = image.getchannel("A")
-                            if alpha.getextrema() == (255, 255):
-                                errors.append(f"{prefix}: alpha channel is fully opaque; this is not a separated layer.")
+                            histogram = alpha.histogram()
+                            pixel_count = image.width * image.height
+                            transparent_fraction = histogram[0] / pixel_count
+                            visible_fraction = (pixel_count - histogram[0]) / pixel_count
+                            if transparent_fraction < MIN_ALPHA_COVERAGE:
+                                errors.append(
+                                    f"{prefix}: transparent alpha coverage is below "
+                                    f"{MIN_ALPHA_COVERAGE:.1%}; a token transparent pixel is not a separated layer."
+                                )
+                            if visible_fraction < MIN_ALPHA_COVERAGE:
+                                errors.append(
+                                    f"{prefix}: visible alpha coverage is below "
+                                    f"{MIN_ALPHA_COVERAGE:.1%}; the layer contains too little visible content."
+                                )
                     digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
                     if layer.get("sha256") != digest:
                         errors.append(f"{prefix}: SHA-256 does not match layer file.")
