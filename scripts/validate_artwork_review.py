@@ -2,7 +2,10 @@
 """Validate a per-image four-pass artwork review record before integration."""
 from __future__ import annotations
 import argparse, hashlib, json
+from datetime import datetime, timezone
 from pathlib import Path
+
+from PIL import Image
 
 PASS_IDS = ["brief_compliance", "technical_and_visual_quality", "continuity_and_episode_fit", "post_repair_final_confirmation"]
 PASS_CHECKS = {
@@ -25,8 +28,23 @@ def validate(record: dict, root: Path) -> list[str]:
     path=(root / record["file"]).resolve()
     if root.resolve() not in path.parents or not path.is_file():
         return [f"artwork file missing or outside root: {record['file']}"]
-    digest=hashlib.sha256(path.read_bytes()).hexdigest()
+    file_bytes = path.read_bytes()
+    if not file_bytes:
+        errors.append("artwork file is empty")
+    digest=hashlib.sha256(file_bytes).hexdigest()
     if digest != record["sha256"]: errors.append("current artwork SHA-256 does not match reviewed file")
+    try:
+        with Image.open(path) as image:
+            image.verify()
+        with Image.open(path) as image:
+            if image.format != "JPEG":
+                errors.append("artwork must be a genuine JPEG file")
+            if image.size != (1080, 1920):
+                errors.append(f"artwork dimensions must be exactly 1080x1920, found {image.width}x{image.height}")
+            if image.mode != "RGB":
+                errors.append(f"artwork colour mode must be RGB, found {image.mode}")
+    except Exception as exc:
+        errors.append(f"artwork image cannot be decoded and verified: {exc}")
     passes=record["passes"]
     if not isinstance(passes,list) or len(passes)!=4:
         errors.append("exactly four documented review passes are required")
@@ -40,13 +58,21 @@ def validate(record: dict, root: Path) -> list[str]:
         pid=item.get("pass_id")
         seen.append(pid)
         if pid not in PASS_IDS: errors.append(f"unknown review pass: {pid}")
-        if not item.get("reviewer") or not item.get("reviewed_at_utc"): errors.append(f"{pid}: reviewer and UTC timestamp required")
+        if not isinstance(item.get("reviewer"), str) or not item["reviewer"].strip():
+            errors.append(f"{pid}: reviewer and UTC timestamp required")
+        timestamp = item.get("reviewed_at_utc")
+        try:
+            parsed = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
+            if parsed.tzinfo is None or parsed.utcoffset() != timezone.utc.utcoffset(parsed):
+                raise ValueError("timestamp must be UTC and timezone-aware")
+        except (TypeError, ValueError):
+            errors.append(f"{pid}: reviewed_at_utc must be a valid timezone-aware UTC timestamp")
         if item.get("file_sha256") != digest: errors.append(f"{pid}: review hash does not match current artwork")
         checks=item.get("checks")
         if not isinstance(checks,dict) or set(checks) != set(PASS_CHECKS.get(pid, [])) or any(v != "pass" for v in checks.values()):
             errors.append(f"{pid}: all required checklist items must be present and marked pass")
         scores=item.get("scores")
-        if not isinstance(scores,dict) or any(not isinstance(scores.get(k),int) or scores[k] < 4 or scores[k] > 5 for k in SCORES):
+        if not isinstance(scores,dict) or any(type(scores.get(k)) is not int or scores[k] < 4 or scores[k] > 5 for k in SCORES):
             errors.append(f"{pid}: all seven quality scores must be integers from 4 to 5")
         if item.get("critical_defects") != []: errors.append(f"{pid}: critical defects must be empty")
         if not item.get("findings"): errors.append(f"{pid}: findings/inspection notes are required")
