@@ -8,8 +8,10 @@ class PilotRenderContractTests(unittest.TestCase):
         self.root = """import {Composition} from 'remotion';
 import {EngineSmokeTest} from './EngineSmokeTest';
 import {PaperBoatEpisode} from './PaperBoatEpisode';
+import {MotionLayerRegression} from './MotionLayerRegression';
 export const Root = () => <>
 <Composition id="EngineSmokeTest" component={EngineSmokeTest} />
+<Composition id="MotionLayerRegression" component={MotionLayerRegression} />
 <Composition id="PaperBoatDevelopmentPreview" component={PaperBoatEpisode} />
 </>;"""
         self.episode = "const shotFrames = 5 * fps; const pilotDurationInFrames = 50 * 30; const source = staticFile(shotFiles[shotIndex]); return <Img src={source} />;"
