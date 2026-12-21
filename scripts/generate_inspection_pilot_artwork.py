@@ -296,9 +296,7 @@ def main() -> int:
     }
     if not selected:
         print("All requested review images already exist; nothing new to generate.")
-        (args.output / "review-manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+        write_manifest(manifest_path, manifest)
         return 0
 
     # Persist the verified prior batch before making any provider calls. This
@@ -341,17 +339,13 @@ def main() -> int:
                 "consumed_by_renderer": False, "status": "generated_pending_human_review",
             })
             write_manifest(manifest_path, manifest)
-        (args.output / "review-manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+        write_manifest(manifest_path, manifest)
         print(f"Generated {len(manifest['assets'])} review-only images. No production approval granted.")
         return 0
     except Exception as exc:
         print(f"ARTWORK GENERATION FAILED: {exc}", file=sys.stderr)
         (args.output / "partial-generation-error.txt").write_text(str(exc) + "\n", encoding="utf-8")
-        (args.output / "review-manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
+        write_manifest(manifest_path, manifest)
         return 1
 
 
