@@ -1,5 +1,5 @@
 name: Render Remotion engine smoke test
-# Re-run contract and render verification when the renderer contract changes.
+# Re-run contract and render verification after the regex escape correction.
 
 on:
   push:
