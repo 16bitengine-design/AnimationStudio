@@ -15,6 +15,7 @@ import zipfile
 
 from PIL import Image
 from scripts.validate_artwork_review import validate as validate_artwork_review
+from scripts.validate_episode_originality_delivery import validate as validate_episode_originality
 from datetime import datetime
 from pathlib import Path
 
@@ -112,6 +113,15 @@ def validate_manifest(data: dict) -> list[str]:
             errors.append(f"Episode {index}: technical QA must pass.")
         if episode.get("creative_qa") != "passed":
             errors.append(f"Episode {index}: creative QA must pass.")
+        originality_fields = ("story_file", "originality_comparison_file", "originality_review_file")
+        try:
+            originality_paths = [safe_repo_file(episode.get(field), f"Episode {index} {field}") for field in originality_fields]
+            originality_errors = validate_episode_originality(
+                originality_paths[0], originality_paths[1], originality_paths[2], ROOT / "episodes"
+            )
+            errors.extend(f"Episode {index} originality: {message}" for message in originality_errors)
+        except ValueError as exc:
+            errors.append(f"Episode {index}: originality gate failed: {exc}")
         review_path_value = episode.get("artwork_review_file")
         try:
             review_path = safe_repo_file(review_path_value, f"Episode {index} artwork_review_file")
