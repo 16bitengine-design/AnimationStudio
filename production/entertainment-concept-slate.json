@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "status": "creative_development_candidates_not_approved_for_artwork_or_render",
+  "created_at": "2026-12-21T00:00:00Z",
+  "purpose": "Replace safe, slow demonstration premises with visually comic, surprising, story-driven concepts. These are development candidates only; no entertainment review has been completed and none is production-ready.",
+  "global_constraints": {
+    "duration_seconds": 50,
+    "shot_count": 10,
+    "shot_duration_seconds": 5,
+    "aspect_ratio": "9:16",
+    "dialogue": "none",
+    "captions": "none",
+    "budget_usd": 0,
+    "publishing": "disabled",
+    "story_rule": "Every beat must change the situation; avoid repeated reaction shots and filler."
+  },
+  "candidates": [
+    {
+      "channel": "consequence-engine",
+      "episode_id": "consequence-engine-the-runaway-pancake",
+      "working_title": "The Runaway Pancake",
+      "hook": "A pancake just escaped. The whole building is chasing breakfast.",
+      "central_comedy": "A runaway pancake triggers a chain of increasingly absurd but physically connected apartment mishaps.",
+      "beats": [
+        {
+          "time": "00-05",
+          "action": "A child flips a pancake; it lands upright on its edge, wobbles, then rolls straight off the plate toward the open door.",
+          "change": "Breakfast becomes a runaway object."
+        },
+        {
+          "time": "05-10",
+          "action": "The pancake rolls into the corridor and strikes a mop bucket; the mop handle swings into the lift button.",
+          "change": "The lift starts moving with the cleaner inside."
+        },
+        {
+          "time": "10-15",
+          "action": "Lift doors open upstairs; the cleaner steps out, the pancake shoots past and catches a dangling bedsheet.",
+          "change": "The sheet yanks open a window."
+        },
+        {
+          "time": "15-20",
+          "action": "A gust blasts the pancake across a balcony; it bounces off a satellite dish and drops into a laundry basket.",
+          "change": "The basket rolls down a sloped ramp."
+        },
+        {
+          "time": "20-25",
+          "action": "The basket hits a doorstop; a stack of folded towels slides like a ramp and launches the pancake over a railing.",
+          "change": "The chase spills into the courtyard."
+        },
+        {
+          "time": "25-30",
+          "action": "Neighbours reach for it from different balconies; every near-catch redirects it, one after another, like a pinball.",
+          "change": "The building itself becomes the chase course."
+        },
+        {
+          "time": "30-35",
+          "action": "A cat bats the pancake into a hanging plant; the swinging pot knocks a loose awning open.",
+          "change": "The awning becomes a springy landing surface."
+        },
+        {
+          "time": "35-40",
+          "action": "The pancake rebounds through the child's open kitchen window, passing the astonished neighbours.",
+          "change": "The runaway returns home."
+        },
+        {
+          "time": "40-45",
+          "action": "It lands perfectly on the original plate; a strawberry drops from above and sticks to its centre.",
+          "change": "The chaos resolves into a perfect breakfast."
+        },
+        {
+          "time": "45-50",
+          "action": "The child reaches for a fork; the pancake slowly stands on edge again. Everyone in the corridor freezes.",
+          "change": "Final visual gag promises the chase may happen again."
+        }
+      ]
+    },
+    {
+      "channel": "feelings-have-physics",
+      "episode_id": "feelings-have-physics-the-laugh-that-broke-the-silence",
+      "working_title": "The Laugh That Broke the Silence",
+      "hook": "One awkward giggle turns the quietest room into chaos.",
+      "central_comedy": "A suppressed laugh materialises as bouncing creatures, escalating until shared laughter changes their behaviour.",
+      "beats": [
+        {
+          "time": "00-05",
+          "action": "At a solemn silent gathering, one character notices a ridiculous squeaky shoe; their cheeks puff as they fight a laugh.",
+          "change": "The urge to laugh becomes the central threat."
+        },
+        {
+          "time": "05-10",
+          "action": "A tiny glowing bubble escapes their lips, hits the floor and pops into a wobbling sound-creature.",
+          "change": "A private feeling becomes visible."
+        },
+        {
+          "time": "10-15",
+          "action": "The creature bounces off a chair; each impact makes the character's shoulders shake harder.",
+          "change": "Trying to suppress laughter feeds the creature."
+        },
+        {
+          "time": "15-20",
+          "action": "A second bubble escapes; two creatures ricochet around the room, narrowly missing the solemn host.",
+          "change": "The problem multiplies."
+        },
+        {
+          "time": "20-25",
+          "action": "The character clamps both hands over their mouth; bubbles leak from their ears and sleeves, creating a whole bouncing swarm.",
+          "change": "Suppression backfires spectacularly."
+        },
+        {
+          "time": "25-30",
+          "action": "The swarm forms a ridiculous moving moustache on the host; the room struggles to stay composed.",
+          "change": "The chaos becomes contagious."
+        },
+        {
+          "time": "30-35",
+          "action": "One guest snorts; a bright creature pops out, then the guest breaks into silent laughter.",
+          "change": "The character is no longer alone."
+        },
+        {
+          "time": "35-40",
+          "action": "As more guests join, creatures stop attacking and begin bouncing in a shared rhythm.",
+          "change": "Shared emotion transforms the threat."
+        },
+        {
+          "time": "40-45",
+          "action": "The creatures arrange into a tiny orchestra, using chair legs and teacups as instruments.",
+          "change": "Chaos becomes playful collaboration."
+        },
+        {
+          "time": "45-50",
+          "action": "The host tries to conduct the orchestra, but their own squeaky shoe triggers one enormous final bubble.",
+          "change": "A final comic payoff keeps the premise alive."
+        }
+      ]
+    },
+    {
+      "channel": "civilizations-of-the-impossible",
+      "episode_id": "civilizations-of-the-impossible-the-planet-that-hiccupped",
+      "working_title": "The Planet That Hiccupped",
+      "hook": "Every sixty seconds, the entire world gets thrown upward.",
+      "central_comedy": "A world-wide physical rule creates a spectacular survival routine; a rookie courier discovers a sky full of lost things.",
+      "beats": [
+        {
+          "time": "00-05",
+          "action": "A busy market freezes as warning bells ring; everyone grabs rings bolted into the street.",
+          "change": "The audience sees an unexplained ritual."
+        },
+        {
+          "time": "05-10",
+          "action": "The planet hiccups; fruit, carts, roofs and people leap skyward while anchored stalls remain tethered.",
+          "change": "Reveal the impossible law immediately."
+        },
+        {
+          "time": "10-15",
+          "action": "Everything drops back into place; market sellers casually catch their produce and continue trading.",
+          "change": "Show this is ordinary life here."
+        },
+        {
+          "time": "15-20",
+          "action": "A rookie courier misses their anchor ring while chasing a runaway parcel and shoots above the rooftops.",
+          "change": "The protagonist is in real danger."
+        },
+        {
+          "time": "20-25",
+          "action": "They tumble through clouds among lost hats, bicycles, furniture and a floating bathtub with a bewildered passenger.",
+          "change": "The sky is a hidden world of lost objects."
+        },
+        {
+          "time": "25-30",
+          "action": "The courier grabs a giant bell rope attached to a drifting platform; the bell swings and rings.",
+          "change": "A new way to navigate appears."
+        },
+        {
+          "time": "30-35",
+          "action": "The next hiccup launches the platform; the courier rides the bell rope like a pendulum toward home.",
+          "change": "The protagonist turns the danger into a route."
+        },
+        {
+          "time": "35-40",
+          "action": "They descend over the market, steering the platform away from rooftops and toward the central square.",
+          "change": "The return becomes a controlled rescue."
+        },
+        {
+          "time": "40-45",
+          "action": "The giant bell lands in the square; residents anchor its rope to every stall and home.",
+          "change": "The discovery improves the whole city."
+        },
+        {
+          "time": "45-50",
+          "action": "Another hiccup lifts the town, now swinging safely together beneath the bell like a giant mobile.",
+          "change": "Spectacular communal payoff."
+        }
+      ]
+    },
+    {
+      "channel": "living-blueprint",
+      "episode_id": "living-blueprint-the-umbrella-that-built-a-house",
+      "working_title": "The Umbrella That Built a House",
+      "hook": "This broken umbrella is turning into a house.",
+      "central_comedy": "A tiny delivery robot repeatedly reconfigures a broken umbrella into an increasingly clever shelter during a storm.",
+      "beats": [
+        {
+          "time": "00-05",
+          "action": "A tiny delivery robot gets drenched; it opens a broken umbrella, whose loose ribs collapse around it like a metal spider.",
+          "change": "A useless object becomes a problem-solving challenge."
+        },
+        {
+          "time": "05-10",
+          "action": "The robot turns the handle; spring joints lock and the ribs snap into four little legs.",
+          "change": "The first structural transformation begins."
+        },
+        {
+          "time": "10-15",
+          "action": "The canopy stretches sideways; fabric panels form walls and a roof around the robot.",
+          "change": "The umbrella becomes a shelter."
+        },
+        {
+          "time": "15-20",
+          "action": "Rain pours through a hole; the robot rotates a spoke and unfolds a gutter that channels water away.",
+          "change": "A flaw becomes a visible engineering problem."
+        },
+        {
+          "time": "20-25",
+          "action": "A gust lifts one side; the robot anchors the legs with its own wheel hubs.",
+          "change": "The structure gains stability at a cost."
+        },
+        {
+          "time": "25-30",
+          "action": "A soaked stray cat appears and tries to squeeze underneath; the shelter is too small.",
+          "change": "A new emotional goal appears."
+        },
+        {
+          "time": "30-35",
+          "action": "The robot pulls a hidden release; the umbrella telescopes wider and adds a second hinged bay.",
+          "change": "The design adapts to another occupant."
+        },
+        {
+          "time": "35-40",
+          "action": "A final locking brace clicks into place; the roof sheds water in two clean streams.",
+          "change": "The shelter passes a practical test."
+        },
+        {
+          "time": "40-45",
+          "action": "The cat steps inside, shakes water everywhere, and the robot's little antenna droops under the splash.",
+          "change": "A warm character beat follows the engineering."
+        },
+        {
+          "time": "45-50",
+          "action": "The umbrella-house settles into a snug tent; the robot and cat share the dry doorway as the storm rages outside.",
+          "change": "A complete transformation earns its payoff."
+        }
+      ]
+    },
+    {
+      "channel": "the-unseen-connection",
+      "episode_id": "the-unseen-connection-the-thief-whose-shadow-was-honest",
+      "working_title": "The Thief Whose Shadow Was Honest",
+      "hook": "The thief steals everything. Their shadow returns it.",
+      "central_mystery": "A thief's independent shadow undoes every theft and leads them to an emotionally revealing object from childhood.",
+      "beats": [
+        {
+          "time": "00-05",
+          "action": "A masked thief slips into a moonlit museum and lifts a jewel; on the wall, their shadow quietly puts it back.",
+          "change": "Immediate impossible contradiction."
+        },
+        {
+          "time": "05-10",
+          "action": "The thief pockets a golden cup; the shadow retrieves it, polishes it and restores it to its stand.",
+          "change": "The shadow has its own agenda."
+        },
+        {
+          "time": "10-15",
+          "action": "The thief grabs several objects at once; the shadow's many-handed silhouette returns them faster, almost comically.",
+          "change": "The conflict escalates into a physical contest."
+        },
+        {
+          "time": "15-20",
+          "action": "The thief pins the shadow beneath a display case; it stretches out one finger toward a small framed child's drawing.",
+          "change": "A clue replaces the tug-of-war."
+        },
+        {
+          "time": "20-25",
+          "action": "The thief approaches the drawing; a familiar fold in its paper matches a tiny patch sewn inside their glove.",
+          "change": "The mystery becomes personal."
+        },
+        {
+          "time": "25-30",
+          "action": "They try to take the frame; the shadow shields it, then gently points to a dusty donation plaque with no readable text.",
+          "change": "The shadow is protecting a memory, not treasure."
+        },
+        {
+          "time": "30-35",
+          "action": "A flashback-like visual reveals the same child leaving the drawing at the museum years earlier.",
+          "change": "The thief's connection is exposed."
+        },
+        {
+          "time": "35-40",
+          "action": "The thief slowly removes the mask; their expression changes from anger to recognition and regret.",
+          "change": "The character's motive becomes legible."
+        },
+        {
+          "time": "40-45",
+          "action": "They place the last stolen jewel back, then carefully straighten the childhood drawing.",
+          "change": "The thief chooses restoration."
+        },
+        {
+          "time": "45-50",
+          "action": "The thief and shadow finally align perfectly; the museum is untouched, and the drawing remains illuminated as they leave.",
+          "change": "The opening contradiction resolves into an earned emotional reveal."
+        }
+      ]
+    }
+  ]
+}
