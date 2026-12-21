@@ -127,6 +127,24 @@
         "result": "clear",
         "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
       }
+    },
+    {
+      "id": "the-runaway-pancake",
+      "premise": "A pancake escapes a breakfast plate and rolls downhill through a crowded apartment block, triggering a ridiculous chain of perfectly connected mishaps before landing back where it belongs.",
+      "hook": "A pancake just escaped. The whole building is chasing breakfast.",
+      "synopsis": "A child flips a pancake too hard; it lands upright, rolls out the door and gathers speed. It knocks a mop into a lift button, sends a cleaner upward, releases a stuck window, sails through laundry, bounces off a satellite dish and sets off a chain of increasingly absurd but physically readable reactions. Everyone tries to catch it and accidentally helps it along. It finally drops through the open kitchen window and lands perfectly on the child's plate—now wearing a tiny strawberry like a medal.",
+      "visual_payoff": "The pancake lands neatly on the plate after an apartment-wide chase; the exhausted neighbours appear at the window behind it.",
+      "quality": {
+        "originality": 3,
+        "clarity": 4,
+        "emotional_impact": 3,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "status": "candidate",
+      "originality_notes": "New entertainment-led candidate. Requires cross-channel semantic comparison and human entertainment review before approval.",
+      "created_at": "2026-12-21T00:00:00Z"
     }
   ],
   "published_history": [],
