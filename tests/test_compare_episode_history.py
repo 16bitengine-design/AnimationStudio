@@ -1,0 +1,45 @@
+import unittest
+
+from scripts.compare_episode_history import compare
+
+
+def story(episode_id, channel, logline, beat, shot):
+    return {
+        "episode_id": episode_id,
+        "channel_id": channel,
+        "logline": logline,
+        "beats": [{"name": "custom", "visual_action": beat}],
+        "shots": [{"visual_action": shot, "camera": "close view", "transition": "cut"}],
+        "causal_chains": [{"cause": "A causes B", "effect": "B follows A"}],
+        "visual_bible": {"environment": "rainy market street"},
+    }
+
+
+class EpisodeHistoryComparisonTests(unittest.TestCase):
+    def test_compares_same_and_cross_channel_history(self):
+        candidate = story("new-episode", "consequence-engine", "A silver key unlocks a hidden greenhouse.", "The key turns inside an old lock.", "A hidden greenhouse door opens.")
+        history = [
+            story("old-same", "consequence-engine", "A silver key unlocks a hidden greenhouse.", "The key turns inside an old lock.", "A hidden greenhouse door opens."),
+            story("old-other", "living-blueprint", "A tower grows around a sleeping tree.", "Branches lift stone floors.", "A tower rises around roots."),
+        ]
+        report = compare(candidate, history)
+        self.assertEqual(report["history_count_compared"], 2)
+        self.assertEqual(report["same_channel_comparisons"], 1)
+        self.assertEqual(report["cross_channel_comparisons"], 1)
+        self.assertEqual(report["comparisons"][0]["episode_id"], "old-same")
+        self.assertTrue(report["comparisons"][0]["human_review_required"])
+
+    def test_excludes_candidate_itself(self):
+        candidate = story("same-id", "consequence-engine", "A unique story premise.", "One action changes the world.", "A new visual event unfolds.")
+        report = compare(candidate, [candidate])
+        self.assertEqual(report["history_count_compared"], 0)
+
+    def test_low_lexical_overlap_is_not_claimed_as_proof(self):
+        candidate = story("new", "feelings-have-physics", "A glass orchard blooms beneath moonlight.", "Crystal leaves tremble.", "A silver branch bends.")
+        report = compare(candidate, [story("old", "living-blueprint", "A clockwork whale crosses a desert.", "Gears turn beneath sand.", "A brass fin rises.")])
+        self.assertIn("lexical", report["limitation"])
+        self.assertEqual(report["automated_decision"], "no_high_lexical_overlap_detected")
+
+
+if __name__ == "__main__":
+    unittest.main()
