@@ -10,7 +10,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from validate_scene_layers import validate
+try:
+    from .validate_scene_layers import validate
+except ImportError:  # Direct execution as a GitHub Actions script.
+    from validate_scene_layers import validate
 
 
 def discover(root: Path) -> list[Path]:
