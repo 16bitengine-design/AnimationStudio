@@ -12,7 +12,7 @@ class ArtworkReviewTests(unittest.TestCase):
         Image.new("RGB", (1080, 1920), (40, 80, 120)).save(self.art, format="JPEG")
         digest = hashlib.sha256(self.art.read_bytes()).hexdigest()
         self.record = {
-            "channel": "consequence-engine", "shot_id": "01", "file": "shot.jpg", "sha256": digest,
+            "channel": "consequence-engine", "episode_id": "sample-episode-01", "shot_id": "01", "file": "shot.jpg", "sha256": digest,
             "passes": [{
                 "pass_id": pid, "reviewer": "reviewer", "reviewed_at_utc": "2026-12-20T10:00:00Z",
                 "file_sha256": digest, "checks": {k: "pass" for k in PASS_CHECKS[pid]},
@@ -27,6 +27,14 @@ class ArtworkReviewTests(unittest.TestCase):
 
     def test_complete_review_passes(self):
         self.assertEqual(validate(self.record, self.root), [])
+
+    def test_missing_episode_identity_blocks_approval(self):
+        del self.record["episode_id"]
+        self.assertTrue(any("episode_id" in e for e in validate(self.record, self.root)))
+
+    def test_blank_episode_identity_blocks_approval(self):
+        self.record["episode_id"] = "  "
+        self.assertTrue(any("episode_id must be a non-empty string" in e for e in validate(self.record, self.root)))
 
     def test_missing_review_pass_blocks(self):
         self.record["passes"].pop()
