@@ -73,7 +73,7 @@ jobs:
           if [ "$REPLACE_CHANNEL_ASSETS" = "true" ]; then
             REPLACE_ARGS="--replace-channel"
           fi
-          python scripts/generate_inspection_pilot_artwork.py \
+          python scripts/generate_inspection_pilot_artwork.py --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" \\
             --limit "${{ inputs.limit }}" \
             --channel "${{ inputs.channel }}" \
             --resume-existing \
