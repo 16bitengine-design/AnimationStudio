@@ -64,7 +64,7 @@ def main():
     )
     if errors:
         raise SystemExit("\n".join(errors))
-    print("Validated five 50-second pilot timelines; confirmed only the internal smoke test is registered/rendered.")
+    print("Validated five 50-second pilot timelines; confirmed only the smoke test and internal Paper Boat development preview are registered; pilot still-image previews remain blocked.")
 
 
 if __name__ == "__main__":
