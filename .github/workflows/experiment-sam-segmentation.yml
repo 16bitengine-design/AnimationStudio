@@ -1,0 +1,87 @@
+name: Experiment with SAM object segmentation (review only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: GitHub Actions run containing the existing review-only artwork artifact
+        required: true
+        default: "50653065924"
+        type: string
+      source_image:
+        description: Image path inside the downloaded artifact
+        required: true
+        default: "consequence-engine/shot-01.jpg"
+        type: string
+      prompt_json:
+        description: JSON with object_id, positive point(s), and optional negative point(s), in source-image pixel coordinates
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: animationstudio-sam-segmentation-experiment
+  cancel-in-progress: false
+
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download existing review-only artwork
+        uses: actions/download-artifact@v4
+        with:
+          name: animationstudio-pilot-artwork-review
+          run-id: ${{ inputs.source_run_id }}
+          repository: ${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source-artwork
+
+      - name: Validate source and prompt inputs
+        env:
+          SOURCE_IMAGE: ${{ inputs.source_image }}
+          PROMPT_JSON: ${{ inputs.prompt_json }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          image = (Path("source-artwork") / os.environ["SOURCE_IMAGE"]).resolve()
+          root = Path("source-artwork").resolve()
+          if root not in image.parents or not image.is_file():
+              raise SystemExit(f"Source image missing or outside artifact: {image}")
+          prompt = json.loads(os.environ["PROMPT_JSON"])
+          if not isinstance(prompt, dict) or not prompt.get("object_id"):
+              raise SystemExit("prompt_json must contain object_id.")
+          Path("sam-prompts.json").write_text(json.dumps(prompt), encoding="utf-8")
+          print(f"Source image: {image}")
+          print(f"Prompt object: {prompt['object_id']}")
+          PY
+
+      - name: Install CPU-only segmentation dependencies
+        run: python -m pip install --disable-pip-version-check "rembg[cpu]==2.0.94"
+
+      - name: Run promptable SAM segmentation (local CPU inference only)
+        env:
+          OMP_NUM_THREADS: "4"
+          REMBG_HOME: ${{ runner.temp }}/rembg-models
+        run: |
+          python scripts/run_sam_segmentation_experiment.py \
+            --input "source-artwork/${{ inputs.source_image }}" \
+            --prompts sam-prompts.json \
+            --output sam-segmentation-review \
+            --model-dir "$REMBG_HOME/models/sam"
+
+      - name: Upload unapproved mask and cutout for visual inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animationstudio-sam-segmentation-review
+          path: sam-segmentation-review/
+          if-no-files-found: warn
+          retention-days: 14
