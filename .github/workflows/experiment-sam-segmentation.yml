@@ -70,6 +70,7 @@ jobs:
         env:
           OMP_NUM_THREADS: "4"
           REMBG_HOME: ${{ runner.temp }}/rembg-models
+          SOURCE_IMAGE: ${{ inputs.source_image }}
         run: |
           python scripts/run_sam_segmentation_experiment.py \
             --input "source-artwork/${{ inputs.source_image }}" \
