@@ -45,6 +45,36 @@ class SceneLayerValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(validate(self._manifest(Path(tmp))), [])
 
+    def test_static_background_is_allowed_when_other_layers_move(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            background = next(x for x in data["layers"] if x["role"] == "background")
+            background.pop("motion_keyframes")
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(validate(target), [])
+
+    def test_subject_motion_must_change_at_least_one_channel(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"] = [
+                {"frame": 0, "x": 0, "y": 0},
+                {"frame": 149, "x": 0, "y": 0},
+            ]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("static tracks are not animation" in e for e in validate(target)))
+
+    def test_keyframes_cannot_reference_frame_150(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"][-1]["frame"] = 150
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("within the five-second shot" in e for e in validate(target)))
+
     def test_template_is_never_accepted_as_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "manifest.json"
