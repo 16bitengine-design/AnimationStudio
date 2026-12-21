@@ -11,6 +11,9 @@
   "notes": [
     "Do not substitute reference images for final scene artwork.",
     "Do not render the episode from primitive placeholder geometry while production artwork is unavailable.",
-    "Resume rendering only after shot-specific artwork is approved, stored here, and loaded by the Remotion renderer."
-  ]
+    "Resume rendering only after shot-specific artwork is approved, stored here, and loaded by the Remotion renderer.",
+    "This episode is retained only as an engineering experiment. It is not a publishing candidate and must not enter the daily delivery queue, regardless of later render success."
+  ],
+  "production_classification": "technical_experiment_only",
+  "publishable": false
 }
