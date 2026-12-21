@@ -131,8 +131,10 @@ def validate(manifest_path: Path) -> list[str]:
                         tracks[name].append(value)
                 frame_value = values.get("frame")
                 if frame_value is not None:
-                    if not 0 <= frame_value < 150:
-                        errors.append(f"{key_prefix}.frame must be within the five-second shot (0–150).")
+                    if not float(frame_value).is_integer():
+                        errors.append(f"{key_prefix}.frame must be a whole-number frame index.")
+                    elif not 0 <= frame_value < 150:
+                        errors.append(f"{key_prefix}.frame must be within the five-second shot (0–149).")
                     if previous_frame is not None and frame_value <= previous_frame:
                         errors.append(f"{prefix}: motion_keyframes must have strictly increasing frames.")
                     previous_frame = frame_value
