@@ -16,8 +16,8 @@ class SceneLayerValidationTests(unittest.TestCase):
             path = root / f"{layer_id}.png"
             image = Image.new("RGBA", (1080, 1920), (20 + index * 30, 30, 40, 255))
             if role != "background":
-                for y in range(20):
-                    for x in range(20):
+                for y in range(50):
+                    for x in range(50):
                         image.putpixel((x, y), (0, 0, 0, 0))
             image.save(path)
             layers.append({
