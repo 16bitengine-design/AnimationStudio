@@ -11,6 +11,7 @@ on:
       - "scripts/validate_inspection_pilot_metadata.py"
       - "scripts/validate_inspection_pilot_artwork_briefs.py"
       - "scripts/validate_pilot_render_contract.py"
+      - "scripts/validate_rendered_video.py"
       - "tests/test_pilot_render_contract.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
@@ -87,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/engine-smoke-test.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/engine-smoke-test.mp4
+          python ../scripts/validate_rendered_video.py out/engine-smoke-test.mp4 --duration 3 --width 720 --height 1280 --fps 30
           ffmpeg -v error -i out/engine-smoke-test.mp4 -f null -
 
       - name: Verify Paper Boat development preview
@@ -95,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           test -s out/paper-boat-development-preview.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/paper-boat-development-preview.mp4
+          python ../scripts/validate_rendered_video.py out/paper-boat-development-preview.mp4 --duration 48 --width 1080 --height 1920 --fps 30 --require-audio
           ffmpeg -v error -i out/paper-boat-development-preview.mp4 -f null -
 
       - name: Upload internal smoke-test artifact
