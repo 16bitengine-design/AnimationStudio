@@ -53,6 +53,17 @@ export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots, ambientLayers 
     if (layer.motion_keyframes[0].frame !== 0 || layer.motion_keyframes[layer.motion_keyframes.length - 1].frame !== durationInFrames - 1) {
       throw new Error(`Episode ambient layer \"${layer.layer_id}\" must cover every frame from 0 through ${durationInFrames - 1}.`);
     }
+    const firstAmbientFrame = layer.motion_keyframes[0];
+    const hasActualMovement = layer.motion_keyframes.slice(1).some((keyframe) =>
+      keyframe.x !== firstAmbientFrame.x ||
+      keyframe.y !== firstAmbientFrame.y ||
+      (keyframe.rotation ?? 0) !== (firstAmbientFrame.rotation ?? 0) ||
+      (keyframe.scale ?? 1) !== (firstAmbientFrame.scale ?? 1) ||
+      (keyframe.opacity ?? 1) !== (firstAmbientFrame.opacity ?? 1)
+    );
+    if (!hasActualMovement) {
+      throw new Error(`Episode ambient layer \"${layer.layer_id}\" must contain real animated movement, not a static overlay.`);
+    }
     ambientIds.add(layer.layer_id);
     ambientFiles.add(layer.file);
   }
