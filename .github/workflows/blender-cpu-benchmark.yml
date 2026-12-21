@@ -1,6 +1,11 @@
 name: Benchmark Blender CPU rendering (bounded)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/blender-cpu-benchmark.yml'
+      - 'scripts/blender_cpu_benchmark.py'
   workflow_dispatch:
 
 permissions:
