@@ -127,7 +127,12 @@ def validate_manifest(data: dict) -> list[str]:
             review_path = safe_repo_file(review_path_value, f"Episode {index} artwork_review_file")
             review_data = json.loads(review_path.read_text(encoding="utf-8"))
             reviews = review_data.get("reviews") if isinstance(review_data, dict) else None
-            expected_episode_id = json.loads(originality_paths[0].read_text(encoding="utf-8")).get("episode_id")
+            story_data = json.loads(originality_paths[0].read_text(encoding="utf-8"))
+            if not isinstance(story_data, dict) or not isinstance(story_data.get("episode_id"), str) or not story_data["episode_id"].strip():
+                errors.append(f"Episode {index}: storyboard must be a JSON object with a non-empty episode_id.")
+                expected_episode_id = None
+            else:
+                expected_episode_id = story_data["episode_id"]
             if not isinstance(reviews, list) or len(reviews) != 10:
                 errors.append(f"Episode {index}: exactly ten individually approved artwork review records are required.")
             else:
