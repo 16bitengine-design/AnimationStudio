@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,8 +31,10 @@ def sha256(path: Path) -> str:
 def parse_points(path: Path, image_size: tuple[int, int]) -> tuple[str, list[dict[str, Any]]]:
     data = json.loads(path.read_text(encoding="utf-8"))
     object_id = data.get("object_id")
-    if not isinstance(object_id, str) or not object_id.strip():
-        raise ValueError("prompt JSON requires a nonempty object_id.")
+    if (not isinstance(object_id, str)
+            or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", object_id)
+            or ".." in object_id):
+        raise ValueError("object_id must be a safe lowercase filename slug (1-64 characters).")
     width, height = image_size
     prompts: list[dict[str, Any]] = []
     for field, label in (("positive", 1), ("negative", 0)):
