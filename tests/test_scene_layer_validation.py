@@ -32,8 +32,9 @@ class SceneLayerValidationTests(unittest.TestCase):
                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             })
         manifest = {
-            "status": "assets_created", "production_ready": True, "shot_id": "01",
-            "duration_seconds": 5, "layers": layers,
+            "status": "assets_created", "production_ready": True, "episode_id": "test-episode",
+            "shot_id": "01", "duration_seconds": 5,
+            "composition": {"width": 1080, "height": 1920, "fps": 30}, "layers": layers,
             "camera_prompt": "Track the moving subject without hiding its action.",
             "audio_prompt": "Synchronize rain and contact sounds with the visible movement.",
         }
@@ -44,6 +45,30 @@ class SceneLayerValidationTests(unittest.TestCase):
     def test_valid_independent_layers_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(validate(self._manifest(Path(tmp))), [])
+
+    def test_episode_id_is_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            data.pop("episode_id")
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("episode_id is required" in e for e in validate(target)))
+
+    def test_composition_must_match_render_contract(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            data["composition"]["fps"] = 24
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("composition.fps must be 30" in e for e in validate(target)))
+
+    def test_composition_metadata_is_required(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            data.pop("composition")
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("composition must declare" in e for e in validate(target)))
 
     def test_static_background_is_allowed_when_other_layers_move(self):
         with tempfile.TemporaryDirectory() as tmp:
