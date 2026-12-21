@@ -24,6 +24,7 @@ class SceneLayerValidationTests(unittest.TestCase):
                 "layer_id": layer_id, "role": role, "file": path.name,
                 "alpha_required": role != "background",
                 "motion_channels": ["position"],
+                "motion_keyframes": [{"frame": 0, "x": 0, "y": 0}, {"frame": 150, "x": 24, "y": 12}],
                 "animation_prompt": "The layer performs a visible physical movement with clear timing.",
                 "source_url": "https://example.org/asset", "creator": "Original creator",
                 "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
