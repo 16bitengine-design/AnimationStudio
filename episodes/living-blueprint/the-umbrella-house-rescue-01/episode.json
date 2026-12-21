@@ -1,0 +1,49 @@
+{
+  "episode_id": "the-umbrella-house-rescue-01",
+  "channel_id": "living-blueprint",
+  "topic_id": "the-umbrella-that-built-a-house",
+  "state": "storyboard",
+  "format": {
+    "aspect_ratio": "9:16",
+    "target_duration_seconds": 50
+  },
+  "metadata": {
+    "title": "The Umbrella That Built a House",
+    "description": "A broken umbrella becomes a shelter in the storm. Watch a tiny robot repair the roof, anchor the frame, and make room for a soaked kitten. The Umbrella That Built a House is a wordless animated story about clever design, kindness, and making space.",
+    "hashtags": [
+      "#TheUmbrellaThatBuiltAHouse",
+      "#UmbrellaShelter",
+      "#AnimatedStory",
+      "#RobotRescue",
+      "#Kindness"
+    ],
+    "overlap_validation": {
+      "passed": true,
+      "shared_meaningful_words": [
+        "umbrella",
+        "built",
+        "house"
+      ]
+    }
+  },
+  "quality_checks": {
+    "story_validation": "pending_ci",
+    "entertainment_review": "not_reviewed",
+    "originality_review": "not_reviewed",
+    "artwork_review": "not_started",
+    "rights_review": "not_started",
+    "animation_review": "not_started",
+    "audio_review": "not_started",
+    "technical_qa": "not_started",
+    "creative_qa": "not_started",
+    "publishable": false
+  },
+  "artifacts": {
+    "story": "story.json",
+    "animation_prompts": "animation-prompts.json",
+    "artwork": "not_generated",
+    "video": "not_rendered",
+    "thumbnail": "not_created"
+  },
+  "history": []
+}
