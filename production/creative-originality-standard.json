@@ -29,7 +29,7 @@
     "Ensure the story remains understandable without dialogue or narration when that is the channel format."
   ],
   "diversity_requirements": {
-    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, and visual language to fit the individual idea. No mandatory repeated sequence. Every episode must be distinct from every earlier video, including earlier videos on its own channel.",
+    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, and visual language to fit the individual idea. No mandatory repeated sequence. Every episode must be distinct from every earlier video, including earlier videos on its own channel. Story beat count, labels, and order must be designed for the episode; the story validator must not impose one universal sequence.",
     "channel_level": "Preserve each channel's identity while allowing a broad range of stories, emotional registers, settings, scales, and storytelling approaches.",
     "cross_channel": "The five channels must differ in creative premise and expression, not merely surface styling.",
     "recent_history": "Review the complete available video history for video-to-video similarity, with additional focused checks on recent episodes for repeated hooks, beats, shot patterns, visual motifs, and endings; deliberately seek alternatives."
@@ -58,7 +58,8 @@
     "no_automatic_reuse_to_fill_schedule": true,
     "reject_or_rewrite_weak_ideas": true,
     "preserve_distinct_channel_identity": true,
-    "do_not_claim_originality_from_automated_checks_alone": true
+    "do_not_claim_originality_from_automated_checks_alone": true,
+    "no_fixed_story_beat_sequence": true
   },
   "episode_review_record": {
     "required_fields": [
