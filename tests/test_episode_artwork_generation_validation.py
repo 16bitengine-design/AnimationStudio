@@ -55,3 +55,33 @@ def test_write_manifest_is_atomic_and_valid_json(tmp_path):
     import json
     assert json.loads(manifest_path.read_text(encoding="utf-8")) == payload
     assert not manifest_path.with_suffix(".json.tmp").exists()
+
+
+
+def test_reference_files_does_not_duplicate_first_shot_as_previous_reference(tmp_path, monkeypatch):
+    anchor = tmp_path / "shot-01.jpg"
+    anchor.write_bytes(b"same-image")
+    calls = []
+    monkeypatch.setattr(MOD, "reference_bytes", lambda path: calls.append(path) or path.name.encode())
+
+    files = MOD.reference_files(anchor, anchor)
+
+    assert files == {"input_image_0": b"shot-01.jpg"}
+    assert calls == [anchor]
+
+
+def test_reference_files_uses_episode_anchor_and_distinct_previous_shot(tmp_path, monkeypatch):
+    anchor = tmp_path / "shot-01.jpg"
+    previous = tmp_path / "shot-02.jpg"
+    anchor.write_bytes(b"anchor")
+    previous.write_bytes(b"previous")
+    calls = []
+    monkeypatch.setattr(MOD, "reference_bytes", lambda path: calls.append(path) or path.name.encode())
+
+    files = MOD.reference_files(anchor, previous)
+
+    assert files == {
+        "input_image_0": b"shot-01.jpg",
+        "input_image_1": b"shot-02.jpg",
+    }
+    assert calls == [anchor, previous]
