@@ -65,6 +65,14 @@ class SamSegmentationExperimentTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "outside image bounds"):
                 parse_points(self.prompts, image.size)
 
+    def test_rejects_unsafe_object_identifier(self):
+        self.prompts.write_text(json.dumps({
+            "object_id": "../escape", "positive": [[60, 80]], "negative": [],
+        }), encoding="utf-8")
+        with Image.open(self.source) as image:
+            with self.assertRaisesRegex(ValueError, "safe lowercase filename slug"):
+                parse_points(self.prompts, image.size)
+
     def test_rejects_missing_positive_prompt(self):
         self.prompts.write_text(json.dumps({
             "object_id": "object", "positive": [], "negative": [[2, 2]],
