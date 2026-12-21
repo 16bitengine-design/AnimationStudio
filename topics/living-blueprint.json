@@ -127,6 +127,24 @@
         "result": "clear",
         "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
       }
+    },
+    {
+      "id": "the-umbrella-that-built-a-house",
+      "premise": "A broken umbrella unfolds into an ingenious emergency shelter, but every attempt to improve it triggers another surprising mechanical transformation.",
+      "hook": "This broken umbrella is turning into a house.",
+      "synopsis": "A storm catches a tiny delivery robot with a broken umbrella. The robot opens it for cover; its ribs lock into legs, the handle becomes a mast, fabric panels become walls, and a spring-loaded spoke builds a tiny rain gutter. Wind threatens to tear it apart, so the robot uses its own wheels as anchors. The shelter survives, then unfolds one final time into a cosy two-person tent for a soaked stray cat.",
+      "visual_payoff": "The umbrella-house locks into a complete tiny shelter; the robot and cat share the dry doorway as rain pours around them.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 4,
+        "payoff": 4
+      },
+      "status": "candidate",
+      "originality_notes": "New entertainment-led candidate. Requires cross-channel semantic comparison and human entertainment review before approval.",
+      "created_at": "2026-12-21T00:00:00Z"
     }
   ],
   "published_history": [],
