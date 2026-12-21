@@ -65,7 +65,7 @@ jobs:
 
       - name: Validate episode artwork briefs without spending credits
         run: |
-          python scripts/generate_inspection_pilot_artwork.py --validate-only --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" --channel "${{ inputs.channel }}"
+          python scripts/generate_inspection_pilot_artwork.py --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" \
 
       - name: Generate review-only artwork
         env:
