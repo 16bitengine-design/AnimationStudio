@@ -13,7 +13,6 @@ CHANNELS = {
     "civilizations-of-the-impossible", "living-blueprint",
     "the-unseen-connection",
 }
-BEAT_ORDER = ["setup", "escalation", "complication", "turning_point", "payoff"]
 
 
 def validate_story(story: dict) -> list[str]:
@@ -49,16 +48,19 @@ def validate_story(story: dict) -> list[str]:
                 errors.append(f"visual_bible.{field} must contain at least 20 characters.")
 
     beats = story["beats"]
-    if not isinstance(beats, list) or len(beats) != 5:
-        errors.append("beats must contain exactly five ordered story beats.")
+    if not isinstance(beats, list) or not 3 <= len(beats) <= 12:
+        errors.append("beats must contain 3–12 episode-specific story beats; no fixed beat count or order is prescribed.")
     else:
-        names = [b.get("name") if isinstance(b, dict) else None for b in beats]
-        if names != BEAT_ORDER:
-            errors.append("beats must follow: " + " → ".join(BEAT_ORDER) + ".")
         for i, beat in enumerate(beats, 1):
-            if not isinstance(beat, dict) or not isinstance(beat.get("visual_action"), str) or len(beat["visual_action"]) < 12:
+            if not isinstance(beat, dict):
+                errors.append(f"Beat {i} must be an object.")
+                continue
+            name = beat.get("name")
+            if not isinstance(name, str) or not 2 <= len(name.strip()) <= 48:
+                errors.append(f"Beat {i} needs an episode-specific name of 2–48 characters.")
+            if not isinstance(beat.get("visual_action"), str) or len(beat["visual_action"]) < 12:
                 errors.append(f"Beat {i} needs a concrete visual_action of at least 12 characters.")
-            if not isinstance(beat, dict) or not isinstance(beat.get("audience_understands"), str) or len(beat["audience_understands"]) < 8:
+            if not isinstance(beat.get("audience_understands"), str) or len(beat["audience_understands"]) < 8:
                 errors.append(f"Beat {i} needs an audience_understands explanation of at least 8 characters.")
 
     shots = story["shots"]
