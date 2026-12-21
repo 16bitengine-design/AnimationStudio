@@ -145,6 +145,27 @@ def generate(prompt: str, anchor: Path | None, previous: Path | None, seed: int,
     raise RuntimeError("Generation failed after rate-limit retries.")
 
 
+def validate_briefs(briefs: dict, channel: str | None, episode_id: str | None) -> list[dict]:
+    shots = briefs.get("shots", [])
+    if not isinstance(shots, list) or not 1 <= len(shots) <= 50:
+        count = len(shots) if isinstance(shots, list) else "invalid"
+        raise ValueError(f"Expected between 1 and 50 shot briefs; found {count}.")
+    required = {"channel", "shot_id", "artwork_direction", "episode_id"}
+    if any(not isinstance(shot, dict) or not required.issubset(shot) for shot in shots):
+        raise ValueError("Every shot brief must include episode_id, channel, shot_id and artwork_direction.")
+    identities = []
+    for shot in shots:
+        if not all(str(shot.get(key, "")).strip() for key in required):
+            raise ValueError("Artwork brief identity and prompt fields must be non-empty.")
+        identities.append((str(shot["episode_id"]), str(shot["channel"]), str(shot["shot_id"]).zfill(2)))
+    if len(set(identities)) != len(identities):
+        raise ValueError("Artwork briefs contain duplicate episode/channel/shot identities.")
+    selected = [shot for shot in shots if (not channel or str(shot["channel"]) == channel) and (not episode_id or str(shot["episode_id"]) == episode_id)]
+    if channel and episode_id and not selected:
+        raise ValueError("No briefs found for the requested channel and episode.")
+    return selected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--briefs", type=Path, default=Path("production/inspection-pilot-artwork-briefs.json"))
@@ -155,28 +176,23 @@ def main() -> int:
     parser.add_argument("--episode-id", help="Restrict generation to one episode; output is isolated by episode ID.")
     parser.add_argument("--replace-channel", action="store_true", help="Replace existing review images for the selected channel; the downloaded prior artifact remains unchanged.")
     parser.add_argument("--seed", type=int, default=24122026)
+    parser.add_argument("--validate-only", action="store_true", help="Validate briefs without credentials or provider calls.")
     args = parser.parse_args()
+
+    try:
+        briefs = json.loads(args.briefs.read_text(encoding="utf-8"))
+        shots = validate_briefs(briefs, args.channel, args.episode_id)
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"Invalid artwork briefs: {exc}", file=sys.stderr)
+        return 2
+    if args.validate_only:
+        print("Artwork briefs validated. No credentials required and no provider calls made.")
+        return 0
 
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
     token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
     if not account or not token:
         print("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN secrets.", file=sys.stderr)
-        return 2
-    briefs = json.loads(args.briefs.read_text(encoding="utf-8"))
-    shots = briefs.get("shots", [])
-    if not shots or len(shots) > 50:
-        print(f"Expected between 1 and 50 shot briefs; found {len(shots)}.", file=sys.stderr)
-        return 2
-    required = {"channel", "shot_id", "artwork_direction"}
-    if any(not isinstance(shot, dict) or not required.issubset(shot) for shot in shots):
-        print("Every shot brief must include channel, shot_id and artwork_direction.", file=sys.stderr)
-        return 2
-    identities = [(str(x.get("episode_id", "inspection-pilot")), str(x["channel"]), str(x["shot_id"]).zfill(2)) for x in shots]
-    if len(set(identities)) != len(identities):
-        print("Artwork briefs contain duplicate episode/channel/shot identities.", file=sys.stderr)
-        return 2
-    if args.episode_id and any(str(x.get("episode_id", "")) != args.episode_id for x in shots if str(x.get("channel")) == args.channel):
-        print("Requested episode ID does not match the selected episode briefs.", file=sys.stderr)
         return 2
     if not 1 <= args.limit <= 50:
         print("--limit must be between 1 and 50.", file=sys.stderr)
