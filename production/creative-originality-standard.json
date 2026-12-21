@@ -12,6 +12,7 @@
     "competitor_imitation": "Do not imitate another creator's distinctive expression, reproduce viral videos, or paraphrase competitor scripts."
   },
   "originality_checks": [
+    "Perform mandatory video-to-video pairwise comparisons against every available prior episode, including every prior episode in the same channel; do not rely only on cross-channel or recent-history comparisons.",
     "Compare premise, causal mechanism, conflict, character motivation, sequence of discoveries, visual metaphor, and ending against all prior episodes in every channel.",
     "Record meaningful differences from the closest prior concepts; reject cosmetic-only differences.",
     "Check scripts and shot descriptions for repeated phrasing and structural similarity, not just exact text matches.",
@@ -28,10 +29,10 @@
     "Ensure the story remains understandable without dialogue or narration when that is the channel format."
   ],
   "diversity_requirements": {
-    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, and visual language to fit the individual idea. No mandatory repeated sequence.",
+    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, and visual language to fit the individual idea. No mandatory repeated sequence. Every episode must be distinct from every earlier video, including earlier videos on its own channel.",
     "channel_level": "Preserve each channel's identity while allowing a broad range of stories, emotional registers, settings, scales, and storytelling approaches.",
     "cross_channel": "The five channels must differ in creative premise and expression, not merely surface styling.",
-    "recent_history": "Review a rolling history of recent episodes for repeated hooks, beats, shot patterns, visual motifs, and endings; deliberately seek alternatives."
+    "recent_history": "Review the complete available video history for video-to-video similarity, with additional focused checks on recent episodes for repeated hooks, beats, shot patterns, visual motifs, and endings; deliberately seek alternatives."
   },
   "creative_review": {
     "review_dimensions": [
@@ -69,7 +70,28 @@
       "reviewer",
       "reviewed_at_utc",
       "decision",
-      "repair_notes"
+      "repair_notes",
+      "closest_same_channel_video_comparisons",
+      "closest_cross_channel_video_comparisons",
+      "pairwise_similarity_findings",
+      "full_history_comparison_completed"
     ]
+  },
+  "video_to_video_comparison": {
+    "scope": "Every new episode must be compared individually against every available prior episode in the same channel and all other channels; same-channel comparisons are mandatory, not optional.",
+    "mandatory_pairwise_rule": "No new video may be approved until its premise and creative execution have been checked video-to-video against the complete available episode history. A different channel, character, setting, colour palette, prop, or title does not excuse similarity.",
+    "compare_dimensions": [
+      "central premise and core idea",
+      "causal mechanism and chain of events",
+      "story structure, beat order, escalation, and turning point",
+      "character goals, motivations, choices, and emotional journey",
+      "opening device, suspense method, reveal, resolution, and ending",
+      "shot composition, visual motifs, movement language, transitions, and pacing",
+      "sound design, music approach, and distinctive audio moments",
+      "script wording, dialogue if any, and thumbnail concept"
+    ],
+    "decision_rule": "If a pair has materially similar premise or distinctive execution, reject or redesign the new episode at the concept level; cosmetic edits are insufficient.",
+    "history_requirement": "Maintain a searchable episode-history record across all five channels and use it for every new episode. Do not limit comparisons to a recent rolling window; the rolling window is an additional repetition check.",
+    "record_requirement": "Record the closest same-channel prior videos separately from closest cross-channel videos, explain substantive differences, and identify any recurring elements intentionally retained."
   }
 }
