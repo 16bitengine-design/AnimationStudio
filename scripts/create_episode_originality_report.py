@@ -5,7 +5,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from scripts.compare_episode_history import compare, load_history
+try:
+    from scripts.compare_episode_history import compare, load_history
+except ModuleNotFoundError:  # Direct execution: python scripts/create_episode_originality_report.py
+    from compare_episode_history import compare, load_history
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
