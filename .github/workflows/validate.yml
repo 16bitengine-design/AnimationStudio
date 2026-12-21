@@ -15,6 +15,7 @@ on:
       - ".claude/skills/animationstudio/SKILL.md"
       - ".github/workflows/validate.yml"
       - ".github/workflows/generate-inspection-pilot-artwork.yml"
+      - ".github/workflows/experiment-sam-segmentation.yml"
   pull_request:
     paths:
       - "topics/**"
