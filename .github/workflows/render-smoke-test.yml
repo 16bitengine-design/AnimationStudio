@@ -9,6 +9,8 @@ on:
       - "scripts/validate_inspection_pilots.py"
       - "scripts/validate_inspection_pilot_metadata.py"
       - "scripts/validate_inspection_pilot_artwork_briefs.py"
+      - "scripts/validate_pilot_render_contract.py"
+      - "tests/test_pilot_render_contract.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
 
