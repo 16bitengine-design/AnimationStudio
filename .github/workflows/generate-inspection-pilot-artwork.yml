@@ -29,6 +29,11 @@ on:
         description: Earlier workflow run containing this episode's review artwork
         required: false
         type: string
+      allow_free_tier_generation:
+        description: Confirm Workers Free plan and sufficient remaining daily AI capacity; false blocks provider calls
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   actions: read
@@ -65,8 +70,12 @@ jobs:
 
       - name: Validate episode artwork briefs without spending credits
         run: |
-          python scripts/generate_inspection_pilot_artwork.py --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" \
-
+          python scripts/generate_inspection_pilot_artwork.py --validate-only --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" --channel "${{ inputs.channel }}"
+      - name: Require explicit free-tier confirmation before provider calls
+        if: ${{ inputs.allow_free_tier_generation != true }}
+        run: |
+          echo "Blocked: confirm this account is on Workers Free and has remaining daily AI capacity."
+          exit 1
       - name: Generate review-only artwork
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -77,7 +86,7 @@ jobs:
           if [ "$REPLACE_CHANNEL_ASSETS" = "true" ]; then
             REPLACE_ARGS="--replace-channel"
           fi
-          python scripts/generate_inspection_pilot_artwork.py --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" \\
+          python scripts/generate_inspection_pilot_artwork.py --briefs "episodes/${{ inputs.channel }}/${{ inputs.episode_id }}/artwork-briefs.json" --episode-id "${{ inputs.episode_id }}" \
             --limit "${{ inputs.limit }}" \
             --channel "${{ inputs.channel }}" \
             --resume-existing \
