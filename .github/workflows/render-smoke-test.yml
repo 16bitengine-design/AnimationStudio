@@ -78,6 +78,11 @@ jobs:
         working-directory: video
         run: npm run render:smoke
 
+      - name: Install FFmpeg verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+
       - name: Render real-motion regression composition
         working-directory: video
         run: npx remotion render src/index.ts MotionLayerRegression out/motion-layer-regression.mp4 --codec=h264
@@ -89,11 +94,6 @@ jobs:
       - name: Render Paper Boat animated development preview
         working-directory: video
         run: npm run render:paper-boat-preview
-
-      - name: Install FFmpeg verification tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends ffmpeg
 
       - name: Verify internal smoke-test video
         working-directory: video
