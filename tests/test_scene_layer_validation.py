@@ -83,6 +83,19 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("transparent alpha coverage is below" in e for e in validate(target)))
 
+    def test_one_visible_pixel_is_not_a_meaningful_layer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            image_path = target.parent / subject["file"]
+            image = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+            image.putpixel((0, 0), (200, 100, 50, 255))
+            image.save(image_path)
+            subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("visible alpha coverage is below" in e for e in validate(target)))
+
     def test_fully_opaque_alpha_does_not_count_as_separation(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
@@ -92,7 +105,7 @@ class SceneLayerValidationTests(unittest.TestCase):
             Image.new("RGBA", (1080, 1920), (200, 100, 50, 255)).save(image_path)
             subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
             target.write_text(json.dumps(data), encoding="utf-8")
-            self.assertTrue(any("fully opaque" in e for e in validate(target)))
+            self.assertTrue(any("transparent alpha coverage is below" in e for e in validate(target)))
 
     def test_duplicate_layer_content_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
