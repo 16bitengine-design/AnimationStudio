@@ -180,6 +180,19 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         self.assertIn("README.txt", names)
 
 
+    def test_artwork_review_from_another_episode_is_blocked(self):
+        data = {
+            "delivery_status": "ready",
+            "production_date": "2026-12-20",
+            "episodes": [self.episode(c) for c in list(MODULE.CHANNEL_NAMES)[:3]],
+        }
+        review_path = MODULE.ROOT / data["episodes"][0]["artwork_review_file"]
+        review_data = json.loads(review_path.read_text(encoding="utf-8"))
+        review_data["reviews"][0]["episode_id"] = "different-episode"
+        review_path.write_text(json.dumps(review_data), encoding="utf-8")
+        errors = MODULE.validate_manifest(data)
+        self.assertTrue(any("episode ID does not match the storyboard" in error for error in errors))
+
     def test_duplicate_artwork_shot_id_is_blocked(self):
         data = {
             "delivery_status": "ready",
