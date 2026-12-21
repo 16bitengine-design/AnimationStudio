@@ -151,7 +151,8 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("artwork-review"))
     parser.add_argument("--limit", type=int, default=50, help="Maximum number of new images to generate.")
     parser.add_argument("--resume-existing", action="store_true", help="Resume from artwork-review/review-manifest.json.")
-    parser.add_argument("--channel", choices=["consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection"], help="Generate artwork for one episode/channel only.")
+    parser.add_argument("--channel", choices=["consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection"], help="Generate artwork for one channel.")
+    parser.add_argument("--episode-id", help="Restrict generation to one episode; output is isolated by episode ID.")
     parser.add_argument("--replace-channel", action="store_true", help="Replace existing review images for the selected channel; the downloaded prior artifact remains unchanged.")
     parser.add_argument("--seed", type=int, default=24122026)
     args = parser.parse_args()
@@ -163,8 +164,19 @@ def main() -> int:
         return 2
     briefs = json.loads(args.briefs.read_text(encoding="utf-8"))
     shots = briefs.get("shots", [])
-    if not shots or len(shots) != 50:
-        print(f"Expected exactly 50 shot briefs; found {len(shots)}.", file=sys.stderr)
+    if not shots or len(shots) > 50:
+        print(f"Expected between 1 and 50 shot briefs; found {len(shots)}.", file=sys.stderr)
+        return 2
+    required = {"channel", "shot_id", "artwork_direction"}
+    if any(not isinstance(shot, dict) or not required.issubset(shot) for shot in shots):
+        print("Every shot brief must include channel, shot_id and artwork_direction.", file=sys.stderr)
+        return 2
+    identities = [(str(x.get("episode_id", "inspection-pilot")), str(x["channel"]), str(x["shot_id"]).zfill(2)) for x in shots]
+    if len(set(identities)) != len(identities):
+        print("Artwork briefs contain duplicate episode/channel/shot identities.", file=sys.stderr)
+        return 2
+    if args.episode_id and any(str(x.get("episode_id", "")) != args.episode_id for x in shots if str(x.get("channel")) == args.channel):
+        print("Requested episode ID does not match the selected episode briefs.", file=sys.stderr)
         return 2
     if not 1 <= args.limit <= 50:
         print("--limit must be between 1 and 50.", file=sys.stderr)
@@ -189,7 +201,7 @@ def main() -> int:
         if args.replace_channel:
             retained = []
             for item in existing_assets:
-                if isinstance(item, dict) and str(item.get("channel", "")) == args.channel:
+                if isinstance(item, dict) and str(item.get("channel", "")) == args.channel and (not args.episode_id or str(item.get("episode_id", "")) == args.episode_id):
                     old_path = (args.output / Path(str(item.get("file", "")))).resolve()
                     if args.output.resolve() not in old_path.parents:
                         print("Unsafe path in prior review manifest.", file=sys.stderr)
@@ -204,6 +216,7 @@ def main() -> int:
                 print("Existing review manifest contains an invalid asset entry.", file=sys.stderr)
                 return 2
             channel = str(item.get("channel", ""))
+            episode_id = str(item.get("episode_id", "inspection-pilot"))
             shot_id = str(item.get("shot_id", "")).zfill(2)
             relative = Path(str(item.get("file", "")))
             asset_path = (args.output / relative).resolve()
@@ -214,20 +227,24 @@ def main() -> int:
             if digest != item.get("sha256"):
                 print(f"Existing asset hash mismatch: {relative}", file=sys.stderr)
                 return 2
+            group = f"{channel}/{episode_id}"
             item["_shot_order"] = int(shot_id)
-            if channel not in anchors or int(shot_id) < int(anchors[channel].stem.split("-")[-1]):
-                anchors[channel] = asset_path
-            if channel not in previous or int(shot_id) > int(previous[channel].stem.split("-")[-1]):
-                previous[channel] = asset_path
+            if group not in anchors or int(shot_id) < int(anchors[group].stem.split("-")[-1]):
+                anchors[group] = asset_path
+            if group not in previous or int(shot_id) > int(previous[group].stem.split("-")[-1]):
+                previous[group] = asset_path
 
-    existing_ids = {(str(item.get("channel")), str(item.get("shot_id")).zfill(2)) for item in existing_assets}
+    existing_ids = {(str(item.get("episode_id", "inspection-pilot")), str(item.get("channel")), str(item.get("shot_id")).zfill(2)) for item in existing_assets}
     by_channel: dict[str, list[dict]] = {}
     for shot in shots:
         if args.channel and str(shot["channel"]) != args.channel:
             continue
-        key = (str(shot["channel"]), str(shot["shot_id"]).zfill(2))
+        episode_id = str(shot.get("episode_id", "inspection-pilot"))
+        if args.episode_id and episode_id != args.episode_id:
+            continue
+        key = (episode_id, str(shot["channel"]), str(shot["shot_id"]).zfill(2))
         if key not in existing_ids:
-            by_channel.setdefault(str(shot["channel"]), []).append(shot)
+            by_channel.setdefault(f"{shot['channel']}/{episode_id}", []).append(shot)
     selected: list[dict] = []
     while len(selected) < args.limit:
         added = False
@@ -252,7 +269,7 @@ def main() -> int:
         "assets": [{k: v for k, v in item.items() if k != "_shot_order"} for item in existing_assets],
     }
     if not selected:
-        print("All 50 review images already exist; nothing new to generate.")
+        print("All requested review images already exist; nothing new to generate.")
         (args.output / "review-manifest.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
         )
@@ -261,15 +278,16 @@ def main() -> int:
     try:
         for index, shot in enumerate(selected, start=1):
             channel = str(shot["channel"])
+            episode_id = str(shot.get("episode_id", "inspection-pilot"))
             shot_id = str(shot["shot_id"]).zfill(2)
-            folder = args.output / channel
+            folder = args.output / channel / episode_id
             folder.mkdir(parents=True, exist_ok=True)
             filename = f"shot-{shot_id}.jpg"
             target = folder / filename
             prompt = str(shot["artwork_direction"])
             print(f"[{index}/{len(selected)}] {channel} shot {shot_id}", flush=True)
-            raw = generate(prompt, anchors.get(channel), previous.get(channel),
-                           seed_for_shot(args.seed, channel, shot_id), account, token)
+            raw = generate(prompt, anchors.get(f"{channel}/{episode_id}"), previous.get(f"{channel}/{episode_id}"),
+                           seed_for_shot(args.seed, f"{channel}/{episode_id}", shot_id), account, token)
             with Image.open(io.BytesIO(raw)) as image:
                 if image.size != (WIDTH, HEIGHT):
                     raise RuntimeError(
@@ -279,12 +297,13 @@ def main() -> int:
                 image.convert("RGB").save(
                     target, format="JPEG", quality=96, subsampling=0, optimize=True
                 )
-            if channel not in anchors:
-                anchors[channel] = target
-            previous[channel] = target
+            group = f"{channel}/{episode_id}"
+            if group not in anchors:
+                anchors[group] = target
+            previous[group] = target
             digest = hashlib.sha256(target.read_bytes()).hexdigest()
             manifest["assets"].append({
-                "channel": channel, "shot_id": shot_id, "file": f"{channel}/{filename}",
+                "episode_id": episode_id, "channel": channel, "shot_id": shot_id, "file": f"{channel}/{episode_id}/{filename}",
                 "sha256": digest, "source_url": MODEL_URL,
                 "creator": "Black Forest Labs FLUX.2 klein 4B model, served by Cloudflare Workers AI",
                 "license": "Apache-2.0 model licence reference; generated output/provider terms require separate review",
