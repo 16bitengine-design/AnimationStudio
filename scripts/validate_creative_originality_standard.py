@@ -58,6 +58,8 @@ def validate(data: dict) -> list[str]:
         errors.append(f"missing episode review fields: {sorted(missing_fields)}")
     if data.get("production_policy", {}).get("quality_over_quantity") is not True:
         errors.append("quality-over-quantity must remain enabled")
+    if data.get("production_policy", {}).get("no_fixed_story_beat_sequence") is not True:
+        errors.append("a universal story beat sequence must not be imposed")
     return errors
 
 def main() -> int:
