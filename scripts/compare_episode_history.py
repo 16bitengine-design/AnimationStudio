@@ -49,6 +49,38 @@ def dimensions(story: dict) -> dict[str, Any]:
     }
 
 
+def load_history(history_root: Path) -> list[dict]:
+    """Load archived episode stories plus the five pre-production pilot concepts."""
+    history = []
+    for path in sorted(history_root.rglob("story.json")):
+        try:
+            history.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read history story {path}: {exc}") from exc
+
+    pilot_path = history_root.parent / "production" / "inspection-pilot-storyboards.json"
+    if pilot_path.is_file():
+        try:
+            pilot_data = json.loads(pilot_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError(f"Cannot read pilot history {pilot_path}: {exc}") from exc
+        for pilot in pilot_data.get("pilots", []):
+            channel = pilot.get("channel", "unknown")
+            shots = pilot.get("shots", [])
+            history.append({
+                "episode_id": f"inspection-pilot-{channel}",
+                "channel_id": channel,
+                "logline": f'{pilot.get("title", "")}. {pilot.get("story_logic", "")}',
+                "beats": [{"visual_action": shot[2], "audience_understands": shot[3]}
+                          for shot in shots if isinstance(shot, list) and len(shot) >= 4],
+                "shots": [{"visual_action": shot[2], "camera": "", "transition": ""}
+                          for shot in shots if isinstance(shot, list) and len(shot) >= 4],
+                "causal_chains": [{"cause": pilot.get("story_logic", "")}],
+                "visual_bible": {"art_direction": pilot.get("visual_identity", "")},
+            })
+    return history
+
+
 def compare(candidate: dict, history: list[dict], threshold: float = 0.62) -> dict:
     candidate_dimensions = dimensions(candidate)
     comparisons = []
@@ -95,14 +127,7 @@ def main() -> int:
         parser.error("--threshold must be greater than 0 and at most 1")
     try:
         candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
-        history = []
-        for path in sorted(args.history_root.rglob("story.json")):
-            if path.resolve() == args.candidate.resolve():
-                continue
-            try:
-                history.append(json.loads(path.read_text(encoding="utf-8")))
-            except (OSError, json.JSONDecodeError) as exc:
-                raise ValueError(f"Cannot read history story {path}: {exc}") from exc
+        history = load_history(args.history_root)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"EPISODE COMPARISON ERROR: {exc}", file=sys.stderr)
         return 2
