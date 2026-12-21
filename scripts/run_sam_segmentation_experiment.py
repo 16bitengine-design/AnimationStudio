@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import math
 import re
 import sys
 from datetime import datetime, timezone
@@ -30,6 +31,8 @@ def sha256(path: Path) -> str:
 
 def parse_points(path: Path, image_size: tuple[int, int]) -> tuple[str, list[dict[str, Any]]]:
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Prompt JSON root must be an object.")
     object_id = data.get("object_id")
     if (not isinstance(object_id, str)
             or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", object_id)
@@ -43,9 +46,11 @@ def parse_points(path: Path, image_size: tuple[int, int]) -> tuple[str, list[dic
             raise ValueError(f"{field} must be a list of [x, y] pairs.")
         for point in points:
             if (not isinstance(point, list) or len(point) != 2
-                    or any(not isinstance(v, (int, float)) for v in point)):
-                raise ValueError(f"Invalid {field} point: {point!r}")
-            x, y = int(point[0]), int(point[1])
+                    or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                           or not math.isfinite(v) or not float(v).is_integer()
+                           for v in point)):
+                raise ValueError(f"Invalid {field} point: {point!r}; coordinates must be finite integers.")
+            x, y = point
             if not (0 <= x < width and 0 <= y < height):
                 raise ValueError(f"Point {(x, y)} is outside image bounds {width}x{height}.")
             prompts.append({"type": "point", "label": label, "data": [x, y]})
