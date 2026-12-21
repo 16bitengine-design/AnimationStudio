@@ -74,13 +74,23 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         self.addCleanup(lambda path=comparison_path: path.unlink(missing_ok=True))
         score_names = MODULE.validate_episode_originality.__globals__["REQUIRED_SCORES"]
         originality_path = MODULE.ROOT / "out" / f"test-originality-{channel}.json"
+        comparisons = comparison.get("comparisons", [])
+        prior_ids = [item["episode_id"] for item in comparisons]
+        same_ids = [item["episode_id"] for item in comparisons if item.get("same_channel") is True]
+        cross_ids = [item["episode_id"] for item in comparisons if item.get("same_channel") is False]
         originality = {
-            "closest_prior_episode_comparisons": [], "premise_and_structure_difference": "Distinct.",
+            "closest_prior_episode_comparisons": prior_ids, "premise_and_structure_difference": "Distinct.",
             "distinctive_viewer_experience": "Clear.", "authenticity_and_internal_logic_notes": "Coherent.",
             "creative_review_scores": {name: 4 for name in score_names}, "reviewer": "Human reviewer",
             "reviewed_at_utc": "2026-12-20T10:00:00Z", "decision": "approved", "repair_notes": "None.",
-            "closest_same_channel_video_comparisons": [], "closest_cross_channel_video_comparisons": [],
-            "pairwise_similarity_findings": [], "full_history_comparison_completed": True
+            "closest_same_channel_video_comparisons": same_ids, "closest_cross_channel_video_comparisons": cross_ids,
+            "pairwise_similarity_findings": [
+                {"episode_id": item["episode_id"], "human_assessment": "Distinct episode concept.",
+                 "substantive_difference": "Different premise and causal mechanism.",
+                 "viewer_experience_difference": "Different visual progression and emotional effect.",
+                 "decision": "distinct"} for item in comparisons
+            ],
+            "full_history_comparison_completed": True
         }
         originality_path.write_text(json.dumps(originality), encoding="utf-8")
         self.addCleanup(lambda path=originality_path: path.unlink(missing_ok=True))
