@@ -54,7 +54,9 @@ def load_history(history_root: Path) -> list[dict]:
     history = []
     for path in sorted(history_root.rglob("story.json")):
         try:
-            history.append(json.loads(path.read_text(encoding="utf-8")))
+            record = json.loads(path.read_text(encoding="utf-8"))
+            record["_source_path"] = str(path.resolve())
+            history.append(record)
         except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(f"Cannot read history story {path}: {exc}") from exc
 
@@ -68,6 +70,7 @@ def load_history(history_root: Path) -> list[dict]:
             channel = pilot.get("channel", "unknown")
             shots = pilot.get("shots", [])
             history.append({
+                "_source_path": f"{pilot_path.resolve()}#{channel}",
                 "episode_id": f"inspection-pilot-{channel}",
                 "channel_id": channel,
                 "logline": f'{pilot.get("title", "")}. {pilot.get("story_logic", "")}',
@@ -85,7 +88,7 @@ def compare(candidate: dict, history: list[dict], threshold: float = 0.62) -> di
     candidate_dimensions = dimensions(candidate)
     comparisons = []
     for previous in history:
-        if previous.get("episode_id") == candidate.get("episode_id"):
+        if candidate.get("_source_path") and previous.get("_source_path") == candidate.get("_source_path"):
             continue
         previous_dimensions = dimensions(previous)
         scores = {
@@ -127,6 +130,7 @@ def main() -> int:
         parser.error("--threshold must be greater than 0 and at most 1")
     try:
         candidate = json.loads(args.candidate.read_text(encoding="utf-8"))
+        candidate["_source_path"] = str(args.candidate.resolve())
         history = load_history(args.history_root)
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         print(f"EPISODE COMPARISON ERROR: {exc}", file=sys.stderr)
