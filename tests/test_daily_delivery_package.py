@@ -60,6 +60,30 @@ class DailyDeliveryPackageTests(unittest.TestCase):
         review_path.write_text(json.dumps({"reviews": reviews}), encoding="utf-8")
         self.review_files.append(review_path)
         self.addCleanup(lambda path=review_path: path.unlink(missing_ok=True))
+        story_path = MODULE.ROOT / "out" / f"test-story-{channel}.json"
+        story = {"episode_id": f"test-{channel}", "channel_id": channel, "logline": "A distinct test premise.",
+                 "beats": [{"name": "moment", "visual_action": "A test action."}],
+                 "shots": [{"visual_action": "A test action.", "camera": "close view", "transition": "cut"}],
+                 "causal_chains": [], "visual_bible": {"art_direction": "test"}}
+        story_path.write_text(json.dumps(story), encoding="utf-8")
+        self.addCleanup(lambda path=story_path: path.unlink(missing_ok=True))
+        from scripts.compare_episode_history import compare, load_history
+        comparison_path = MODULE.ROOT / "out" / f"test-comparison-{channel}.json"
+        comparison = compare({**story, "_source_path": str(story_path.resolve())}, load_history(MODULE.ROOT / "episodes"))
+        comparison_path.write_text(json.dumps(comparison), encoding="utf-8")
+        self.addCleanup(lambda path=comparison_path: path.unlink(missing_ok=True))
+        score_names = MODULE.validate_episode_originality.__globals__["REQUIRED_SCORES"]
+        originality_path = MODULE.ROOT / "out" / f"test-originality-{channel}.json"
+        originality = {
+            "closest_prior_episode_comparisons": [], "premise_and_structure_difference": "Distinct.",
+            "distinctive_viewer_experience": "Clear.", "authenticity_and_internal_logic_notes": "Coherent.",
+            "creative_review_scores": {name: 4 for name in score_names}, "reviewer": "Human reviewer",
+            "reviewed_at_utc": "2026-12-20T10:00:00Z", "decision": "approved", "repair_notes": "None.",
+            "closest_same_channel_video_comparisons": [], "closest_cross_channel_video_comparisons": [],
+            "pairwise_similarity_findings": [], "full_history_comparison_completed": True
+        }
+        originality_path.write_text(json.dumps(originality), encoding="utf-8")
+        self.addCleanup(lambda path=originality_path: path.unlink(missing_ok=True))
         return {
             "target_channel_id": channel,
             "target_channel_name": MODULE.CHANNEL_NAMES[channel],
@@ -73,6 +97,9 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             "video_file": "out/test-video.mp4",
             "thumbnail_file": "out/test-thumbnail.jpg",
             "artwork_review_file": f"out/test-review-{channel}.json",
+            "story_file": f"out/test-story-{channel}.json",
+            "originality_comparison_file": f"out/test-comparison-{channel}.json",
+            "originality_review_file": f"out/test-originality-{channel}.json",
         }
 
     def test_three_distinct_ready_episodes_pass(self):
