@@ -50,6 +50,7 @@ class EpisodeHistoryComparisonTests(unittest.TestCase):
 
     def test_excludes_candidate_itself(self):
         candidate = story("same-id", "consequence-engine", "A unique story premise.", "One action changes the world.", "A new visual event unfolds.")
+        candidate["_source_path"] = "/archive/same-id/story.json"
         report = compare(candidate, [candidate])
         self.assertEqual(report["history_count_compared"], 0)
 
