@@ -54,7 +54,7 @@ class DailyDeliveryPackageTests(unittest.TestCase):
             artwork_paths.append(artwork_path)
             artwork_digest = hashlib.sha256(artwork_path.read_bytes()).hexdigest()
             reviews.append({
-                "channel": channel, "shot_id": f"{shot:02d}", "file": str(artwork_path.relative_to(MODULE.ROOT)), "sha256": artwork_digest,
+                "channel": channel, "episode_id": f"test-{channel}", "shot_id": f"{shot:02d}", "file": str(artwork_path.relative_to(MODULE.ROOT)), "sha256": artwork_digest,
                 "passes": [{"pass_id": pid, "reviewer": "reviewer", "reviewed_at_utc": "2026-12-20T10:00:00Z",
                     "file_sha256": artwork_digest, "checks": {key: "pass" for key in MODULE.validate_artwork_review.__globals__["PASS_CHECKS"][pid]},
                     "scores": {key: 4 for key in scores}, "critical_defects": [], "findings": "Checked."} for pid in pass_ids],
