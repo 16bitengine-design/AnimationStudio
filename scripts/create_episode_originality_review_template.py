@@ -59,10 +59,12 @@ def build_template(report: dict) -> dict:
         "full_history_comparison_completed": False,
         "_instructions": (
             "Human reviewer: inspect every pairwise comparison, including same-channel episodes. "
-            "Write substantive differences and viewer-experience distinctions. Fill all ten scores "
-            "with 1-5 values; every score must be at least 4 for approval. Record reviewer and UTC "
-            "timestamp. Set full_history_comparison_completed true only after checking every comparison. "
-            "Set decision to approved only after all critical checks pass. This scaffold is not approval."
+            "Write substantive differences and viewer-experience distinctions for every pair. Set each "
+            "pairwise decision to distinct only when the differences are genuine; unresolved or similar "
+            "pairs must block overall approval. Fill all ten scores with 1-5 values; every score must be "
+            "at least 4 for approval. Record reviewer and UTC timestamp. Set full_history_comparison_completed "
+            "true only after checking every comparison. Set overall decision to approved only after all "
+            "critical checks pass. This scaffold is not approval."
         ),
     }
 
