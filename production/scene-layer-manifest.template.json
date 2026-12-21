@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "status": "template_not_assets",
+  "episode_id": "replace-with-episode-id",
+  "shot_id": "01",
+  "duration_seconds": 5,
+  "composition": {"width": 1080, "height": 1920, "fps": 30},
+  "layers": [
+    {
+      "layer_id": "background",
+      "role": "background",
+      "file": "layers/shot-01-background.png",
+      "alpha_required": false,
+      "motion_channels": ["position"],
+      "animation_prompt": "Describe any motivated background movement, or state static.",
+      "source_url": "REQUIRED",
+      "creator": "REQUIRED",
+      "license": "REQUIRED",
+      "license_url": "REQUIRED",
+      "commercial_use": false,
+      "rights_reviewed": false,
+      "sha256": "REQUIRED"
+    },
+    {
+      "layer_id": "primary-subject",
+      "role": "subject",
+      "file": "layers/shot-01-subject.png",
+      "alpha_required": true,
+      "motion_channels": ["position", "rotation", "deformation_or_rig"],
+      "animation_prompt": "Describe the subject's actual visible physical action and secondary motion.",
+      "source_url": "REQUIRED",
+      "creator": "REQUIRED",
+      "license": "REQUIRED",
+      "license_url": "REQUIRED",
+      "commercial_use": false,
+      "rights_reviewed": false,
+      "sha256": "REQUIRED"
+    },
+    {
+      "layer_id": "moving-environment",
+      "role": "environment",
+      "file": "layers/shot-01-environment.png",
+      "alpha_required": true,
+      "motion_channels": ["position", "deformation_or_rig"],
+      "animation_prompt": "Describe continuous environmental motion and continuity into adjacent shots.",
+      "source_url": "REQUIRED",
+      "creator": "REQUIRED",
+      "license": "REQUIRED",
+      "license_url": "REQUIRED",
+      "commercial_use": false,
+      "rights_reviewed": false,
+      "sha256": "REQUIRED"
+    }
+  ],
+  "camera_prompt": "Optional motivated camera move; camera motion is not subject animation.",
+  "audio_prompt": "Shot-specific synchronized effects plus episode-continuous music and ambience.",
+  "review_status": "not_reviewed",
+  "production_ready": false
+}
