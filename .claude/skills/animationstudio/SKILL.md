@@ -5,7 +5,7 @@ description: Production skill and mandatory standards for the AnimationStudio pr
 # AnimationStudio — Production Skill
 
 **Repository:** 16bitengine-design/AnimationStudio  
-**Status:** Foundation specification; production and publishing are not yet enabled.  
+**Status:** Foundation and validation infrastructure partially implemented; end-to-end production and publishing are not yet enabled.  
 **Budget rule:** USD $0. No paid APIs, subscriptions, credits, or services without explicit later approval.
 
 ## Mission
@@ -596,3 +596,61 @@ Then prepare a human-review scaffold from that report:
 `python scripts/create_episode_originality_review_template.py <episode-originality-comparison.json> --output <episode-originality-review.json>`
 
 The scaffold must enumerate every same-channel and cross-channel prior episode and provide one pairwise finding per comparison. A human reviewer must inspect every pair, record substantive differences and viewer-experience distinctions for each, mark each pair `distinct` only when the difference is genuine, complete all ten scores, identify themselves, record a UTC timestamp, and explicitly confirm full-history review. Any unresolved or insufficiently distinct pair blocks overall approval. The scaffold is not approval and must never be auto-approved or treated as completed review. After review, the delivery packager must validate the story, comparison report, and review record together; it recomputes the report against current history and blocks stale, altered, missing, or unapproved evidence. Run `python -m unittest discover -s tests -v` to exercise the evidence gates. This workflow currently validates story-level descriptions and human review records; it does not automatically understand finished video frames, motion, or audio.
+
+
+---
+
+## Current implementation status and execution addendum — 2026-12-21
+
+This section is the current source of truth for implementation status and supersedes older implementation-priority statements where they conflict. A specification, prompt, fixture, workflow definition, or passing synthetic test is not evidence that a production capability is complete.
+
+### Verified implemented and tested
+
+- Remotion scene sequencing and motion-layer keyframe interpolation are implemented.
+- Synthetic pixel-level motion regression is implemented and has passed in GitHub Actions.
+- Episode-level ambient layers can persist across scene cuts; a synthetic continuous-rain regression has passed.
+- Scene-layer manifests have structural, file, alpha, provenance, motion-track, hash, and authored-keyframe bounds validation.
+- Artwork brief generation, review-only artwork-generation workflow scaffolding, four-pass artwork review rules, and artwork quality validators exist.
+- Entertainment-first gate and five channel-specific concept candidates exist. The Paper Boat is a technical experiment only and is not a publishing candidate.
+- Originality comparison/review scaffolds and story-level evidence validators exist; they do not establish full semantic or finished-video originality.
+- Studio validation workflow passed on commit `338a468fc00ec2ccc91b794bb0dfa6a74fadb450`.
+
+### Implemented but not yet proven in production
+
+- Blender CPU benchmark: workflow and script exist. The earlier attempts failed before producing a measurement. A compatibility correction was committed as `338a468fc00ec2ccc91b794bb0dfa6a74fadb450`; its workflow run was still in progress at the time of this update. No Blender render-time result or feasibility conclusion is available yet.
+- SAM/IS-Net segmentation: experiment code/workflow exists, but representative outputs have not been fully inspected and approved. No production segmentation or background reconstruction pipeline is established.
+- Cloudflare Workers AI artwork generation: remains fail-closed and must not be invoked until the user explicitly confirms the Free plan and sufficient remaining daily capacity. Do not assume quota or account status.
+
+### Not yet implemented or not production-complete
+
+- Reliable, verified $0 artwork creation at the required visual quality.
+- Approved episode-specific character, prop, and environment assets for production.
+- Production-ready independent layer extraction and clean background reconstruction.
+- Complete subject/environment animation using approved artwork.
+- Real synchronised sound effects, original music, audio mixing, and audio QA.
+- End-to-end video encoding with approved production artwork and audio.
+- Automatic episode-specific 16:9 thumbnail creation and complete metadata generation across the pipeline.
+- Fully automated recurring topic discovery/replenishment and durable production queue/recovery.
+- Full semantic originality review across finished videos.
+- Complete three-video daily delivery ZIP with all required assets and verified gates.
+- Five finished demonstration episodes, one for each channel.
+
+### Current first-episode direction
+
+The current development candidate is **The Umbrella That Built a House** in `episodes/living-blueprint/the-umbrella-house-rescue-01/`. It is a 50-second, ten-shot storyboard and prompt candidate only. It has no generated/approved artwork, finished animation, finished audio, approved thumbnail, or publishable video. It must pass the complete artwork, rights, animation, sound, technical, and human creative-review gates before it can be called finished.
+
+Do not revert to the Paper Boat as the publishing target. It remains a technical experiment only. The user requires genuinely entertaining, original work; production convenience and daily volume must never lower that bar.
+
+### Required next execution order
+
+1. Finish and inspect the bounded Blender CPU benchmark. Report the measured result only after the workflow succeeds; this neutral-geometry benchmark is only an initial feasibility signal, not proof that a representative episode can be rendered affordably or attractively.
+2. Establish a $0-compliant, commercially permitted artwork route and create a representative, visually compelling character/prop/environment test. Do not use paid APIs, credits, or unverified quotas.
+3. Inspect actual segmentation/cutout/background reconstruction results on at least five representative images before accepting that approach.
+4. Complete one representative shot with approved artwork, independently movable layers, genuine subject/environment motion, synchronised sound, and a rendered clip. Inspect at normal speed and phone size.
+5. Only after the representative shot is accepted, scale to the complete Umbrella episode, complete all artwork reviews and rights checks, then render and review the full episode.
+6. Do not begin the other four demonstration episodes until the user accepts the first complete episode's story clarity and audiovisual quality.
+7. Only after all three daily target episodes independently pass every required gate may the delivery ZIP be created. Public upload/publishing remains disabled.
+
+### Reporting rule
+
+For every stage, report one of: planned, implemented, tested, production-approved, blocked, or not started. Include the evidence (commit, workflow run, artifact, review record) where available. Never equate CI success, prompt completion, generated files, or synthetic regressions with a finished episode. At present, no approved finished episode and no daily delivery ZIP exist.
