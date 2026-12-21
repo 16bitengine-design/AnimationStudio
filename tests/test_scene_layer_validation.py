@@ -16,7 +16,9 @@ class SceneLayerValidationTests(unittest.TestCase):
             path = root / f"{layer_id}.png"
             image = Image.new("RGBA", (1080, 1920), (20 + index * 30, 30, 40, 255))
             if role != "background":
-                image.putpixel((0, 0), (0, 0, 0, 0))
+                for y in range(20):
+                    for x in range(20):
+                        image.putpixel((x, y), (0, 0, 0, 0))
             image.save(path)
             layers.append({
                 "layer_id": layer_id, "role": role, "file": path.name,
@@ -67,6 +69,19 @@ class SceneLayerValidationTests(unittest.TestCase):
             subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("must preserve an alpha channel" in e for e in validate(target)))
+
+    def test_single_transparent_pixel_is_not_meaningful_separation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            image_path = target.parent / subject["file"]
+            image = Image.new("RGBA", (1080, 1920), (200, 100, 50, 255))
+            image.putpixel((0, 0), (0, 0, 0, 0))
+            image.save(image_path)
+            subject["sha256"] = hashlib.sha256(image_path.read_bytes()).hexdigest()
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("transparent alpha coverage is below" in e for e in validate(target)))
 
     def test_fully_opaque_alpha_does_not_count_as_separation(self):
         with tempfile.TemporaryDirectory() as tmp:
