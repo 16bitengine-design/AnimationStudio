@@ -20,7 +20,7 @@ jobs:
       - name: Install Blender
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y blender
+          sudo apt-get install --no-install-recommends -y blender ffmpeg
       - name: Render bounded CPU benchmark
         run: |
           mkdir -p benchmark-output
@@ -39,6 +39,31 @@ jobs:
           assert report["resolution"] == [480, 854]
           assert report["elapsed_seconds"] > 0
           assert len(videos) == 1 and videos[0].stat().st_size > 0
+          import subprocess
+          video = videos[0]
+          probe = subprocess.run(
+              ["ffprobe", "-v", "error", "-select_streams", "v:0",
+               "-show_entries", "stream=width,height,r_frame_rate,nb_frames",
+               "-of", "json", str(video)],
+              check=True, capture_output=True, text=True,
+          )
+          stream = json.loads(probe.stdout)["streams"][0]
+          assert (stream["width"], stream["height"]) == (480, 854), stream
+          assert stream["r_frame_rate"] == "24/1", stream
+          assert int(stream["nb_frames"]) == 24, stream
+          decode = subprocess.run(
+              ["ffmpeg", "-v", "error", "-i", str(video), "-f", "null", "-"],
+              capture_output=True, text=True,
+          )
+          assert decode.returncode == 0, decode.stderr
+          report["verified_video_stream"] = {
+              "width": stream["width"], "height": stream["height"],
+              "frame_rate": stream["r_frame_rate"], "frames": int(stream["nb_frames"]),
+              "full_decode": "passed",
+          }
+          Path("benchmark-output/benchmark-report.json").write_text(
+              json.dumps(report, indent=2) + "\\n"
+          )
           print(json.dumps(report, indent=2))
           PY
       - name: Upload benchmark evidence
