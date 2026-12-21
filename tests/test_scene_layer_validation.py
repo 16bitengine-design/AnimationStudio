@@ -67,6 +67,44 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("static tracks are not animation" in e for e in validate(target)))
 
+    def test_declared_rotation_channel_must_change_rotation_keyframes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_channels"] = ["rotation"]
+            subject["motion_keyframes"] = [
+                {"frame": 0, "x": 0, "y": 0, "rotation": 0},
+                {"frame": 149, "x": 24, "y": 12, "rotation": 0},
+            ]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("declared motion channel 'rotation' has no changing keyframe values" in e for e in validate(target)))
+
+    def test_position_channel_must_change_position_not_opacity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_keyframes"] = [
+                {"frame": 0, "x": 0, "y": 0, "opacity": 0.2},
+                {"frame": 149, "x": 0, "y": 0, "opacity": 1},
+            ]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("declared motion channel 'position' has no changing keyframe values" in e for e in validate(target)))
+
+    def test_deformation_channel_requires_changing_deformation_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_channels"] = ["deformation_or_rig"]
+            subject["motion_keyframes"] = [
+                {"frame": 0, "deformation": 0},
+                {"frame": 149, "deformation": 1},
+            ]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertEqual(validate(target), [])
+
     def test_fractional_keyframe_index_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
