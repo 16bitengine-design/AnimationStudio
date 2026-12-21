@@ -64,6 +64,14 @@ def make_preview(source: Image.Image, cutout: Image.Image, path: Path) -> None:
     checker.save(path, format="JPEG", quality=92)
 
 
+
+def _package_version() -> str:
+    try:
+        return importlib.metadata.version("rembg")
+    except importlib.metadata.PackageNotFoundError:
+        return "not-installed-test-stub"
+
+
 def process_image(
     input_path: Path,
     prompts_path: Path,
@@ -131,7 +139,7 @@ def process_image(
         "model": MODEL,
         "model_variant": "sam_vit_b_01ec64_quantized",
         "model_package": "rembg",
-        "model_package_version": importlib.metadata.version("rembg"),
+        "model_package_version": _package_version(),
         "model_license_reference": MODEL_LICENSE_URL,
         "wrapper_license": "MIT",
         "wrapper_license_reference": WRAPPER_LICENSE_URL,
