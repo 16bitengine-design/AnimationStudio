@@ -24,8 +24,10 @@ def validate(root_source: str, episode_source: str, storyboards: dict,
         errors.append("EngineSmokeTest must be the component registered by the root")
     if "PilotEpisode" in root_source or any(channel in root_source for channel in CHANNELS):
         errors.append("still-image pilot previews must not be registered as production compositions")
-    if len(re.findall(r"<Composition\b", root_source)) != 1:
-        errors.append("only the single internal smoke-test composition may be registered")
+    if "PaperBoatDevelopmentPreview" not in root_source or "component={PaperBoatEpisode}" not in root_source:
+        errors.append("the separately labelled animated Paper Boat development preview must be registered")
+    if len(re.findall(r"<Composition\\b", root_source)) != 2:
+        errors.append("only the smoke test and explicitly internal Paper Boat development preview may be registered")
     if "staticFile(shotFiles[shotIndex])" not in episode_source or "<Img" not in episode_source:
         errors.append("PilotEpisode preview implementation changed; re-review its animation status")
     if "const shotFrames = 5 * fps" not in episode_source:
