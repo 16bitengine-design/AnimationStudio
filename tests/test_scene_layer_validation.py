@@ -117,7 +117,7 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("declared motion channel 'position' has no changing keyframe values" in e for e in validate(target)))
 
-    def test_deformation_channel_requires_changing_deformation_values(self):
+    def test_deformation_channel_is_rejected_until_renderer_supports_it(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
             data = json.loads(target.read_text())
@@ -128,7 +128,7 @@ class SceneLayerValidationTests(unittest.TestCase):
                 {"frame": 149, "x": 0, "y": 0, "deformation": 1},
             ]
             target.write_text(json.dumps(data), encoding="utf-8")
-            self.assertEqual(validate(target), [])
+            self.assertTrue(any("only supported channels" in e for e in validate(target)))
 
     def test_fractional_keyframe_index_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
