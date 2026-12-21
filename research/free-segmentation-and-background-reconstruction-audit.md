@@ -8,17 +8,16 @@
 
 A single flattened illustration is insufficient. To animate a scene convincingly, the production process must isolate each story-critical subject or prop into its own accurately masked transparent layer, create a clean background plate behind removed objects, preserve occlusion/depth, and then animate the layers independently. A generic foreground cutout is not enough when several objects need separate motion.
 
-## Candidate: rembg with IS-Net
+## Candidates: promptable SAM first, IS-Net baseline
 
-- Project: https://github.com/danielgatis/rembg
-- Model: `isnet-general-use`
-- Model licence: Apache-2.0 as listed in the current open-model comparison.
-- Wrapper code: rembg is MIT-licensed; model weights have their own independent licence and must be checked separately.
-- Published model footprint: approximately 176 MB ONNX class; 1024x1024 input.
-- Intended use in this project: generate a foreground alpha-matte candidate on a CPU runner, then require visual inspection and correction.
-- Status: **candidate only; not production-approved or benchmarked on AnimationStudio artwork**.
+- Wrapper project: https://github.com/danielgatis/rembg (MIT-licensed code).
+- **Primary experiment:** rembg's `sam` model with explicit point prompts. Its documented CLI supports `sam_prompt` entries such as a positive point coordinate. Meta's official Segment Anything repository states that the model is Apache-2.0. This is the better fit for isolating separate story objects: run a separate prompt for each object, then inspect/correct each mask.
+- **Baseline experiment:** rembg `isnet-general-use` for a conventional foreground matte. The model is listed as Apache-2.0 and approximately 176 MB ONNX class at 1024x1024. It is useful as a comparison but may combine multiple foreground objects into one layer.
+- Model-weight licences remain independent of wrapper-code licences and must be recorded per exact downloaded checkpoint/hash.
+- Intended execution: CPU-only public GitHub Actions runner; no hosted API.
+- Status: **candidates only; not production-approved or benchmarked on AnimationStudio artwork**.
 
-The IS-Net candidate is preferable to BRIA RMBG 2.0 for the $0 publishing constraint because BRIA's published RMBG 2.0 terms are CC BY-NC 4.0 for the weights, with commercial use requiring a separate agreement. Do not use BRIA RMBG 2.0 for public/monetized channel assets without a suitable licence.
+The SAM point-prompt route is promising for object-by-object separation, but it requires a reliable way to supply accurate object prompts and still does not reconstruct hidden background pixels. The IS-Net candidate is a baseline, not an object-aware multi-layer solution. BRIA RMBG 2.0 remains excluded because its published weights are CC BY-NC 4.0, with commercial use requiring a separate agreement. Do not use those weights for public/monetized channel assets without a suitable licence.
 
 ## Important limitations
 
@@ -62,7 +61,8 @@ The experiment must produce evidence, not automatically approve assets. A human 
 
 ## Sources checked
 
-- rembg model list and model-weight licence warnings: https://github.com/danielgatis/rembg
+- rembg model list, CPU install, SAM point-prompt example, and model-weight licence warnings: https://github.com/danielgatis/rembg
+- Meta Segment Anything official model licence (Apache-2.0): https://github.com/facebookresearch/segment-anything
 - open background-removal model comparison, including IS-Net Apache-2.0 and approximate footprint: https://withoutbg.com/models
 - BRIA RMBG 2.0 model card and non-commercial licence: https://huggingface.co/briaai/RMBG-2.0
 - GitHub-hosted runner specifications and public-repository runner terms: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
