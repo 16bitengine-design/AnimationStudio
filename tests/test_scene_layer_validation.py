@@ -50,7 +50,7 @@ class SceneLayerValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             target = self._manifest(Path(tmp))
             data = json.loads(target.read_text())
-            data["layers"] = [x for x in data["layers"] if x["role"] != "subject"]
+            next(x for x in data["layers"] if x["role"] == "subject")["role"] = "foreground"
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("subject or story-critical prop" in e for e in validate(target)))
 
