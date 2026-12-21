@@ -93,10 +93,22 @@ class StoryValidationTests(unittest.TestCase):
         story["visual_bible"]["lighting"] = "dim"
         self.assertTrue(any("visual_bible.lighting" in e for e in validate_story(story)))
 
-    def test_wrong_beat_order_fails(self):
+    def test_episode_specific_nonstandard_beat_names_pass(self):
         story = valid_story()
-        story["beats"][3]["name"] = "payoff"
-        self.assertTrue(any("beats must follow" in e for e in validate_story(story)))
+        names = ["a strange arrival", "unexpected bargain", "quiet reversal", "new consequence", "open-ended image"]
+        for beat, name in zip(story["beats"], names):
+            beat["name"] = name
+        self.assertEqual(validate_story(story), [])
+
+    def test_different_beat_count_passes(self):
+        story = valid_story()
+        story["beats"] = story["beats"][:3]
+        self.assertEqual(validate_story(story), [])
+
+    def test_too_few_beats_fails(self):
+        story = valid_story()
+        story["beats"] = story["beats"][:2]
+        self.assertTrue(any("3–12 episode-specific" in e for e in validate_story(story)))
 
     def test_shot_gap_and_duration_fail(self):
         story = valid_story()
