@@ -17,8 +17,8 @@ export type SceneEpisodeProps = {
  * The caller must supply real, independently separated layer assets.
  */
 export const SceneEpisode: React.FC<SceneEpisodeProps> = ({shots}) => {
-  if (!Array.isArray(shots) || shots.length === 0) {
-    throw new Error('SceneEpisode requires at least one authored shot.');
+  if (!Array.isArray(shots) || shots.length < 9 || shots.length > 12) {
+    throw new Error('SceneEpisode must contain 9–12 five-second shots (45–60 seconds total).');
   }
   const shotIds = new Set<string>();
   for (const shot of shots) {
