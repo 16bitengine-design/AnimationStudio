@@ -37,6 +37,7 @@ def validate(manifest_path: Path) -> list[str]:
     ids: set[str] = set()
     files: set[str] = set()
     roles: set[str] = set()
+    content_hashes: set[str] = set()
     has_subject = False
     for index, layer in enumerate(layers):
         prefix = f"layers[{index}]"
@@ -57,7 +58,12 @@ def validate(manifest_path: Path) -> list[str]:
             errors.append(f"{prefix}: file must be nonempty and unique.")
             continue
         files.add(filename)
-        image_path = manifest_path.parent / filename
+        image_path = (manifest_path.parent / filename).resolve()
+        if manifest_path.parent.resolve() not in image_path.parents:
+            errors.append(f"{prefix}: layer file must remain inside the manifest directory.")
+            continue
+        if image_path.suffix.lower() not in {".png", ".webp"}:
+            errors.append(f"{prefix}: layer files must be PNG or WebP.")
         if not image_path.is_file():
             errors.append(f"{prefix}: missing layer file {filename!r}.")
         else:
@@ -67,11 +73,19 @@ def validate(manifest_path: Path) -> list[str]:
                 with Image.open(image_path) as image:
                     if image.size != (1080, 1920):
                         errors.append(f"{prefix}: layer must be 1080x1920; got {image.size}.")
-                    if layer.get("alpha_required") is True and image.mode not in {"RGBA", "LA"}:
-                        errors.append(f"{prefix}: transparent layer must preserve an alpha channel.")
+                    if layer.get("alpha_required") is True:
+                        if image.mode not in {"RGBA", "LA"}:
+                            errors.append(f"{prefix}: transparent layer must preserve an alpha channel.")
+                        else:
+                            alpha = image.getchannel("A")
+                            if alpha.getextrema() == (255, 255):
+                                errors.append(f"{prefix}: alpha channel is fully opaque; this is not a separated layer.")
                     digest = hashlib.sha256(image_path.read_bytes()).hexdigest()
                     if layer.get("sha256") != digest:
                         errors.append(f"{prefix}: SHA-256 does not match layer file.")
+                    if digest in content_hashes:
+                        errors.append(f"{prefix}: duplicate image content; independent layers must be distinct assets.")
+                    content_hashes.add(digest)
             except Exception as exc:
                 errors.append(f"{prefix}: invalid image: {exc}")
         channels = layer.get("motion_channels")
