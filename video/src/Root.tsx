@@ -1,16 +1,27 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {EngineSmokeTest} from './EngineSmokeTest';
+import {PaperBoatEpisode} from './PaperBoatEpisode';
 
-// Pilot image-sequence compositions are intentionally not registered as
-// production renders: camera drift over still artwork is not genuine animation.
+// The PaperBoat composition is an internal development preview. Its 48-second
+// vector scene and generated soundscape are not an approved release deliverable.
 export const Root: React.FC = () => (
-  <Composition
-    id="EngineSmokeTest"
-    component={EngineSmokeTest}
-    durationInFrames={90}
-    fps={30}
-    width={720}
-    height={1280}
-  />
+  <>
+    <Composition
+      id="EngineSmokeTest"
+      component={EngineSmokeTest}
+      durationInFrames={90}
+      fps={30}
+      width={720}
+      height={1280}
+    />
+    <Composition
+      id="PaperBoatDevelopmentPreview"
+      component={PaperBoatEpisode}
+      durationInFrames={48 * 30}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+  </>
 );
