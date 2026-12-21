@@ -26,8 +26,10 @@ def validate(root_source: str, episode_source: str, storyboards: dict,
         errors.append("still-image pilot previews must not be registered as production compositions")
     if "PaperBoatDevelopmentPreview" not in root_source or "component={PaperBoatEpisode}" not in root_source:
         errors.append("the separately labelled animated Paper Boat development preview must be registered")
-    if len(re.findall(r"<Composition\b", root_source)) != 2:
-        errors.append("only the smoke test and explicitly internal Paper Boat development preview may be registered")
+    if "MotionLayerRegression" not in root_source or "component={MotionLayerRegression}" not in root_source:
+        errors.append("the synthetic MotionLayerRegression composition must be registered for pixel-level motion verification")
+    if len(re.findall(r"<Composition\b", root_source)) != 3:
+        errors.append("only the smoke test, pixel-level motion regression, and explicitly internal Paper Boat development preview may be registered")
     if "staticFile(shotFiles[shotIndex])" not in episode_source or "<Img" not in episode_source:
         errors.append("PilotEpisode preview implementation changed; re-review its animation status")
     if "const shotFrames = 5 * fps" not in episode_source:
