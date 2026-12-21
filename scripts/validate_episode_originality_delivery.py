@@ -38,8 +38,12 @@ def validate(story_path: Path, report_path: Path, review_path: Path, history_roo
                 "same_channel_comparisons", "cross_channel_comparisons"):
         if report.get(key) != expected.get(key):
             errors.append(f"comparison report {key} does not match current complete episode history.")
+    if report != expected:
+        errors.append("comparison report contents do not exactly match a fresh comparison against the current complete episode history.")
     if not isinstance(report.get("comparisons"), list) or len(report["comparisons"]) != expected["history_count_compared"]:
         errors.append("comparison report does not contain every available prior episode.")
+    if report.get("automated_decision") != expected.get("automated_decision"):
+        errors.append("comparison report automated decision is stale or inconsistent.")
     if report.get("history_count_compared", 0) < 1:
         errors.append("no prior episode or pilot history was compared.")
     if story.get("episode_id") != report.get("candidate_episode_id") or story.get("channel_id") != report.get("candidate_channel_id"):
