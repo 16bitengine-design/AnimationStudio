@@ -127,6 +127,24 @@
         "result": "clear",
         "notes": "Initial cross-channel concept review by the assistant across the 25 ideas in this seed batch; this is a creative review, not an automated semantic-similarity proof."
       }
+    },
+    {
+      "id": "the-laugh-that-broke-the-silence",
+      "premise": "In a world where every sound becomes a visible object, one nervous laugh escapes during a painfully silent gathering and multiplies into uncontrollable bouncing creatures.",
+      "hook": "One awkward giggle turns the quietest room into chaos.",
+      "synopsis": "A character tries desperately not to laugh during a solemn, silent gathering. A tiny glowing bubble leaks from their mouth, hits the floor and bursts into a bouncing little creature. Every suppressed giggle creates another. The creatures ricochet off furniture, make the character's face wobble with held-in laughter and threaten to expose them. When another person finally laughs too, the creatures stop attacking and form a ridiculous little orchestra.",
+      "visual_payoff": "The room erupts into a joyful silent orchestra of bouncing sound-creatures, with the two characters laughing together.",
+      "quality": {
+        "originality": 4,
+        "clarity": 4,
+        "emotional_impact": 4,
+        "visual_potential": 5,
+        "pacing": 5,
+        "payoff": 4
+      },
+      "status": "candidate",
+      "originality_notes": "New entertainment-led candidate. Requires cross-channel semantic comparison and human entertainment review before approval.",
+      "created_at": "2026-12-21T00:00:00Z"
     }
   ],
   "published_history": [],
