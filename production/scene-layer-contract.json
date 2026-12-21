@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "contract_id": "animationstudio-independent-scene-layers",
+  "status": "architecture_contract_only_no_layer_assets_generated",
+  "budget_usd": 0,
+  "render_target": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "episode_duration_seconds": {"minimum": 45, "maximum": 60}
+  },
+  "minimum_per_shot": {
+    "independent_layers": 3,
+    "required_roles": ["background", "subject_or_prop", "environment_or_foreground"],
+    "unique_layer_files": true,
+    "transparent_alpha_for_non_background_layers": true,
+    "layer_motion_channels": ["position", "rotation", "scale", "deformation_or_rig"],
+    "at_least_one_non_camera_motion_channel": true
+  },
+  "layer_roles": {
+    "background": "Scene plate or background geometry; may move only when motivated by the shot.",
+    "subject": "Character, animal, or other principal moving subject; must have independent motion controls.",
+    "prop": "Story-critical object with independently controllable movement and contact states.",
+    "environment": "Rain, water, smoke, foliage, cloth, machinery, particles, or other moving environmental elements.",
+    "foreground": "Optional depth/occlusion layer; cannot be used as a substitute for subject animation."
+  },
+  "asset_requirements": {
+    "file_format": ["png", "webp"],
+    "non_background_alpha": "required",
+    "source_and_license_evidence": "required_per_layer",
+    "sha256": "required_per_layer",
+    "layer_bounds": "must be inside the 1080x1920 composition or explicitly marked as intentional bleed",
+    "no_flattened_scene_as_independent_layers": true,
+    "no_duplicate_full_frame_layers": true
+  },
+  "animation_requirements": {
+    "subject_motion": "Specify a visible physical action, not just a camera move.",
+    "prop_motion": "Specify motion, contact, inertia, and resulting state when relevant.",
+    "environment_motion": "Specify continuous motion where the story establishes continuous conditions such as rain.",
+    "camera_motion": "Optional support only; never satisfies the independent-motion requirement.",
+    "continuity": "Carry positions, velocities, weather, lighting, and object states across adjacent shots.",
+    "quality_gate": "Render and inspect the actual clip at normal speed and phone-size scale before approval."
+  },
+  "rights_and_budget": {
+    "commercial_use_permission": "must be explicitly verified for every layer",
+    "paid_services_or_credits": false,
+    "unapproved_assets": "block production rendering",
+    "provider_status": "no image-to-video provider currently approved"
+  },
+  "completion_rules": [
+    "A contract or manifest is not evidence that assets or animation clips exist.",
+    "A still image with pan, zoom, drift, or parallax alone is not an animated shot.",
+    "A shot is not production-ready until its layers, motion, audio, rights, and rendered output pass review.",
+    "Do not register a production composition until all referenced layers exist and pass validation."
+  ]
+}
