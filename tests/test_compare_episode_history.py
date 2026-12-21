@@ -1,6 +1,9 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.compare_episode_history import compare
+from scripts.compare_episode_history import compare, load_history
 
 
 def story(episode_id, channel, logline, beat, shot):
@@ -28,6 +31,22 @@ class EpisodeHistoryComparisonTests(unittest.TestCase):
         self.assertEqual(report["cross_channel_comparisons"], 1)
         self.assertEqual(report["comparisons"][0]["episode_id"], "old-same")
         self.assertTrue(report["comparisons"][0]["human_review_required"])
+
+    def test_history_loader_includes_all_five_pilot_concepts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "episodes"
+            production = Path(temporary) / "production"
+            root.mkdir()
+            production.mkdir()
+            pilot_data = {"pilots": [
+                {"channel": f"channel-{i}", "title": f"Pilot {i}", "story_logic": f"Story {i}",
+                 "visual_identity": f"Visual identity {i}", "shots": [["01", "0-5", f"Action {i}", f"Purpose {i}"]]}
+                for i in range(5)
+            ]}
+            (production / "inspection-pilot-storyboards.json").write_text(json.dumps(pilot_data), encoding="utf-8")
+            history = load_history(root)
+            self.assertEqual(len(history), 5)
+            self.assertTrue(all(item["episode_id"].startswith("inspection-pilot-") for item in history))
 
     def test_excludes_candidate_itself(self):
         candidate = story("same-id", "consequence-engine", "A unique story premise.", "One action changes the world.", "A new visual event unfolds.")
