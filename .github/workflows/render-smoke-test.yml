@@ -12,6 +12,7 @@ on:
       - "scripts/validate_inspection_pilot_artwork_briefs.py"
       - "scripts/validate_pilot_render_contract.py"
       - "scripts/validate_rendered_video.py"
+      - "scripts/validate_motion_layer_render.py"
       - "tests/test_pilot_render_contract.py"
       - ".github/workflows/render-smoke-test.yml"
   workflow_dispatch:
@@ -62,6 +63,9 @@ jobs:
         working-directory: video
         run: npm install --no-audit --no-fund
 
+      - name: Install pixel-inspection dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
       - name: Type-check the Remotion project
         working-directory: video
         run: npm run typecheck
@@ -73,6 +77,14 @@ jobs:
       - name: Render internal engine smoke test
         working-directory: video
         run: npm run render:smoke
+
+      - name: Render real-motion regression composition
+        working-directory: video
+        run: npx remotion render src/index.ts MotionLayerRegression out/motion-layer-regression.mp4 --codec=h264
+
+      - name: Verify independent object movement in rendered frames
+        working-directory: video
+        run: python ../scripts/validate_motion_layer_render.py out/motion-layer-regression.mp4
 
       - name: Render Paper Boat animated development preview
         working-directory: video
@@ -105,6 +117,7 @@ jobs:
           name: animationstudio-remotion-engine-smoke-test
           path: |
             video/out/engine-smoke-test.mp4
+            video/out/motion-layer-regression.mp4
             video/out/paper-boat-development-preview.mp4
           if-no-files-found: error
           retention-days: 7
