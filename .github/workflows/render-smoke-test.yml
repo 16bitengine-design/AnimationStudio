@@ -48,6 +48,9 @@ jobs:
           python scripts/validate_pilot_render_contract.py
           python -m unittest tests.test_pilot_render_contract -v
 
+      - name: Generate original Paper Boat soundscape (no external services)
+        run: python scripts/generate_paper_boat_audio.py
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -69,6 +72,10 @@ jobs:
         working-directory: video
         run: npm run render:smoke
 
+      - name: Render Paper Boat animated development preview
+        working-directory: video
+        run: npm run render:paper-boat-preview
+
       - name: Install FFmpeg verification tools
         run: |
           sudo apt-get update
@@ -82,10 +89,20 @@ jobs:
           ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/engine-smoke-test.mp4
           ffmpeg -v error -i out/engine-smoke-test.mp4 -f null -
 
+      - name: Verify Paper Boat development preview
+        working-directory: video
+        run: |
+          set -euo pipefail
+          test -s out/paper-boat-development-preview.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/paper-boat-development-preview.mp4
+          ffmpeg -v error -i out/paper-boat-development-preview.mp4 -f null -
+
       - name: Upload internal smoke-test artifact
         uses: actions/upload-artifact@v4
         with:
           name: animationstudio-remotion-engine-smoke-test
-          path: video/out/engine-smoke-test.mp4
+          path: |
+            video/out/engine-smoke-test.mp4
+            video/out/paper-boat-development-preview.mp4
           if-no-files-found: error
           retention-days: 7
