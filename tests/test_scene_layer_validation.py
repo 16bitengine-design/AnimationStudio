@@ -85,6 +85,24 @@ class SceneLayerValidationTests(unittest.TestCase):
             target.write_text(json.dumps(data), encoding="utf-8")
             self.assertTrue(any("within the five-second shot" in e for e in validate(target)))
 
+    def test_missing_keyframe_frame_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            del subject["motion_keyframes"][1]["frame"]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any(".frame is required" in e for e in validate(target)))
+
+    def test_unsupported_motion_channel_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = self._manifest(Path(tmp))
+            data = json.loads(target.read_text())
+            subject = next(x for x in data["layers"] if x["role"] == "subject")
+            subject["motion_channels"] = ["camera_zoom"]
+            target.write_text(json.dumps(data), encoding="utf-8")
+            self.assertTrue(any("only supported channels" in e for e in validate(target)))
+
     def test_template_is_never_accepted_as_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp) / "manifest.json"
