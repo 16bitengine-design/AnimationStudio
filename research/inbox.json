@@ -1,7 +1,532 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-12-22T09:49:53.927756+00:00",
   "purpose": "Research leads only; not approved topics or scripts.",
-  "sources_checked": 0,
-  "source_failures": [],
-  "leads": []
+  "sources_checked": 3,
+  "source_failures": [
+    "jpl-news: HTTP Error 403: Forbidden"
+  ],
+  "leads": [
+    {
+      "lead_id": "476de9e3726b913d",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Bison Used to Roam Eastern Europe Before They Neared Extinction. Now Researchers in Poland Want to Create a Suitable Home Where They Can Thrive",
+      "url": "https://www.smithsonianmag.com/science-nature/bison-used-roam-eastern-europe-before-neared-extinction-now-researchers-poland-create-suitable-home-where-can-thrive-180989640/",
+      "summary": "Once nearly extinct, wisent adapted to life in the Bialowieza Forest. Human intervention kept them from disappearing, and now humans are trying to return them to their true habitat",
+      "published": "Tue, 27 Oct 2026 11:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927729+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "5056e6ff630e2877",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Bats Thrive in a Messy, Noisy World. These Four Discoveries Reveal How They Can Listen and Chatter Through the Din",
+      "url": "https://www.smithsonianmag.com/science-nature/bats-thrive-in-a-messy-noisy-world-these-four-discoveries-reveal-how-they-can-listen-and-chatter-through-the-din-180989750/",
+      "summary": "From eavesdropping to echolocation tricks, science is giving us an inside look into how various bat species weaponize sound",
+      "published": "Tue, 27 Oct 2026 12:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927714+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "abf5688832327869",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "An Italian Farmer Found Some Unknown Seeds in His Attic and, With Nothing to Lose, Planted Them. The Result Was Almost Biblical",
+      "url": "https://www.smithsonianmag.com/science-nature/italian-farmer-found-unknown-seeds-attic-with-nothing-lose-planted-them-result-biblical-180989644/",
+      "summary": "When a seven-eared stem emerged from the ground, it seemed like a miracle. What Claudio Grossi had unearthed was an ancient grain that proved to be an answer to some modern problems",
+      "published": "Tue, 27 Oct 2026 14:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927701+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "e721f786712435a2",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Ben Franklin Wasn’t Serious When He Implied the Wild Turkey Would Be a ‘Respectable’ National Symbol … but He Wasn’t Wrong, Either",
+      "url": "https://www.smithsonianmag.com/science-nature/ben-franklin-wasnt-serious-when-implied-wild-turkey-respectable-national-symbol-wasnt-wrong-180989642/",
+      "summary": "The birds strutted around North America for hundreds of thousands of years before hunters decimated their population. Credit its recovery to resourcefulness, a stubborn disposition and a little help",
+      "published": "Wed, 28 Oct 2026 10:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927688+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "4ab0e472545c9b10",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The World's Newest Carnivorous Plant Is a Red Sundew That 'Death Hugs' Its Insect Prey. Its Survival Depends on a Rare and Disappearing Florida Habitat",
+      "url": "https://www.smithsonianmag.com/science-nature/the-worlds-newest-carnivorous-plant-is-a-red-sundew-that-death-hugs-its-insect-prey-its-survival-depends-on-a-rare-and-disappearing-florida-habitat-180989758/",
+      "summary": "Confined to hidden sinkhole lakes in the Panhandle, the Florida threadleaf sundew is both a discovery and a warning bell for a vanishing ecosystem that’s long been ignored",
+      "published": "Thu, 29 Oct 2026 11:30:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927672+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "747b78a933205e1a",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Bloody Palette of the Animal Kingdom Goes Far Beyond Red. These Creatures Have Blood That Runs a Chilling Blue, Bright Green or Milky White",
+      "url": "https://www.smithsonianmag.com/science-nature/the-bloody-palette-of-the-animal-kingdom-goes-far-beyond-red-these-creatures-have-blood-that-runs-a-chilling-blue-bright-green-or-milky-white-180989752/",
+      "summary": "The hemoglobin in humans’ blood is not the standard for all critters—and one group of Antarctic fish are the only vertebrates to not have red blood cells at all",
+      "published": "Fri, 30 Oct 2026 11:30:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927657+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "fa48e8db5a529637",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Four-Color Theorem Has Haunted Mathematicians for Decades. It Just Got a Rare New Proof, but Some Still Long for a Simpler Solution",
+      "url": "https://www.smithsonianmag.com/science-nature/the-four-color-theorem-has-haunted-mathematicians-for-decades-it-just-got-a-rare-new-proof-but-some-still-long-for-a-simpler-solution-180989799/",
+      "summary": "The famous problem asks whether a map can be filled in with only four colors such that the same color never borders itself. It has been solved with the help of computers, but some experts suggest an elusive, short answer is out there",
+      "published": "Wed, 04 Nov 2026 12:30:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927642+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "3b15e3971b27068d",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Hear, Hear to Long Ears: These 15 Furry Photos of Adorable Rabbits and Hares Will Have You Leaping for Leporidae",
+      "url": "https://www.smithsonianmag.com/science-nature/hear-hear-to-long-ears-these-15-furry-photos-of-adorable-rabbits-and-hares-will-have-you-leaping-for-leporidae-180989824/",
+      "summary": "The images from Smithsonian Magazine Photo Contest show the mammalian species and their twitching noses at their cutest",
+      "published": "Fri, 06 Nov 2026 12:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927627+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "5a809d52d25eb29e",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Fossil Footprints in Brazil Hint at a Cougar-Size Mammal That Walked Among Dinosaurs. It's Another Sign That Some Early Beasts Grew to Impressive Sizes After All",
+      "url": "https://www.smithsonianmag.com/science-nature/fossil-footprints-in-brazil-hint-at-a-cougar-size-mammal-that-walked-among-dinosaurs-its-another-sign-that-some-early-beasts-grew-to-impressive-sizes-after-all-180989815/",
+      "summary": "Don’t think of all Mesozoic mammals as meek and tiny—alongside the terrible lizards, some were giants in their own right",
+      "published": "Fri, 06 Nov 2026 12:30:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927614+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "17c5b969c2fe578a",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "GLP-1s Are Showing Promise Beyond Weight Loss. Could They Be 'Wonder Drugs' for Ailments Like Addiction, Dementia and Cancer?",
+      "url": "https://www.smithsonianmag.com/science-nature/glp-1s-are-showing-promise-beyond-weight-loss-could-they-be-wonder-drugs-for-ailments-like-addiction-dementia-and-cancer-180989867/",
+      "summary": "The medications seem to act on the brain’s reward circuitry and help regulate inflammation, which is why they might have so many positive effects. But research on many potential benefits is still preliminary, so clinical trials will truly put GLP-1s to the test",
+      "published": "Fri, 13 Nov 2026 15:22:31 +0000",
+      "collected_at": "2026-12-22T09:49:53.927601+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "3797313858b68c4d",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Brazil’s Beautiful Blue Bird Was the Star of the Animated Hit 'Rio.’ In Real Life, Bringing the Species Back From the Brink Put It in the Middle of a Huge Drama",
+      "url": "https://www.smithsonianmag.com/science-nature/brazil-beautiful-blue-bird-star-animated-hit-rio-real-life-bringing-species-back-from-brink-180989841/",
+      "summary": "The Spix’s macaw disappeared from South American skies more than 30 years ago. An effort to resurrect the singular species collapsed in controversy and confusion",
+      "published": "Mon, 16 Nov 2026 12:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927584+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "5f2c8bcaa6156de3",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Search for a Top Dark Matter Candidate Was Losing Hope. Then Came a Potential Signal. Will It Be Enough to Energize the Struggling Field?",
+      "url": "https://www.smithsonianmag.com/science-nature/the-search-for-a-top-dark-matter-candidate-was-losing-hope-then-came-a-potential-signal-will-it-be-enough-to-energize-the-struggling-field-180989923/",
+      "summary": "Physicists were growing weary with WIMPs, one proposed contender for the particles that make up dark matter. Despite their new cautious optimism, many challenges remain",
+      "published": "Fri, 20 Nov 2026 20:50:38 +0000",
+      "collected_at": "2026-12-22T09:49:53.927568+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "6c248b3045d5496a",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Six Biggest Takeaways From COP31, Which Ended Without an Agreement After Talks Broke Down",
+      "url": "https://www.smithsonianmag.com/science-nature/the-six-biggest-takeaways-from-cop31-which-ended-without-an-agreement-after-talks-broke-down-180989933/",
+      "summary": "Countries at this month’s United Nations Climate Change Conference could not reach consensus, after clashes over fossil fuel phase-out and climate finance derailed negotiations",
+      "published": "Tue, 24 Nov 2026 17:35:08 +0000",
+      "collected_at": "2026-12-22T09:49:53.927555+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "503bc2486a287236",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Ten Best Science Books of 2026",
+      "url": "https://www.smithsonianmag.com/science-nature/the-ten-best-science-books-of-2026-180989935/",
+      "summary": "From one woman’s quest to find 64 butterfly species to the history of radio astronomy, these new books grabbed the attention of our science team this year",
+      "published": "Mon, 30 Nov 2026 17:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927540+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "2437288140aadfcb",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Earth's Biggest Migration Happens in the Ocean's Twilight Zone. But These Vertical Movements of Plankton, Shrimp and Fish Are in Peril, With the Whole Ecosystem at Stake",
+      "url": "https://www.smithsonianmag.com/science-nature/earths-biggest-migration-happens-in-the-oceans-twilight-zone-but-these-vertical-movements-of-plankton-shrimp-and-fish-are-in-peril-with-the-whole-ecosystem-at-stake-180989983/",
+      "summary": "Every night, countless creatures travel from the deep ocean to the surface to feed. Warming waters and oxygen loss are changing where they can survive, and scientists are racing to understand their movements",
+      "published": "Thu, 10 Dec 2026 16:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927528+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "a7a6a7b7b0b358ff",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "As A.I. Races Through Famous Unsolved Math Problems, Young Researchers Worry They'll Be Sacrificed to the Spectacle",
+      "url": "https://www.smithsonianmag.com/science-nature/as-ai-races-through-famous-unsolved-math-problems-young-researchers-worry-theyll-be-sacrificed-to-the-spectacle-180990038/",
+      "summary": "Artificial intelligence has shattered business as usual in math. Early career researchers are trying to find their footing in this changing world. But will there be a place for them?",
+      "published": "Tue, 15 Dec 2026 13:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927512+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "fec5ce2f196be151",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "Join in All the Reindeer Games With These 15 Glorious Photographs of the Antlered Mammals, Just in Time for Christmas",
+      "url": "https://www.smithsonianmag.com/science-nature/join-in-all-the-reindeer-games-with-these-15-glorious-photographs-of-the-antlered-mammals-just-in-time-for-christmas-180990080/",
+      "summary": "You won’t see Cupid, Prancer, Vixen or Rudolph, but you’ll find many more of the ungulates as they wander their Arctic homelands",
+      "published": "Fri, 18 Dec 2026 13:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927497+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "8a785a8efe1be5e4",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Massive Sandworms From 'Dune' Aren't Real. But Here's How Some of Earth's Actual Animals Became Giants",
+      "url": "https://www.smithsonianmag.com/science-nature/the-massive-sandworms-from-dune-arent-real-but-heres-how-some-of-earths-actual-animals-became-giants-180990072/",
+      "summary": "The terrifying fictional worms are about 14 times longer than the biggest blue whales, the heftiest creatures ever to roam our planet. If the invertebrates were real, they’d probably collapse in on themselves",
+      "published": "Fri, 18 Dec 2026 15:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927482+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "7a61067cad1a91de",
+      "source_id": "smithsonian-science",
+      "publisher": "Smithsonian Magazine",
+      "title": "The Top Ten Dinosaur Stories of 2026",
+      "url": "https://www.smithsonianmag.com/science-nature/the-top-ten-dinosaur-stories-of-2026-180990088/",
+      "summary": "This year, fossil finds revealed a horned dinosaur, a prehistoric fruit-eater and a strange, clawed hand. Meanwhile, people rallied for museums, and a skeleton fetched a record sum at auction",
+      "published": "Mon, 21 Dec 2026 20:00:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.927443+00:00",
+      "suggested_channels": [
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "5ca1220661dbd220",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+      "summary": "Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.",
+      "published": "Mon, 21 Dec 2026 15:00:28 +0000",
+      "collected_at": "2026-12-22T09:49:53.378575+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "7c2262745b748ade",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA Odyssey’s Final Images of Mars Show Cratered Landscape",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+      "summary": "For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the spacecraft’s propellant tanks indicated it was almost out of [&#8230;]",
+      "published": "Mon, 21 Dec 2026 16:36:57 +0000",
+      "collected_at": "2026-12-22T09:49:53.378552+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "b53285d504523704",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
+      "url": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+      "summary": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship launch from Kennedy. SpaceX’s Starship will support NASA’s [&#8230;]",
+      "published": "Mon, 21 Dec 2026 19:56:24 +0000",
+      "collected_at": "2026-12-22T09:49:53.378521+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "cdd1cbbf6599377f",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "2026: The Year of Extraordinary Science – Let’s Take a Look Back",
+      "url": "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+      "summary": "2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it. Join me as we take a look back at the milestones that defined the year, revisiting the groundbreaking discoveries and extraordinary missions that expanded the boundaries of what humanity can achieve in the cosmos for the benefit of all.",
+      "published": "Mon, 21 Dec 2026 20:25:40 +0000",
+      "collected_at": "2026-12-22T09:49:53.378491+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "edd65ddd0bf9a3e5",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+      "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+      "summary": "LRO has virtually eliminated the need to fire its thrusters to perform a critical maneuver that previously accounted for most of the spacecraft’s fuel use.",
+      "published": "Mon, 21 Dec 2026 20:28:21 +0000",
+      "collected_at": "2026-12-22T09:49:53.378463+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "41d45b79701d0c53",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA Looks Ahead to Moon Base Mission Control",
+      "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+      "summary": "NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
+      "published": "Mon, 21 Dec 2026 21:05:16 +0000",
+      "collected_at": "2026-12-22T09:49:53.378441+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "defbfdf3e9d10995",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
+      "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+      "summary": "Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA photography exhibit featuring images selected by the crew and accompanied by their personal reflections. NASA astronauts Reid Wiseman, Victor Glover, and Christina Koch, along with CSA (Canadian Space Agency) astronaut [&#8230;]",
+      "published": "Mon, 21 Dec 2026 21:27:20 +0000",
+      "collected_at": "2026-12-22T09:49:53.378418+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "129a19e6d484579d",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "NASA Awards Contracts to Expand Moon Base Development",
+      "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+      "summary": "NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to the lunar South Pole region as part of the first phase of Moon Base development. The contract, including two options, is valued at approximately $160 million for integration, testing, and delivering LID-1 to the lunar surface [&#8230;]",
+      "published": "Mon, 21 Dec 2026 22:06:50 +0000",
+      "collected_at": "2026-12-22T09:49:53.378381+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "407607d1230d3d86",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+      "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+      "summary": "Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Valle Grande” feature in our continued quest for discovery in Gale crater. It is winter on Mars, so we must consider the amount of power available in our planning. Nevertheless, our team […]",
+      "published": "Mon, 21 Dec 2026 23:43:48 +0000",
+      "collected_at": "2026-12-22T09:49:53.378347+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    },
+    {
+      "lead_id": "2af52dd4683d0ad5",
+      "source_id": "nasa-news",
+      "publisher": "NASA",
+      "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "summary": "APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer. Stars Dance and [&#8230;]",
+      "published": "Tue, 22 Dec 2026 05:05:00 +0000",
+      "collected_at": "2026-12-22T09:49:53.378295+00:00",
+      "suggested_channels": [
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection",
+        "consequence-engine"
+      ],
+      "status": "unreviewed",
+      "review_note": "Research lead only. Verify the linked source and develop an original premise before creating a topic."
+    }
+  ]
 }
