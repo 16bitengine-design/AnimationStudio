@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "fhp-joy-skip",
+  "name": "Skip",
+  "channel_id": "feelings-have-physics",
+  "channel_name": "Feelings Have Physics",
+  "entity_type": "emotion-being",
+  "story_role": "joy",
+  "visual_design": "A small buoyant orb-creature with petal-like ears, elastic limbs and a bright centre that pulses gently.",
+  "behaviour_and_acting": "Bounces in irregular arcs; nearby surfaces become lighter and more springy.",
+  "visual_language": "Warm apricot, butter yellow and coral glow.",
+  "story_use_rule": "Joy is energetic but not relentlessly hyperactive.",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "allowed_audio": "Only fitting nonverbal vocalisations, music and sound effects; the character may also be silent.",
+    "communication": "Use appearance, movement, interaction, environment and consequence."
+  },
+  "production": {
+    "asset_status": "design_specification_only",
+    "model_required": "Choose 2D, 3D, procedural, environmental or hybrid representation based on the entity; do not force a humanoid rig.",
+    "model_path": "model.glb only if a 3D model is actually built and validated; otherwise record the actual asset format in this file.",
+    "reference_directory": "reference/",
+    "required_reference_views": "Create only views appropriate to the entity: front/side/back/three-quarter for volumetric forms, plus expression or state atlas and scale/material views where useful.",
+    "approval_status": "not_yet_reviewed_or_approved"
+  },
+  "provenance": {
+    "original_design": "Created for AnimationStudio; do not trace or imitate copyrighted character designs.",
+    "third_party_assets": "No third-party asset included in this specification.",
+    "licence_requirement": "Any later third-party asset must have individually verified licence and provenance; project budget is $0."
+  },
+  "folder": "assets/characters/feelings-have-physics/fhp-joy-skip/"
+}
