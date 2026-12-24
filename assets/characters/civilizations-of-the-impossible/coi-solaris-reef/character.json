@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "coi-solaris-reef",
+  "name": "Solaris Reef",
+  "entity_type": "living habitat",
+  "story_role": "Civilization-scale entity",
+  "visual_design": "Vast reef organism with branching glasslike plates and light-trapping sails.",
+  "behaviour": "Changes shape with the star cycle and shelters many smaller species.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/civilizations-of-the-impossible/coi-solaris-reef/",
+  "channel_id": "civilizations-of-the-impossible",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Appearance, movement, social behaviour, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose species-appropriate 2D, 3D, procedural or hybrid format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
