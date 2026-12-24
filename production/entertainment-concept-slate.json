@@ -5,14 +5,15 @@
   "purpose": "Replace safe, slow demonstration premises with visually comic, surprising, story-driven concepts. These are development candidates only; no entertainment review has been completed and none is production-ready.",
   "global_constraints": {
     "duration_seconds": 50,
-    "shot_count": 10,
-    "shot_duration_seconds": 5,
     "aspect_ratio": "9:16",
     "dialogue": "none",
     "captions": "none",
     "budget_usd": 0,
     "publishing": "disabled",
-    "story_rule": "Every beat must change the situation; avoid repeated reaction shots and filler."
+    "story_rule": "Every beat must change the situation; avoid repeated reaction shots and filler.",
+    "shot_structure": "Episode-specific and story-led; no fixed shot count, shot duration, beat order, or scene sequence.",
+    "note_policy": "Optional zero-or-one in-world one-way note per video; never forced; no written reply.",
+    "audio_policy": "No spoken words, dialogue, or narration; nonverbal vocalisations, music, and sound effects are permitted."
   },
   "candidates": [
     {
