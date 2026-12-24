@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "channel_id": "civilizations-of-the-impossible",
+  "channel_name": "Civilizations of the Impossible",
+  "characters": [
+    {
+      "character_id": "coi-aru-vey",
+      "name": "Aru Vey",
+      "entity_type": "alien citizen",
+      "story_role": "Cultural observer",
+      "visual_design": "Four-armed amphibious citizen with braided sensory tendrils and woven garments.",
+      "behaviour": "Uses all four hands for craft and social gestures; colour shifts convey nuance.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-aru-vey/"
+    },
+    {
+      "character_id": "coi-vellori",
+      "name": "Vellori",
+      "entity_type": "species",
+      "story_role": "Canopy-dwelling community",
+      "visual_design": "Small gliding beings with leaf-fan membranes, gripping toes and lateral eyes.",
+      "behaviour": "Travel between living towers and exchange seeds through wing displays.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-vellori/"
+    },
+    {
+      "character_id": "coi-ironchoir",
+      "name": "The Iron Choir",
+      "entity_type": "collective machine species",
+      "story_role": "Distributed intelligence",
+      "visual_design": "Small magnetic metal bodies that assemble into temporary shared forms.",
+      "behaviour": "Members click together, separate and redistribute tasks as a collective.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-ironchoir/"
+    },
+    {
+      "character_id": "coi-mycelials",
+      "name": "Mycelials",
+      "entity_type": "fungal species",
+      "story_role": "Networked civilization",
+      "visual_design": "Soft-bodied fungal beings with layered caps, walking tendrils and glowing spore chambers.",
+      "behaviour": "Share information through underground pulses and coordinated growth.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-mycelials/"
+    },
+    {
+      "character_id": "coi-solaris-reef",
+      "name": "Solaris Reef",
+      "entity_type": "living habitat",
+      "story_role": "Civilization-scale entity",
+      "visual_design": "Vast reef organism with branching glasslike plates and light-trapping sails.",
+      "behaviour": "Changes shape with the star cycle and shelters many smaller species.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-solaris-reef/"
+    },
+    {
+      "character_id": "coi-keth",
+      "name": "Keth",
+      "entity_type": "burrowing species",
+      "story_role": "Subterranean artisan",
+      "visual_design": "Broad six-limbed creature with mineral-sensitive whiskers and stone-like plates.",
+      "behaviour": "Sculpts tunnels by vibration and senses stress through its feet.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-keth/"
+    },
+    {
+      "character_id": "coi-nyx-flock",
+      "name": "Nyx Flock",
+      "entity_type": "swarm species",
+      "story_role": "Collective messenger",
+      "visual_design": "Cloud of ribbon-winged organisms, each with a distinct luminous eye spot.",
+      "behaviour": "Moves as one flowing shape but can split into meaningful subgroups.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-nyx-flock/"
+    },
+    {
+      "character_id": "coi-oracle-tide",
+      "name": "Tidekeeper",
+      "entity_type": "cephalopod-like species",
+      "story_role": "Ecological archivist",
+      "visual_design": "Six-tentacled deep-water being with translucent fins and mineral memory beads.",
+      "behaviour": "Stores histories in shifting bead patterns and navigates by pressure waves.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/civilizations-of-the-impossible/coi-oracle-tide/"
+    }
+  ]
+}
