@@ -153,10 +153,10 @@ class StoryValidationTests(unittest.TestCase):
         self.assertTrue(any("cover every shot" in e for e in validate_story(story)))
 
 
-    def test_missing_continuity_fails(self):
+    def test_empty_continuity_is_allowed_when_story_needs_no_persistent_rules(self):
         story = valid_story()
         story["continuity"] = []
-        self.assertTrue(any("Missing fields" in e and "continuity" in e for e in validate_story(story)))
+        self.assertEqual(validate_story(story), [])
 
 
     def test_missing_causal_chain_fails(self):
