@@ -97,6 +97,24 @@
     "wordless_storytelling": true,
     "automatic_publication": false,
     "visual_style_policy": "channel_specific_and_episode_adaptive",
-    "nature_and_natural_law_inspiration": "optional inspiration only; imagination and original invention are the primary creative direction"
-  }
+    "nature_and_natural_law_inspiration": "optional inspiration only; imagination and original invention are the primary creative direction",
+    "note_count": {
+      "minimum": 0,
+      "maximum": 1,
+      "required": false
+    },
+    "spoken_dialogue": false,
+    "voiceover_narration": false,
+    "nonverbal_vocalisations_allowed": true,
+    "fixed_story_or_shot_template": false,
+    "duration_seconds": {
+      "minimum": 45,
+      "maximum": 60,
+      "preferred": [
+        50,
+        55
+      ]
+    }
+  },
+  "storytelling_policy": "Original episode-specific narrative structure; optional zero-or-one in-world one-way note; no written replies; no spoken words or narration; nonverbal vocalisations allowed."
 }

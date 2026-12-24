@@ -2,43 +2,170 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AnimationStudio episode manifest",
   "type": "object",
-  "required": ["episode_id", "channel_id", "topic_id", "state", "format", "metadata", "quality_checks"],
+  "required": [
+    "episode_id",
+    "channel_id",
+    "topic_id",
+    "state",
+    "format",
+    "metadata",
+    "quality_checks"
+  ],
   "properties": {
-    "episode_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
-    "channel_id": {"enum": ["consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible", "living-blueprint", "the-unseen-connection"]},
-    "topic_id": {"type": "string", "minLength": 3},
-    "state": {"enum": ["idea", "research", "story", "storyboard", "assets", "animation", "sound", "edit", "qa", "ready", "delivered", "rejected", "blocked", "needs_repair"]},
+    "episode_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "channel_id": {
+      "enum": [
+        "consequence-engine",
+        "feelings-have-physics",
+        "civilizations-of-the-impossible",
+        "living-blueprint",
+        "the-unseen-connection"
+      ]
+    },
+    "topic_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "state": {
+      "enum": [
+        "idea",
+        "research",
+        "story",
+        "storyboard",
+        "assets",
+        "animation",
+        "sound",
+        "edit",
+        "qa",
+        "ready",
+        "delivered",
+        "rejected",
+        "blocked",
+        "needs_repair"
+      ]
+    },
     "format": {
       "type": "object",
-      "required": ["aspect_ratio", "target_duration_seconds"],
+      "required": [
+        "aspect_ratio",
+        "target_duration_seconds"
+      ],
       "properties": {
-        "aspect_ratio": {"const": "9:16"},
-        "target_duration_seconds": {"type": "integer", "minimum": 45, "maximum": 60}
+        "aspect_ratio": {
+          "const": "9:16"
+        },
+        "target_duration_seconds": {
+          "type": "integer",
+          "minimum": 45,
+          "maximum": 60
+        }
       },
       "additionalProperties": false
     },
     "metadata": {
       "type": "object",
-      "required": ["title", "description", "hashtags", "overlap_validation"],
+      "required": [
+        "title",
+        "description",
+        "hashtags",
+        "overlap_validation"
+      ],
       "properties": {
-        "title": {"type": "string", "minLength": 3},
-        "description": {"type": "string", "minLength": 10},
-        "hashtags": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Final authentic YouTube title, checked against the finished episode; maximum 100 characters."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
         "overlap_validation": {
           "type": "object",
-          "required": ["passed", "shared_meaningful_words"],
+          "required": [
+            "passed",
+            "shared_meaningful_words"
+          ],
           "properties": {
-            "passed": {"type": "boolean"},
-            "shared_meaningful_words": {"type": "array", "items": {"type": "string"}}
+            "passed": {
+              "type": "boolean"
+            },
+            "shared_meaningful_words": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           },
+          "additionalProperties": false
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "ready_to_post_comment": {
+          "type": "string",
+          "minLength": 5
+        },
+        "title_review": {
+          "type": "object",
+          "properties": {
+            "accurate_to_final_episode": {
+              "const": true
+            },
+            "distinct_from_recent_channel_titles": {
+              "const": true
+            },
+            "no_misleading_claims": {
+              "const": true
+            },
+            "review_notes": {
+              "type": "string",
+              "minLength": 10
+            }
+          },
+          "required": [
+            "accurate_to_final_episode",
+            "distinct_from_recent_channel_titles",
+            "no_misleading_claims"
+          ],
           "additionalProperties": false
         }
       },
       "additionalProperties": false
     },
-    "quality_checks": {"type": "object"},
-    "artifacts": {"type": "object"},
-    "history": {"type": "array", "items": {"type": "object"}}
+    "quality_checks": {
+      "type": "object"
+    },
+    "artifacts": {
+      "type": "object"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "note_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0
+    }
   },
   "additionalProperties": false
 }

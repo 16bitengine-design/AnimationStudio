@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "AnimationStudio wordless visual story plan",
+  "title": "AnimationStudio original wordless visual story plan with optional one-way note",
   "type": "object",
   "required": [
     "episode_id",
@@ -40,8 +40,7 @@
     },
     "beats": {
       "type": "array",
-      "minItems": 3,
-      "maxItems": 12,
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": [
@@ -69,8 +68,7 @@
     },
     "shots": {
       "type": "array",
-      "minItems": 8,
-      "maxItems": 18,
+      "minItems": 1,
       "items": {
         "type": "object",
         "required": [
@@ -85,7 +83,7 @@
         "properties": {
           "shot_id": {
             "type": "string",
-            "pattern": "^shot-[0-9]{2}$"
+            "pattern": "^shot-[0-9]{2,3}$"
           },
           "start_seconds": {
             "type": "number",
@@ -118,7 +116,7 @@
     },
     "continuity": {
       "type": "array",
-      "minItems": 2,
+      "minItems": 0,
       "items": {
         "type": "object",
         "required": [
@@ -210,6 +208,88 @@
         "type": "object",
         "minProperties": 3
       }
+    },
+    "ambient_continuity": {
+      "type": "array",
+      "description": "Optional persistent environmental processes when relevant; do not force an ambient layer into every story.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 1,
+      "description": "Optional in-world one-way written communication. Zero or one only; never forced.",
+      "items": {
+        "type": "object",
+        "required": [
+          "message",
+          "sender",
+          "recipient",
+          "narrative_purpose",
+          "recipient_response",
+          "written_reply_allowed",
+          "spoken_words_allowed"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipient": {
+            "type": "string",
+            "minLength": 1
+          },
+          "narrative_purpose": {
+            "type": "string",
+            "minLength": 12
+          },
+          "recipient_response": {
+            "type": "string",
+            "minLength": 12
+          },
+          "written_reply_allowed": {
+            "const": false
+          },
+          "spoken_words_allowed": {
+            "const": false
+          },
+          "nonverbal_vocalisations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "audio_policy": {
+      "type": "object",
+      "description": "Optional explicit audio policy; the studio-wide no-spoken-language rule applies even when omitted.",
+      "properties": {
+        "spoken_words_allowed": {
+          "const": false
+        },
+        "dialogue_allowed": {
+          "const": false
+        },
+        "voiceover_allowed": {
+          "const": false
+        },
+        "nonverbal_vocalisations_allowed": {
+          "const": true
+        },
+        "muted_story_comprehension_required": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

@@ -19,7 +19,7 @@ def validate_story(story: dict) -> list[str]:
     errors: list[str] = []
     if not isinstance(story, dict):
         return ["Story plan must be a JSON object."]
-    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible", "duration_seconds", "ambient_continuity"}
+    required = {"episode_id", "channel_id", "topic_id", "logline", "beats", "shots", "continuity", "mute_test", "causal_chains", "visual_bible", "duration_seconds"}
     missing = sorted(required - set(story))
     if missing:
         errors.append("Missing fields: " + ", ".join(missing))
@@ -64,8 +64,8 @@ def validate_story(story: dict) -> list[str]:
                 errors.append(f"Beat {i} needs an audience_understands explanation of at least 8 characters.")
 
     shots = story["shots"]
-    if not isinstance(shots, list) or not 8 <= len(shots) <= 18:
-        errors.append("shots must contain between 8 and 18 shots.")
+    if not isinstance(shots, list) or not shots:
+        errors.append("shots must be a non-empty episode-specific list; no fixed shot count is prescribed.")
     else:
         expected_start = 0.0
         for i, shot in enumerate(shots, 1):
@@ -134,17 +134,17 @@ def validate_story(story: dict) -> list[str]:
                 errors.append(f"Causal chain {i} independence_rule must clearly state what it does not cause.")
 
     continuity = story["continuity"]
-    if not isinstance(continuity, list) or len(continuity) < 2:
-        errors.append("continuity must define at least two persistent visual elements.")
+    if not isinstance(continuity, list):
+        errors.append("continuity must be an array; include only continuity rules that matter to this story.")
     else:
         for i, item in enumerate(continuity, 1):
             if not isinstance(item, dict) or not isinstance(item.get("element"), str) or len(item["element"]) < 2 or not isinstance(item.get("rule"), str) or len(item["rule"]) < 8:
                 errors.append(f"Continuity rule {i} needs an element and a rule.")
 
-    ambient = story["ambient_continuity"]
-    if not isinstance(ambient, list) or not ambient:
-        errors.append("ambient_continuity must define at least one persistent environmental element.")
-    else:
+    ambient = story.get("ambient_continuity", [])
+    if not isinstance(ambient, list):
+        errors.append("ambient_continuity must be an array when supplied.")
+    elif ambient:
         known_shots = {
             shot.get("shot_id") for shot in (shots if isinstance(shots, list) else [])
             if isinstance(shot, dict)
@@ -164,6 +164,42 @@ def validate_story(story: dict) -> list[str]:
                 value = item.get(field)
                 if not isinstance(value, str) or len(value.strip()) < 20:
                     errors.append(f"Ambient continuity {i} needs a detailed {field}.")
+
+    notes = story.get("notes", [])
+    if not isinstance(notes, list):
+        errors.append("notes must be an array when supplied; use [] or omit it for zero notes.")
+    elif len(notes) > 1:
+        errors.append("An episode may contain zero or one note only; more than one note is prohibited.")
+    else:
+        for i, note in enumerate(notes, 1):
+            if not isinstance(note, dict):
+                errors.append(f"Note {i} must be an object.")
+                continue
+            for field, minimum in (("message", 1), ("sender", 1), ("recipient", 1),
+                                   ("narrative_purpose", 12), ("recipient_response", 12)):
+                value = note.get(field)
+                if not isinstance(value, str) or len(value.strip()) < minimum:
+                    errors.append(f"Note {i} needs {field} (minimum {minimum} characters).")
+            if note.get("written_reply_allowed") is not False:
+                errors.append(f"Note {i} violates one-way communication: written_reply_allowed must be false.")
+            if note.get("spoken_words_allowed") is not False:
+                errors.append(f"Note {i} violates wordless storytelling: spoken_words_allowed must be false.")
+            vocalisations = note.get("nonverbal_vocalisations", [])
+            if not isinstance(vocalisations, list) or any(not isinstance(sound, str) or not sound.strip() for sound in vocalisations):
+                errors.append(f"Note {i} nonverbal_vocalisations must be an array of descriptive nonverbal sounds.")
+
+    audio_policy = story.get("audio_policy")
+    if audio_policy is not None:
+        if not isinstance(audio_policy, dict):
+            errors.append("audio_policy must be an object when supplied.")
+        else:
+            for field in ("spoken_words_allowed", "dialogue_allowed", "voiceover_allowed"):
+                if audio_policy.get(field) is not False:
+                    errors.append(f"audio_policy.{field} must be false.")
+            if audio_policy.get("nonverbal_vocalisations_allowed") is not True:
+                errors.append("audio_policy.nonverbal_vocalisations_allowed must be true.")
+            if audio_policy.get("muted_story_comprehension_required") is not True:
+                errors.append("audio_policy.muted_story_comprehension_required must be true.")
 
     mute = story["mute_test"]
     if not isinstance(mute, dict) or mute.get("essential_plot_is_visual") is not True or not isinstance(mute.get("test_notes"), str) or len(mute["test_notes"]) < 20:

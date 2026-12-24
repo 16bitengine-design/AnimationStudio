@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "status": "mandatory_youtube_metadata_standard",
+  "title": {
+    "max_characters": 100,
+    "minimum_quality": [
+      "accurately represents the finished episode",
+      "specific and understandable",
+      "natural creator-authentic wording",
+      "genuine curiosity without misleading claims",
+      "distinct from prior channel titles"
+    ],
+    "prohibited": [
+      "misleading clickbait",
+      "false promises",
+      "unsupported claims",
+      "keyword stuffing",
+      "generic filler",
+      "recycled title formula",
+      "unnecessary all-caps"
+    ],
+    "workflow": [
+      "create working title after premise is clear",
+      "finalise after story and visual plan are locked",
+      "verify against rendered episode before delivery"
+    ]
+  },
+  "description": {
+    "must_describe_actual_episode": true,
+    "include_context_naturally": true,
+    "no_invented_events": true,
+    "no_keyword_stuffing": true
+  },
+  "hashtags": {
+    "must_be_relevant": true,
+    "no_unrelated_trending_tags": true
+  },
+  "tags_keywords": {
+    "must_reflect_actual_content": true
+  },
+  "thumbnail": {
+    "episode_specific": true,
+    "original_artwork": true,
+    "aspect_ratio": "16:9",
+    "target_resolution": "1280x720",
+    "accurate_to_episode": true,
+    "no_generic_reuse": true,
+    "no_misleading_imagery": true
+  },
+  "pinned_comment": {
+    "episode_specific": true,
+    "encourage_genuine_engagement": true,
+    "not_reusable_boilerplate": true
+  },
+  "validation": {
+    "title_description_hashtag_overlap_minimum": 3,
+    "overlap_is_only_a_consistency_check_not_a_measure_of_title_quality": true,
+    "verify_all_metadata_against_final_render": true
+  }
+}
