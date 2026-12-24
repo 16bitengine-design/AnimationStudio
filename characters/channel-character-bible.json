@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "status": "design_defined_base_model_not_yet_built_or_validated",
+  "budget_usd": 0,
+  "channel_policy": "Characters are recurring optional story assets, not mandatory presenters. The story determines whether a character appears. Do not force a character into a shot or use a character instead of the relevant object, environment, or action.",
+  "shared_technical_base": {
+    "required_format": "glTF 2.0 binary (.glb)",
+    "base_model_path": "assets/base-humans/base-human.glb",
+    "rig_required": true,
+    "facial_expression_morph_targets_required": true,
+    "triangle_budget_max": 20000,
+    "base_model_license": "CC0 only",
+    "third_party_assets": "Use only assets individually verified as CC0. Do not include CC-BY, paid, unclear, or unverified assets.",
+    "shared_base_policy": "The common base is a technical starting point only. Each channel character must have a separately authored identity, proportions, face, hair, clothing, materials, and approved reference views."
+  },
+  "character_assets_root": "assets/characters",
+  "channels": [
+    {
+      "channel_id": "consequence-engine",
+      "character_id": "ce-eli-kade",
+      "working_name": "Eli Kade",
+      "role": "A grounded participant in realistic cause-and-effect stories.",
+      "identity": "Adult man with a lean, practical build, close-cropped textured hair, a distinct brow and jaw silhouette, and restrained, readable facial acting.",
+      "costume": "Contemporary, practical clothing in muted charcoal, slate, and warm earth tones; no logos or text.",
+      "acting": "Small, truthful expressions and physical reactions: hesitation, resolve, alarm, regret, relief. Avoid exaggerated presenter gestures.",
+      "visual_rule": "The action and consequential object remain the visual focus. Eli appears only when a human decision or reaction materially advances the story.",
+      "asset_path": "assets/characters/consequence-engine/ce-eli-kade/",
+      "required_views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back",
+        "neutral-expression",
+        "expression-atlas"
+      ]
+    },
+    {
+      "channel_id": "feelings-have-physics",
+      "character_id": "fhp-mira-sol",
+      "working_name": "Mira Sol",
+      "role": "An expressive person whose emotional state can visibly reshape the surrounding world.",
+      "identity": "Adult woman with a distinctive rounded-curled silhouette, expressive eyes, and soft but recognisable facial geometry.",
+      "costume": "A stable sculptural layered outfit with a simple silhouette and restrained base colours; surrounding light, materials, and environment may transform with the emotion.",
+      "acting": "Emotion is communicated through face, posture, hands, and physical interaction. Do not rely on written emotion labels.",
+      "visual_rule": "The emotion-driven transformation of the environment is primary. Mira is not required in every episode or every emotional transformation.",
+      "asset_path": "assets/characters/feelings-have-physics/fhp-mira-sol/",
+      "required_views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back",
+        "neutral-expression",
+        "expression-atlas"
+      ]
+    },
+    {
+      "channel_id": "civilizations-of-the-impossible",
+      "character_id": "coi-aru-vey",
+      "working_name": "Aru Vey",
+      "role": "A resident, maker, or witness who makes an invented society feel lived-in.",
+      "identity": "Adult human-like citizen with a distinctive braided hair silhouette, strong profile, and individual facial features; not a generic fantasy king or warrior.",
+      "costume": "Original modular garments and locally made accessories derived from the episode world's materials, climate, technology, and social customs.",
+      "acting": "Behaviour should reveal social norms, adaptation, relationships, and everyday life without exposition or dialogue.",
+      "visual_rule": "World-building, architecture, ecology, and collective life remain primary. Aru is one possible viewpoint, not the compulsory centre of every story.",
+      "asset_path": "assets/characters/civilizations-of-the-impossible/coi-aru-vey/",
+      "required_views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back",
+        "neutral-expression",
+        "expression-atlas"
+      ]
+    },
+    {
+      "channel_id": "living-blueprint",
+      "character_id": "lb-tavi-renn",
+      "working_name": "Tavi Renn",
+      "role": "A practical engineer, builder, or craftsperson in stories about structures and mechanisms.",
+      "identity": "Adult woman with a compact athletic build, short textured hair, focused eyes, and a recognisable silhouette.",
+      "costume": "Functional workwear, protective gloves, durable boots, and a compact tool belt; garments must remain physically plausible and logo-free.",
+      "acting": "Precise, purposeful movements. Show inspection, measurement, assembly, testing, and reaction through visible action.",
+      "visual_rule": "The mechanism, materials, joints, and transformation are primary. Tavi appears only when a human action improves understanding or emotion.",
+      "asset_path": "assets/characters/living-blueprint/lb-tavi-renn/",
+      "required_views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back",
+        "neutral-expression",
+        "expression-atlas"
+      ]
+    },
+    {
+      "channel_id": "the-unseen-connection",
+      "character_id": "tuc-noor-vale",
+      "working_name": "Noor Vale",
+      "role": "An observant participant who notices patterns or uncovers hidden relationships.",
+      "identity": "Adult man with a narrow, thoughtful face, textured medium-length hair, and a distinctive calm gaze.",
+      "costume": "Understated contemporary layers in deep blue, graphite, and muted teal; one small recurring personal object may be used only if story-relevant.",
+      "acting": "Subtle eye movements, pauses, posture shifts, and restrained surprise; avoid a stock detective caricature.",
+      "visual_rule": "Clues, objects, parallel events, and the hidden relationship are primary. Noor is not a narrator and must not explain the reveal.",
+      "asset_path": "assets/characters/the-unseen-connection/tuc-noor-vale/",
+      "required_views": [
+        "front",
+        "three-quarter",
+        "side",
+        "back",
+        "neutral-expression",
+        "expression-atlas"
+      ]
+    }
+  ],
+  "approval_gate": {
+    "first_output": "Still images only: front/side/back turnaround, three-quarter view, neutral pose, and a small expression atlas.",
+    "video_generation_allowed_before_approval": false,
+    "production_use_allowed_before_approval": false,
+    "required_checks": [
+      "identity consistency",
+      "anatomy",
+      "rig and skin weights",
+      "facial expression controls",
+      "triangle count",
+      "materials and textures",
+      "license provenance",
+      "channel identity",
+      "visual clarity at phone size"
+    ]
+  }
+}
