@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "tuc-echo",
+  "name": "Echo",
+  "entity_type": "memory entity",
+  "story_role": "Repetition and influence",
+  "visual_design": "Translucent folded ribbon that repeats a movement after the original action.",
+  "behaviour": "Replays fragments and reveals patterns across separate events.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/the-unseen-connection/tuc-echo/",
+  "channel_id": "the-unseen-connection",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Visual pattern, movement, relationships, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose an appropriate 2D, 3D, procedural or environmental format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
