@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "channel_id": "feelings-have-physics",
+  "channel_name": "Feelings Have Physics",
+  "characters": [
+    {
+      "character_id": "fhp-mira-sol",
+      "name": "Mira Sol",
+      "entity_type": "human",
+      "story_role": "Emotional experiencer",
+      "visual_design": "Adult woman with rounded-curled silhouette, expressive eyes and stable layered outfit.",
+      "behaviour": "Emotion shown through posture, breath, hands and changes in surroundings.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-mira-sol/"
+    },
+    {
+      "character_id": "fhp-joy-skip",
+      "name": "Skip",
+      "entity_type": "emotion-being",
+      "story_role": "Joy",
+      "visual_design": "Buoyant orb-creature with petal-like ears, elastic limbs and pulsing centre.",
+      "behaviour": "Bounces in irregular arcs; nearby surfaces become springy and bright.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-joy-skip/"
+    },
+    {
+      "character_id": "fhp-sorrow-drift",
+      "name": "Drift",
+      "entity_type": "emotion-being",
+      "story_role": "Sadness",
+      "visual_design": "Floating soft-bodied droplet with long translucent fins.",
+      "behaviour": "Moves slowly; gathers condensation and softens nearby colours.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-sorrow-drift/"
+    },
+    {
+      "character_id": "fhp-fear-fold",
+      "name": "Fold",
+      "entity_type": "emotion-being",
+      "story_role": "Fear",
+      "visual_design": "Compact shadow creature with layered folding surfaces and reflective eyes.",
+      "behaviour": "Contracts when approached, expands into an oversized silhouette as uncertainty grows.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-fear-fold/"
+    },
+    {
+      "character_id": "fhp-anger-cinder",
+      "name": "Cinder",
+      "entity_type": "emotion-being",
+      "story_role": "Anger",
+      "visual_design": "Ceramic-and-ember creature with glowing seams and blunt brows.",
+      "behaviour": "Heat ripples build around it; it stiffens before flaring and cools when acknowledged.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-anger-cinder/"
+    },
+    {
+      "character_id": "fhp-hope-lumen",
+      "name": "Lumen",
+      "entity_type": "emotion-being",
+      "story_role": "Hope",
+      "visual_design": "Floating seed-lantern with leaf-like fins and a living filament.",
+      "behaviour": "Brightens when someone takes a constructive step.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-hope-lumen/"
+    },
+    {
+      "character_id": "fhp-jealousy-mimic",
+      "name": "Mimic",
+      "entity_type": "emotion-being",
+      "story_role": "Jealousy",
+      "visual_design": "Fluid glass creature with shifting facets that copy nearby silhouettes imperfectly.",
+      "behaviour": "Loses its own outline while imitating what others have.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-jealousy-mimic/"
+    },
+    {
+      "character_id": "fhp-loneliness-hush",
+      "name": "Hush",
+      "entity_type": "emotion-being",
+      "story_role": "Loneliness",
+      "visual_design": "Hollow bell-shaped creature with a soft interior glow.",
+      "behaviour": "Creates gentle distance; opens its shell when genuine connection occurs.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/feelings-have-physics/fhp-loneliness-hush/"
+    }
+  ]
+}
