@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "lb-clay",
+  "name": "Morrow Clay",
+  "entity_type": "material-being",
+  "story_role": "Material transformation",
+  "visual_design": "Soft clay mass with subtle thumbprint eyes and tool-marked surface.",
+  "behaviour": "Compresses, stretches, cracks and reforms according to force and moisture.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/living-blueprint/lb-clay/",
+  "channel_id": "living-blueprint",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Physical action, movement, mechanical response, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose an appropriate 2D, 3D, CAD-like or procedural format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
