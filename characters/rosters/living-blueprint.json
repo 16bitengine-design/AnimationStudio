@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "channel_id": "living-blueprint",
+  "channel_name": "Living Blueprint",
+  "characters": [
+    {
+      "character_id": "lb-tavi-renn",
+      "name": "Tavi Renn",
+      "entity_type": "human",
+      "story_role": "Builder and problem-solver",
+      "visual_design": "Athletic adult woman with short textured hair, practical workwear and tool belt.",
+      "behaviour": "Tests, measures, adjusts and observes before acting.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-tavi-renn/"
+    },
+    {
+      "character_id": "lb-rivet",
+      "name": "Rivet",
+      "entity_type": "robot",
+      "story_role": "Workshop assistant",
+      "visual_design": "Compact four-wheeled robot with camera eye and two fold-out tool arms.",
+      "behaviour": "Sorts parts, projects alignment guides and pauses when a measurement is uncertain.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-rivet/"
+    },
+    {
+      "character_id": "lb-gearling",
+      "name": "Gearling",
+      "entity_type": "mechanical object",
+      "story_role": "Mechanism protagonist",
+      "visual_design": "Palm-sized exposed gear assembly with three mismatched brass wheels.",
+      "behaviour": "Transfers motion through visible teeth; jams when alignment is wrong.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-gearling/"
+    },
+    {
+      "character_id": "lb-arch",
+      "name": "Archie",
+      "entity_type": "living structure",
+      "story_role": "Structural system",
+      "visual_design": "Animated bridge segment with stone ribs, steel tendons and visible keystone.",
+      "behaviour": "Flexes under load and redistributes force when supports are correctly placed.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-arch/"
+    },
+    {
+      "character_id": "lb-measure",
+      "name": "Measure",
+      "entity_type": "tool",
+      "story_role": "Precision guide",
+      "visual_design": "Folding measuring tape with red end hook and worn casing.",
+      "behaviour": "Extends accurately to compare distances and retracts when released.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-measure/"
+    },
+    {
+      "character_id": "lb-flux",
+      "name": "Flux",
+      "entity_type": "energy entity",
+      "story_role": "Power system",
+      "visual_design": "Contained ribbon of blue-white electrical light moving through transparent conduit.",
+      "behaviour": "Follows a complete circuit, dims at resistance and stops at an open connection.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-flux/"
+    },
+    {
+      "character_id": "lb-clay",
+      "name": "Morrow Clay",
+      "entity_type": "material-being",
+      "story_role": "Material transformation",
+      "visual_design": "Soft clay mass with subtle thumbprint eyes and tool-marked surface.",
+      "behaviour": "Compresses, stretches, cracks and reforms according to force and moisture.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-clay/"
+    },
+    {
+      "character_id": "lb-sprocket",
+      "name": "Sprocket",
+      "entity_type": "vehicle-machine",
+      "story_role": "Mobile builder",
+      "visual_design": "Small tracked construction crawler with folding arm and stabiliser feet.",
+      "behaviour": "Anchors before lifting and adjusts stance to uneven ground.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/living-blueprint/lb-sprocket/"
+    }
+  ]
+}
