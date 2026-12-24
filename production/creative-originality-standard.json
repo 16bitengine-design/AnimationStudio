@@ -4,7 +4,7 @@
   "applies_to": "all_five_channels_and_every_episode",
   "principle": "Originality and viewer experience outrank repeatable templates, automation convenience, and output volume.",
   "prohibited": {
-    "templated_content": "Do not use a fixed episode script, beat sheet, hook pattern, shot sequence, ending pattern, or emotional arc as a default formula.",
+    "templated_content": "Do not use a fixed episode script, beat sheet, hook pattern, beat count, shot count, shot sequence, scene order, ending pattern, or emotional arc as a default formula.",
     "inauthentic_content": "Reject forced emotion, implausible reactions, arbitrary stakes, manipulative bait, and actions that do not make sense within the story world.",
     "reused_content": "Do not reuse scripts, storyboards, scene compositions, distinctive visual sequences, dialogue, sound design, thumbnails, central twists, or generated assets across episodes unless a clearly documented recurring element is intentionally part of a channel identity.",
     "superficial_variation": "Changing names, colours, locations, props, or character designs does not make a recycled concept original.",
@@ -29,7 +29,7 @@
     "Ensure the story remains understandable without dialogue or narration when that is the channel format."
   ],
   "diversity_requirements": {
-    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, and visual language to fit the individual idea. No mandatory repeated sequence. Every episode must be distinct from every earlier video, including earlier videos on its own channel. Story beat count, labels, and order must be designed for the episode; the story validator must not impose one universal sequence.",
+    "episode_level": "Choose narrative form, point of view, opening device, escalation pattern, turning point, resolution, shot count, beat count and visual language to fit the individual idea. No mandatory repeated sequence or fixed count. Validation checks coherence and timing without prescribing a universal formula.",
     "channel_level": "Preserve each channel's identity while allowing a broad range of stories, emotional registers, settings, scales, and storytelling approaches.",
     "cross_channel": "The five channels must differ in creative premise and expression, not merely surface styling.",
     "recent_history": "Review the complete available video history for video-to-video similarity, with additional focused checks on recent episodes for repeated hooks, beats, shot patterns, visual motifs, and endings; deliberately seek alternatives."
@@ -59,7 +59,15 @@
     "reject_or_rewrite_weak_ideas": true,
     "preserve_distinct_channel_identity": true,
     "do_not_claim_originality_from_automated_checks_alone": true,
-    "no_fixed_story_beat_sequence": true
+    "no_fixed_story_beat_sequence": true,
+    "optional_note_count": {
+      "minimum": 0,
+      "maximum": 1,
+      "forced": false
+    },
+    "no_spoken_dialogue": true,
+    "nonverbal_vocalisations_allowed": true,
+    "no_fixed_shot_or_beat_count": true
   },
   "episode_review_record": {
     "required_fields": [
@@ -89,10 +97,11 @@
       "opening device, suspense method, reveal, resolution, and ending",
       "shot composition, visual motifs, movement language, transitions, and pacing",
       "sound design, music approach, and distinctive audio moments",
-      "script wording, dialogue if any, and thumbnail concept"
+      "visual-script wording (spoken dialogue is prohibited), optional note use, and thumbnail concept"
     ],
     "decision_rule": "If a pair has materially similar premise or distinctive execution, reject or redesign the new episode at the concept level; cosmetic edits are insufficient.",
     "history_requirement": "Maintain a searchable episode-history record across all five channels and use it for every new episode. Do not limit comparisons to a recent rolling window; the rolling window is an additional repetition check.",
     "record_requirement": "Record the closest same-channel prior videos separately from closest cross-channel videos, explain substantive differences, and identify any recurring elements intentionally retained."
-  }
+  },
+  "optional_note_policy": "Each episode may contain zero or one in-world written note only. A note is optional and must never be forced. If used, it is one-way communication; the recipient must not reply with another note, letter, document or written message. The recipient reacts through nonverbal visual performance. No spoken words or narration are allowed; appropriate nonverbal vocalisations are permitted."
 }
