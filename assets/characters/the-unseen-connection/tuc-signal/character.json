@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "tuc-signal",
+  "name": "Signal",
+  "entity_type": "information entity",
+  "story_role": "Transmission",
+  "visual_design": "Travelling pulse made of three luminous particles and a faint wave envelope.",
+  "behaviour": "Moves through media, weakens with interference and changes form at receivers.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/the-unseen-connection/tuc-signal/",
+  "channel_id": "the-unseen-connection",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Visual pattern, movement, relationships, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose an appropriate 2D, 3D, procedural or environmental format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
