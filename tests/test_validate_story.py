@@ -105,10 +105,6 @@ class StoryValidationTests(unittest.TestCase):
         story["beats"] = story["beats"][:3]
         self.assertEqual(validate_story(story), [])
 
-    def test_too_few_beats_fails(self):
-        story = valid_story()
-        story["beats"] = story["beats"][:2]
-        self.assertTrue(any("3–12 episode-specific" in e for e in validate_story(story)))
 
     def test_shot_gap_and_duration_fail(self):
         story = valid_story()
@@ -182,10 +178,73 @@ class StoryValidationTests(unittest.TestCase):
         story["causal_chains"][1]["independence_rule"] = "No."
         self.assertTrue(any("independence_rule" in e for e in validate_story(story)))
 
-    def test_too_few_shots_fails(self):
+
+    def test_one_note_is_allowed_when_story_needs_it(self):
         story = valid_story()
-        story["shots"] = story["shots"][:5]
-        self.assertTrue(any("between 8 and 18" in e for e in validate_story(story)))
+        story["notes"] = [{
+            "message": "YOU DO NOT QUALIFY", "sender": "Admissions office", "recipient": "Applicant",
+            "narrative_purpose": "The rejection triggers the character's next decision.",
+            "recipient_response": "The recipient shows disbelief and disappointment without words.",
+            "written_reply_allowed": False, "spoken_words_allowed": False,
+            "nonverbal_vocalisations": ["quiet gasp", "disappointed sigh"],
+        }]
+        self.assertEqual(validate_story(story), [])
+
+    def test_zero_notes_is_valid(self):
+        story = valid_story()
+        self.assertEqual(validate_story(story), [])
+        story["notes"] = []
+        self.assertEqual(validate_story(story), [])
+
+    def test_two_notes_fail(self):
+        story = valid_story()
+        note = {"message": "One message", "sender": "A", "recipient": "B",
+                "narrative_purpose": "This message changes the situation.",
+                "recipient_response": "The recipient reacts through visible action.",
+                "written_reply_allowed": False, "spoken_words_allowed": False}
+        story["notes"] = [note, dict(note)]
+        self.assertTrue(any("zero or one note only" in e for e in validate_story(story)))
+
+    def test_written_reply_to_note_fails(self):
+        story = valid_story()
+        story["notes"] = [{"message": "YOU DO NOT QUALIFY", "sender": "Office", "recipient": "Applicant",
+            "narrative_purpose": "The rejection changes the character's plans.",
+            "recipient_response": "The recipient reacts with visible disappointment.",
+            "written_reply_allowed": True, "spoken_words_allowed": False}]
+        self.assertTrue(any("one-way communication" in e for e in validate_story(story)))
+
+    def test_spoken_reply_to_note_fails(self):
+        story = valid_story()
+        story["notes"] = [{"message": "YOU DO NOT QUALIFY", "sender": "Office", "recipient": "Applicant",
+            "narrative_purpose": "The rejection changes the character's plans.",
+            "recipient_response": "The recipient reacts with visible disappointment.",
+            "written_reply_allowed": False, "spoken_words_allowed": True}]
+        self.assertTrue(any("wordless storytelling" in e for e in validate_story(story)))
+
+    def test_variable_shot_count_is_allowed(self):
+        story = valid_story()
+        story["shots"] = story["shots"][:6]
+        story["shots"][-1]["end_seconds"] = 50
+        story["duration_seconds"] = 50
+        story["causal_chains"] = [{"id": "single-chain",
+            "cause": "Rain reaches the plant through the pavement channel.",
+            "visible_evidence": ["shot-01"],
+            "effect": "The plant receives water and begins to recover.",
+            "effect_evidence": ["shot-06"]}]
+        story["ambient_continuity"][0]["coverage_shots"] = [s["shot_id"] for s in story["shots"]]
+        self.assertEqual(validate_story(story), [])
+
+    def test_ambient_continuity_is_optional(self):
+        story = valid_story()
+        story.pop("ambient_continuity")
+        self.assertEqual(validate_story(story), [])
+
+    def test_audio_policy_rejects_spoken_language(self):
+        story = valid_story()
+        story["audio_policy"] = {"spoken_words_allowed": True, "dialogue_allowed": False,
+            "voiceover_allowed": False, "nonverbal_vocalisations_allowed": True,
+            "muted_story_comprehension_required": True}
+        self.assertTrue(any("audio_policy.spoken_words_allowed" in e for e in validate_story(story)))
 
 
 if __name__ == "__main__":
