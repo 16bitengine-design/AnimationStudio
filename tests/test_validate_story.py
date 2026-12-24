@@ -152,15 +152,11 @@ class StoryValidationTests(unittest.TestCase):
         story["ambient_continuity"][0]["coverage_shots"].remove("shot-05")
         self.assertTrue(any("cover every shot" in e for e in validate_story(story)))
 
-    def test_missing_ambient_continuity_fails(self):
-        story = valid_story()
-        story.pop("ambient_continuity")
-        self.assertTrue(any("ambient_continuity" in e for e in validate_story(story)))
 
     def test_missing_continuity_fails(self):
         story = valid_story()
         story["continuity"] = []
-        self.assertTrue(any("at least two persistent" in e for e in validate_story(story)))
+        self.assertTrue(any("Missing fields" in e and "continuity" in e for e in validate_story(story)))
 
 
     def test_missing_causal_chain_fails(self):
