@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "channel_id": "consequence-engine",
+  "channel_name": "Consequence Engine",
+  "characters": [
+    {
+      "character_id": "ce-eli-kade",
+      "name": "Eli Kade",
+      "entity_type": "human",
+      "story_role": "Grounded decision-maker",
+      "visual_design": "Lean adult man; close-cropped textured hair; charcoal overshirt and slate trousers.",
+      "behaviour": "Hesitation and resolve shown through restrained posture and hand movement.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-eli-kade/"
+    },
+    {
+      "character_id": "ce-morrow-clock",
+      "name": "Morrow",
+      "entity_type": "object",
+      "story_role": "Consequence witness",
+      "visual_design": "Heavy brass pocket watch, cracked ivory face, missing numeral and visible pendulum.",
+      "behaviour": "Ticks unevenly near deadlines; stops when a choice becomes irreversible.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-morrow-clock/"
+    },
+    {
+      "character_id": "ce-debt-moth",
+      "name": "The Debt Moth",
+      "entity_type": "creature",
+      "story_role": "Accumulating cost",
+      "visual_design": "Palm-sized moth with paper-like wings, coin-shaped scales and oversized shadow.",
+      "behaviour": "Lands on objects bought on credit; wings grow heavier as obligations accumulate.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-debt-moth/"
+    },
+    {
+      "character_id": "ce-shortcut-hound",
+      "name": "Shortcut",
+      "entity_type": "animal-like entity",
+      "story_role": "Temptation",
+      "visual_design": "Sleek fox-hound with polished black fur, amber eyes and ribbon-like tail.",
+      "behaviour": "Moves elegantly toward easy routes that conceal danger.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-shortcut-hound/"
+    },
+    {
+      "character_id": "ce-ripple",
+      "name": "Ripple",
+      "entity_type": "force/entity",
+      "story_role": "Consequence propagator",
+      "visual_design": "Translucent droplet surrounded by expanding concentric rings.",
+      "behaviour": "Every touch triggers a chain reaction that grows beyond its origin.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-ripple/"
+    },
+    {
+      "character_id": "ce-broken-bridge",
+      "name": "The Broken Bridge",
+      "entity_type": "structure",
+      "story_role": "Consequence made physical",
+      "visual_design": "Weathered timber footbridge with one weakened support and red repair plate.",
+      "behaviour": "Groans and flexes when neglected; stabilises through repair.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-broken-bridge/"
+    },
+    {
+      "character_id": "ce-second-chance-seed",
+      "name": "Second Chance",
+      "entity_type": "plant",
+      "story_role": "Renewal opportunity",
+      "visual_design": "Translucent seed shell with warm inner light and curling roots.",
+      "behaviour": "Stays dormant until cared for, then grows toward available light.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-second-chance-seed/"
+    },
+    {
+      "character_id": "ce-mirror-of-intent",
+      "name": "The Mirror",
+      "entity_type": "object",
+      "story_role": "Revealer of motives",
+      "visual_design": "Oval smoked-silver mirror in a dark walnut frame.",
+      "behaviour": "Reflection reveals the likely consequence of intention, not a literal future.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/consequence-engine/ce-mirror-of-intent/"
+    }
+  ]
+}
