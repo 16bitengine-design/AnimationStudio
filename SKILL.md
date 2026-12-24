@@ -650,3 +650,118 @@ Do not revert to the Paper Boat as the publishing target. It remains a technical
 ### Reporting rule
 
 For every stage, report one of: planned, implemented, tested, production-approved, blocked, or not started. Include the evidence (commit, workflow run, artifact, review record) where available. Never equate CI success, prompt completion, generated files, or synthetic regressions with a finished episode. At present, no approved finished episode and no daily delivery ZIP exist.
+
+---
+
+## Authoritative creative workflow update — 2026-12-24
+
+This section is the current controlling production instruction. Where an earlier section, pilot, fixture, or validator conflicts with this section, this section takes precedence. Update affected code, schemas, examples, and tests rather than leaving contradictory rules in place.
+
+### A. Originality: no templated episodes
+
+Every episode must be independently conceived. Do not impose a standard hook, beat sheet, number of beats, shot count, scene order, emotional arc, reveal mechanism, transition sequence, note placement, or ending. There is no universal episode template.
+
+Develop the story first, then choose its structure, visual grammar, pacing, shot count, scene duration, camera language, and sound design because those choices suit that story. Reusable production components are allowed; reusable story formulas are not. A channel's recognisable identity is not permission to repeat its last episode's premise or execution.
+
+Do not pad a story to reach a shot quota, force a character into a scene, insert an artificial conflict, add a twist because previous videos had one, or make every story follow the same escalation pattern. Use as many shots and story beats as the individual episode genuinely needs while meeting the strict 45–60-second total duration. The timeline must cover the full duration with no unintended gaps or overlaps.
+
+Originality review must compare each candidate against the complete available episode history across all five channels. Compare premise, causal mechanism, motivations, sequence of events, emotional journey, visual metaphor, shot grammar, pacing, reveal and ending. Cosmetic changes do not make a repeated story original. Automated similarity is evidence for review, not proof of originality.
+
+### B. Topic ideation and selection
+
+When the skill is invoked in a model-enabled creative session, it must independently initiate ideation; the user does not need to provide a topic. It must inspect all five channel profiles, topic libraries, reserved topics, rejected ideas, episode manifests, and prior story history before generating candidates.
+
+Generate multiple genuinely different candidate ideas for each channel. Draw from varied human experiences, science, history, psychology, engineering, architecture, nature, systems, mysteries, speculative worlds, and original fictional situations. Research factual premises with reputable sources and preserve URLs, access dates, and uncertainty notes. Clearly distinguish established fact from fictional invention.
+
+Each candidate must record a stable ID, channel, concise premise, central curiosity, visual storytelling opportunity, likely audience experience, originality rationale, factual/research status, feasibility, quality scores and scoring rationale. Evaluate originality, clarity, visual potential, emotional or intellectual engagement, channel fit, feasibility and payoff. Reject ideas that are derivative, visually weak, incoherent, misleading, or too similar to prior work. Never lower the bar to fill a reserve or schedule.
+
+Selection should choose the strongest eligible candidate, not simply the first candidate or highest numerical score. Check the complete cross-channel history before reserving it. Record why it was selected and retain rejected candidates with reasons so they are not silently regenerated.
+
+**Execution boundary:** a Claude/Monkey/model-enabled skill invocation can perform creative ideation using its available model capability. GitHub Actions by itself does not supply a generative model. Do not claim unattended scheduled AI ideation or replenishment is operational unless a permitted, genuinely $0 model endpoint or other model runner has been integrated and verified. A topic selector that chooses from existing JSON records is not an ideation engine.
+
+### C. Story development and visual script
+
+Turn the selected topic into an original story, not a topic explanation. Decide what happens, who or what matters, what changes, why events follow one another, and what viewers should feel or discover. The story's narrative form must arise from its premise; no prescribed beat names or order are allowed.
+
+Write a visual animation script because the channel format is wordless. It is not a spoken-word script. It must describe the visible actions and the sounds that accompany them. No narration or dialogue may be written.
+
+Every shot should contain enough production information to be actionable: visual action, subjects and props, setting, character expression and body performance where relevant, camera framing/movement/focus/speed/purpose, transition, sound cues, environmental motion, timing, and continuity dependencies. Include only what the shot actually requires.
+
+The final timeline must be 45–60 seconds inclusive, with 50–55 seconds preferred when natural. Shot count and individual shot length are story-led, not fixed. A validator may check timing, continuity and required information, but must not force one universal number of shots or story beats.
+
+### D. Authentic YouTube title
+
+Develop a working title after the story premise is clear, then finalise the title after the story and visual plan are locked. Generate several distinct candidates internally and choose the strongest truthful title.
+
+The title must accurately describe the actual episode, communicate a specific subject or curiosity, sound natural, be easy to understand, and give a genuine reason to watch. It must not promise an event, reveal, result, fact, or emotion that the finished video does not deliver. Avoid generic filler, keyword stuffing, fake urgency, misleading clickbait, repetitive title formulas, and unnecessary all-caps. Keep within YouTube's 100-character title limit. The title must be specific to the episode and must not be copied from another creator or recycled from the channel's history.
+
+The final title, description, thumbnail, and hashtags must agree with the rendered episode. The title is not a substitute for a good story.
+
+### E. Optional one-way note policy
+
+A note is an in-world written communication, such as a physical note, letter, notice, decree, warning, invitation, rejection, or other message that a character receives or discovers. It is not a caption, explanatory overlay, subtitle, narration substitute, or decorative text for the audience.
+
+Each video may contain **zero or one note only**. Zero notes is fully valid and must remain the default whenever a note adds no genuine story value. One note is allowed only when the particular story naturally benefits from it. Never force a note into a story, and never include more than one note in an episode.
+
+If a note is used, it is one-way communication: a sender issues or leaves it and a recipient receives or discovers it. The recipient must not reply with another note, letter, written message, document, or other written response. The note may trigger a decision, discovery, consequence, or emotional reaction, but it must not become a written conversation. The recipient's response is shown through facial expression, eye movement, posture, gesture, movement, and subsequent physical action.
+
+The note's message should be legible when the story depends on the audience reading it. Keep it concise and plausible within the story world. Do not turn the note into an explanatory caption telling viewers what an already-visible action means.
+
+### F. Wordless audio policy
+
+No spoken words, dialogue, conversations, voice-over narration, verbal introductions/conclusions, or reading a note aloud. This prohibition applies to every character and every channel.
+
+Natural nonverbal vocalisations are allowed when appropriate: gasps, sighs, laughter, sobbing, crying, screams, groans, hums, breath catches, and expressive breathing. These sounds must not contain intelligible words or become disguised dialogue. Music, ambience, environmental sounds, object sounds, and designed sound effects are allowed.
+
+The story must remain understandable with audio muted. Audio enhances emotion, rhythm, physicality, and atmosphere; it must not carry essential plot information that the visuals fail to communicate.
+
+### G. Production workflow and decision gates
+
+The end-to-end process is:
+
+1. **Trigger:** start through a model-enabled skill invocation or a verified automation trigger. Do not imply GitHub Actions can generate ideas without a model integration.
+2. **Context/history:** load channel profiles, libraries, episode archive, exclusions, reserves, prior decisions and current production state.
+3. **Ideation:** generate multiple original candidates for the five independent channels.
+4. **Evaluation:** score candidates, research factual claims, compare full history and reject weak or derivative ideas.
+5. **Selection/reservation:** reserve the strongest eligible topic idempotently and record rationale.
+6. **Story development:** write the original premise, story and visual script; decide naturally whether zero or one note is appropriate.
+7. **Working title:** draft truthful YouTube title candidates.
+8. **Storyboard:** derive an episode-specific shot list with timing, action, camera, continuity, environmental movement and audio cues. No fixed shot count or sequence.
+9. **Asset planning and image generation:** identify only required assets; create detailed channel-specific prompts; invoke an actual approved image-generation capability; save and inspect generated images. A prompt file is not a generated image. Do not claim image generation is integrated unless the actual provider/tool call and output are verified.
+10. **Animation:** animate subjects, objects and environments, not just camera movement. Preserve identity, geometry, contact, physics and continuity.
+11. **Sound and edit:** add original/licensed music, synchronised effects, ambience and permitted nonverbal vocalisations; assemble the story.
+12. **Final title and metadata:** finalise authentic YouTube title, accurate description, relevant hashtags/tags and an episode-specific ready-to-post comment.
+13. **Thumbnail:** create original episode-specific artwork with an accurate focal idea; do not reuse a generic template.
+14. **Render:** render a real playable 9:16 episode of 45–60 seconds.
+15. **Quality assurance:** conduct separate story/creative, visual, audio, rights and technical checks, including muted-viewing and note/dialogue checks.
+16. **Repair/re-render:** fix failures and rerun affected checks. Never mark a skipped stage complete.
+17. **Delivery/archive:** package the final video, thumbnail, title, description, hashtags, tags, pinned comment, channel identifier, story, storyboard, assets/provenance, QA report and manifest. Keep public publishing disabled until explicitly authorised.
+
+Every stage must have a durable status such as planned, in_progress, passed, failed, blocked, or needs_repair, plus evidence and a reason. A prompt is not an asset; an asset is not an animation; a render is not a passed creative review; a successful CI run is not a finished episode.
+
+### H. Channel-specific creative direction
+
+The shared engine may reuse technical components, but the five channels must retain independent visual and narrative identities:
+
+- consequence-engine: tactile cause-and-effect, legible physical interactions and consequence chains.
+- feelings-have-physics: emotional states made physical through expressive environments, colour, movement and spatial transformation.
+- civilizations-of-the-impossible: immersive, internally coherent societies, architecture, ecology, technology and everyday life.
+- living-blueprint: precise, satisfying structural and mechanical transformations with credible component movement.
+- the-unseen-connection: clues, parallel events, hidden relationships and earned visual reveals.
+
+These are creative territories, not episode templates. A channel profile must not dictate a repeated scene sequence, camera sequence, story arc, or mandatory note.
+
+### I. Required title and episode metadata
+
+Every episode manifest must preserve the final YouTube title, description, hashtags, relevant tags/keywords, ready-to-post comment, target internal channel ID, and public YouTube channel ID only when actually known. Keep title candidate/review rationale where useful. Do not invent a public channel ID.
+
+### J. Acceptance criteria
+
+An episode cannot be called finished unless its story and execution are meaningfully distinct from the complete available episode history; its narrative structure is original and not forced into a reusable template; its duration is 45–60 seconds inclusive; it contains zero or one note; any note is one-way and has no written reply; no spoken words, dialogue or narration occur; any character vocalisations are nonverbal; the story remains understandable when muted; required generated assets and animation outputs actually exist and have been inspected; animation contains meaningful subject/object/environment motion, not camera movement alone; music and sound effects are appropriate and synchronised; title, description, hashtags and thumbnail accurately represent the actual episode; rights/provenance are recorded; technical and creative QA both pass; and delivery files and a truthful production manifest exist.
+
+### K. Precedence and implementation honesty
+
+This update supersedes any older instruction, schema, fixture, or validator that imposes a fixed shot count, fixed beat order, mandatory note, multiple notes, written reply, spoken dialogue, or narration. Correct the implementation rather than relying on prose alone. The 45–60-second duration rule, five independent channel identities, $0 budget constraint, cloud-first constraint, rights policy, and disabled public publishing remain in force.
+
+Do not state that the full production workflow is operational until each required capability is implemented and verified. In particular, the repository currently has topic libraries and selection/scoring infrastructure, but no verified generative-model integration for unattended topic creation; and the video-generation provider gate remains fail-closed. Keep these limitations explicit.
+
