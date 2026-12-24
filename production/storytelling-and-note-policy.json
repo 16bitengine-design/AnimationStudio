@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "status": "mandatory_storytelling_policy",
+  "scope": "all_five_channels_and_every_episode",
+  "episode_note_count": {
+    "minimum": 0,
+    "maximum": 1,
+    "required": false,
+    "meaning": "Zero notes is valid. One note is permitted only when the individual story naturally benefits from it. Never force a note and never include more than one."
+  },
+  "definition": "An in-world written communication received or discovered by a character. It is not an explanatory caption, subtitle, narration substitute, or decorative overlay for the audience.",
+  "communication": {
+    "direction": "one_way_only",
+    "sender_issues_or_leaves_message": true,
+    "recipient_receives_or_discovers": true,
+    "recipient_written_reply_allowed": false,
+    "second_note_allowed": false,
+    "letter_or_document_reply_allowed": false,
+    "conversation_allowed": false
+  },
+  "recipient_response": {
+    "spoken_words_allowed": false,
+    "dialogue_allowed": false,
+    "voiceover_allowed": false,
+    "reading_note_aloud_allowed": false,
+    "visual_response_required": true,
+    "permitted_channels": [
+      "facial_expression",
+      "eye_movement",
+      "posture",
+      "gesture",
+      "physical_action",
+      "subsequent_decision"
+    ],
+    "nonverbal_vocalisations_allowed": true
+  },
+  "permitted_nonverbal_vocalisations": [
+    "gasp",
+    "sigh",
+    "laughter",
+    "sobbing",
+    "crying",
+    "scream",
+    "groan",
+    "hum",
+    "breath_catch",
+    "expressive_breathing"
+  ],
+  "audio": {
+    "music_allowed": true,
+    "ambience_allowed": true,
+    "sound_effects_allowed": true,
+    "muted_story_comprehension_required": true
+  },
+  "validation": {
+    "maximum_notes_per_episode": 1,
+    "zero_notes_pass": true,
+    "forced_note_is_creative_failure": true,
+    "written_reply_is_failure": true,
+    "spoken_language_is_failure": true
+  }
+}
