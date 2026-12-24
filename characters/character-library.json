@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "status": "design_specifications_created_visual_assets_not_yet_generated_or_approved",
+  "total_characters": 40,
+  "channels": [
+    {
+      "channel_id": "consequence-engine",
+      "name": "Consequence Engine",
+      "count": 8,
+      "roster": "characters/rosters/consequence-engine.json"
+    },
+    {
+      "channel_id": "feelings-have-physics",
+      "name": "Feelings Have Physics",
+      "count": 8,
+      "roster": "characters/rosters/feelings-have-physics.json"
+    },
+    {
+      "channel_id": "civilizations-of-the-impossible",
+      "name": "Civilizations of the Impossible",
+      "count": 8,
+      "roster": "characters/rosters/civilizations-of-the-impossible.json"
+    },
+    {
+      "channel_id": "living-blueprint",
+      "name": "Living Blueprint",
+      "count": 8,
+      "roster": "characters/rosters/living-blueprint.json"
+    },
+    {
+      "channel_id": "the-unseen-connection",
+      "name": "The Unseen Connection",
+      "count": 8,
+      "roster": "characters/rosters/the-unseen-connection.json"
+    }
+  ],
+  "folder_contract": "assets/characters/<channel-id>/<character-id>/character.json and reference/README.md. Add model.glb only after a real 3D model has been generated and validated. Non-3D assets should use their real native format.",
+  "rules": [
+    "Characters may be human or non-human, living or non-living, concrete or abstract.",
+    "Characters are optional story assets, never mandatory presenters.",
+    "Wordless storytelling: no spoken dialogue or intelligible speech; only fitting nonverbal sounds.",
+    "Original designs only; $0 budget; verify licences for any third-party assets.",
+    "Each character requires original visual references and approval before production use."
+  ]
+}
