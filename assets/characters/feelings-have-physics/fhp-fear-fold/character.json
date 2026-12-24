@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "fhp-fear-fold",
+  "name": "Fold",
+  "entity_type": "emotion-being",
+  "story_role": "Fear",
+  "visual_design": "Compact shadow creature with layered folding surfaces and reflective eyes.",
+  "behaviour": "Contracts when approached, expands into an oversized silhouette as uncertainty grows.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/feelings-have-physics/fhp-fear-fold/",
+  "channel_id": "feelings-have-physics",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Appearance, movement, interaction, environment and consequence; only fitting nonverbal vocalisations, music and sound effects."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated. Choose entity-appropriate 2D, 3D, procedural or hybrid format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
