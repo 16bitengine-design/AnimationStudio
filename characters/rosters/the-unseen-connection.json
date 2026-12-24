@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "channel_id": "the-unseen-connection",
+  "channel_name": "The Unseen Connection",
+  "characters": [
+    {
+      "character_id": "tuc-noor-vale",
+      "name": "Noor Vale",
+      "entity_type": "human",
+      "story_role": "Observant discoverer",
+      "visual_design": "Adult man with narrow thoughtful face, textured medium hair and deep-blue/graphite layers.",
+      "behaviour": "Notices repeated patterns; discovery shown through gaze, stillness and gestures.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-noor-vale/"
+    },
+    {
+      "character_id": "tuc-thread",
+      "name": "Thread",
+      "entity_type": "connector-entity",
+      "story_role": "Relationship made visible",
+      "visual_design": "Fine living filament with softly glowing nodes and a pulse travelling along it.",
+      "behaviour": "Links entities across distance; tightens, slackens or branches as relationships change.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-thread/"
+    },
+    {
+      "character_id": "tuc-echo",
+      "name": "Echo",
+      "entity_type": "memory entity",
+      "story_role": "Repetition and influence",
+      "visual_design": "Translucent folded ribbon that repeats a movement after the original action.",
+      "behaviour": "Replays fragments and reveals patterns across separate events.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-echo/"
+    },
+    {
+      "character_id": "tuc-rootweb",
+      "name": "Rootweb",
+      "entity_type": "living network",
+      "story_role": "Hidden interdependence",
+      "visual_design": "Underground root network with varied thickness and bioluminescent nodes.",
+      "behaviour": "Transfers water and signals between distant plants.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-rootweb/"
+    },
+    {
+      "character_id": "tuc-probability",
+      "name": "Chance",
+      "entity_type": "abstract entity",
+      "story_role": "Coincidence and possibility",
+      "visual_design": "Cluster of floating translucent dice-like stones with shifting internal patterns.",
+      "behaviour": "Rearranges nearby paths and reveals plausible outcomes without certainty.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-probability/"
+    },
+    {
+      "character_id": "tuc-shadowpair",
+      "name": "The Paired Shadow",
+      "entity_type": "shadow entity",
+      "story_role": "Unnoticed parallel influence",
+      "visual_design": "Two connected shadows moving across separate surfaces, joined by a dark bridge.",
+      "behaviour": "Mirror each other's movement with slight delays and reveal correspondence.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-shadowpair/"
+    },
+    {
+      "character_id": "tuc-signal",
+      "name": "Signal",
+      "entity_type": "information entity",
+      "story_role": "Transmission",
+      "visual_design": "Travelling pulse made of three luminous particles and a faint wave envelope.",
+      "behaviour": "Moves through media, weakens with interference and changes form at receivers.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-signal/"
+    },
+    {
+      "character_id": "tuc-keystone",
+      "name": "Keystone",
+      "entity_type": "object",
+      "story_role": "Small hidden cause",
+      "visual_design": "Worn stone with triangular notch and subtle mineral veins.",
+      "behaviour": "Appears insignificant until its placement changes a larger arrangement's stability.",
+      "production_status": "design_specification_only; visual reference and model not yet created or approved",
+      "folder": "assets/characters/the-unseen-connection/tuc-keystone/"
+    }
+  ]
+}
