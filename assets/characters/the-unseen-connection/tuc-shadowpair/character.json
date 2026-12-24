@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "tuc-shadowpair",
+  "name": "The Paired Shadow",
+  "entity_type": "shadow entity",
+  "story_role": "Unnoticed parallel influence",
+  "visual_design": "Two connected shadows moving across separate surfaces, joined by a dark bridge.",
+  "behaviour": "Mirror each other's movement with slight delays and reveal correspondence.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/the-unseen-connection/tuc-shadowpair/",
+  "channel_id": "the-unseen-connection",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Visual pattern, movement, relationships, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose an appropriate 2D, 3D, procedural or environmental format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
