@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project": "AnimationStudio",
+  "character_id": "coi-nyx-flock",
+  "name": "Nyx Flock",
+  "entity_type": "swarm species",
+  "story_role": "Collective messenger",
+  "visual_design": "Cloud of ribbon-winged organisms, each with a distinct luminous eye spot.",
+  "behaviour": "Moves as one flowing shape but can split into meaningful subgroups.",
+  "production_status": "design_specification_only; visual reference and model not yet created or approved",
+  "folder": "assets/characters/civilizations-of-the-impossible/coi-nyx-flock/",
+  "channel_id": "civilizations-of-the-impossible",
+  "wordless_performance": {
+    "spoken_dialogue": false,
+    "intelligible_speech": false,
+    "communication": "Appearance, movement, social behaviour, environment and consequence; only fitting nonverbal sounds."
+  },
+  "production": {
+    "status": "design_specification_only",
+    "reference_directory": "reference/",
+    "model_policy": "Create model.glb only if a real 3D model is built and validated; choose species-appropriate 2D, 3D, procedural or hybrid format.",
+    "approval": "not yet visually reviewed or approved"
+  },
+  "provenance": {
+    "original_design": "Original AnimationStudio design brief.",
+    "third_party_assets": "None included.",
+    "budget_usd": 0
+  }
+}
