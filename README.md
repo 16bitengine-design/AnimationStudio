@@ -33,12 +33,9 @@ Each channel has its own creative identity, topic library, character and environ
 
 The local Windows client uses Python 3.10+ and the standard library only. It does not require Blender, FFmpeg, a GPU, image editors or model weights on the user's computer.
 
-After a cloud provider has passed the free-tier and deployment checks, the user will be able to:
+After a cloud provider has passed the free-tier and deployment checks, one command will submit work, monitor it and download the ZIP:
 
-    python local\\animationstudio.py doctor
-    python local\\animationstudio.py submit --task environment-build --channel all
-    python local\\animationstudio.py status JOB_ID
-    python local\\animationstudio.py download JOB_ID
+    python local\\animationstudio.py run --task environment-build --channel all
 
 The example configuration deliberately disables job submission and paid usage. A concrete cloud provider, worker deployment, remote Blender smoke test, persistent job store and end-to-end artifact download have not yet been verified. Do not enable execution until these gates pass.
 
@@ -62,12 +59,12 @@ See [the architecture and current status](docs/local-control-cloud-production.md
 - Wordless visual-story and episode manifest schemas.
 - Story, metadata, artwork, scene-layer, prompt, originality and technical validation infrastructure.
 - Remotion rendering foundation and synthetic motion/ambient-continuity regression tests.
-- Local Windows cloud-control CLI, safe example configuration, API contract and architecture documentation.
+- Local Windows cloud-control CLI, one-command job monitor/downloader, safe example configuration, API contract and architecture documentation.
 - Controller safety tests.
 
 ## Verified limitations
 
-- The local controller is implemented, but it has not yet been run on the user's Windows computer.
+- The local client is implemented, but it has not yet been run on the user's Windows computer.
 - The cloud worker API contract is specified, but no concrete provider adapter has been selected or deployed.
 - No remote Blender worker or persistent cloud artifact store has passed an end-to-end test.
 - AI image, image-to-video and audio generation providers are not yet approved and connected.
