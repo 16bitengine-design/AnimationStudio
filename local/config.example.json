@@ -1,0 +1,8 @@
+{
+  "cloud_endpoint": "",
+  "execution_enabled": false,
+  "allow_paid_usage": false,
+  "request_timeout_seconds": 30,
+  "download_timeout_seconds": 300,
+  "download_directory": "~/AnimationStudio_Deliveries"
+}
