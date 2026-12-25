@@ -2,6 +2,7 @@
 
 - [Originality redesign concepts v0.1](ORIGINALITY-REDESIGN-v0.1.md)
 - [Complete 40-character main-cast redesign v0.2](ORIGINALITY-REDESIGN-ROSTERS-v0.2.md)
+- [Character reference-sheet production plan](REFERENCE-SHEET-PRODUCTION-PLAN-v0.1.md)
 - [Original character foundation](README.md)
 - [Universal character system](UNIVERSAL-CHARACTER-SYSTEM.md)
 - [Machine-readable character bible](channel-character-bible.json)
