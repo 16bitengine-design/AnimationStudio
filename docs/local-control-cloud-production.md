@@ -12,7 +12,7 @@ AnimationStudio is launched and managed from the user's Windows computer, while 
 - No Blender, GPU, FFmpeg, image editor, or model weights required locally.
 - Stores configuration under %USERPROFILE%\\.animationstudio\\config.json.
 - Reads the API token from the ANIMATIONSTUDIO_API_TOKEN environment variable.
-- Submits jobs, checks progress and downloads verified ZIP packages.
+- Submits jobs, monitors progress and downloads verified ZIP packages.
 - Never stores provider credentials in Git.
 
 ### Cloud worker
@@ -23,17 +23,20 @@ The worker provider is deliberately not hard-coded yet. The repository's $0 rule
 
 ## One-command user experience
 
-After initial installation and cloud endpoint setup, the following commands are available from PowerShell:
+After initial installation and cloud endpoint setup, a complete job is started from PowerShell with one command:
+
+    python local\\animationstudio.py run --task environment-build --channel all
+
+The client submits the job, monitors its durable cloud status, and downloads the finished ZIP automatically. The computer does not render. The user can close the client after submission only if they use the separate submit command; the cloud job itself must continue independently.
+
+Other commands:
 
     python local\\animationstudio.py doctor
     python local\\animationstudio.py submit --task environment-build --channel all
-
-The first command checks the client and remote worker. The second queues work remotely. Job monitoring and download:
-
     python local\\animationstudio.py status JOB_ID
     python local\\animationstudio.py download JOB_ID
 
-The submit command is intentionally disabled in the example configuration until a provider has passed the deployment gate and the user has a valid endpoint. It does not trigger local rendering.
+The run command is intentionally disabled in the example configuration until a provider has passed the deployment gate and the user has a valid endpoint. It does not trigger local rendering. Monitoring timeout does not cancel a cloud job.
 
 ## Initial setup
 
@@ -48,7 +51,7 @@ No secrets are committed. No production work runs through GitHub Actions.
 
 ## Current honest status
 
-- Local client: implemented as a standard-library Python CLI.
+- Local client: implemented as a standard-library Python CLI, including one-command submit/monitor/download.
 - Configuration example: implemented; execution disabled by default.
 - Cloud API contract: specified.
 - Concrete cloud provider adapter: not selected or deployed.
