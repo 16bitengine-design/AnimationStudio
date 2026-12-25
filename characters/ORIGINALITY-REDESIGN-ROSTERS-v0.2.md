@@ -17,10 +17,10 @@ Visual grammar: weight, imbalance, compression, friction, momentum and irreversi
 1. **Korr — Choice-bearer** (replaces Eli Kade). A compact counterweight organism with uneven mineral lobes around a flexible keel. Its load-bearing limbs constantly rebalance as choices accumulate. It is the grounded participant whose decisions drive stories.
 2. **Vask — Temptation pressure** (replaces The Shadow). A thin, many-jointed pressure-feeder that grows toward unclaimed space and subtly changes the slope of nearby surfaces. It tempts through attractive shortcuts and never wears a cloak or humanoid shape.
 3. **Orbel — Delayed consequence** (replaces The Clock). A layered tension-sac organism that stores strain and releases it only when a physical threshold is crossed. No clock face, hands or timepiece anatomy.
-4. **Sile — Consequence courier** (replaces The Fox). A segmented glider whose cargo changes its centre of lift; it navigates by sensing pressure gradients rather than behaving like a clever mammal.
-5. **Tikk — Chain reaction** (replaces The Domino). A four-disc crawler with independently rotating contact plates that transfers momentum through touch. It is not a row of falling tiles.
+4. **Veyk — Consequence tracker** (replaces The Fox). A segmented glider whose cargo changes its centre of lift; it navigates by sensing pressure gradients rather than behaving like a clever mammal.
+5. **Dask — Chain reaction** (replaces The Domino). A four-disc crawler with independently rotating contact plates that transfers momentum through touch. It is not a row of falling tiles.
 6. **Mavren — Risk broker** (replaces The Gambler). A broad, low organism with paired expandable sacs that exchange stored resources; its body visibly becomes uneven when it makes a risky bargain. No suit, hat, cards or casino cues.
-7. **Olt — Threshold keeper** (replaces The Judge). A porous arch-organism that grows temporary load-bearing ribs across passages. It does not judge verbally; its openings, closures and structural strain show the cost of crossing a boundary.
+7. **Ruv — Threshold keeper** (replaces The Judge). A porous arch-organism that grows temporary load-bearing ribs across passages. It does not judge verbally; its openings, closures and structural strain show the cost of crossing a boundary.
 8. **Cairn — Uncertain opportunity** (replaces Chance). A small, mobile seed-stone with several possible growth orientations; its next form depends on the conditions around it. No key, lucky charm or humanoid guide.
 
 ## 2. Feelings Have Physics — eight-character cast
@@ -51,7 +51,7 @@ Visual grammar: species-specific body plans, collective movement, ecological ada
 Visual grammar: growth, interlocking geometry, material phase changes, tension, compression and structural problem-solving. Avoid humanoid engineers, tool mascots and generic construction robots.
 
 1. **Bruk — Structural maker** (replaces Tavi Renn). A low, many-jointed growth organism with a flexible central lattice and shaping pads; its body temporarily becomes the jig or tool required for a task.
-2. **Klynt — Fault finder** (replaces Rivet). A flat, many-legged pressure sensor that travels along seams and changes its underside pattern where stress concentrates.
+2. **Krel — Fault finder** (replaces Rivet). A flat, many-legged pressure sensor that travels along seams and changes its underside pattern where stress concentrates.
 3. **Tread → Vurn — Heavy mover** (replaces Tread). A segmented load-hauler that grips surfaces through expanding contact bladders and shifts its centre of mass to move heavy components. No tracks or tank-like body.
 4. **Hearth → Oruum — Habitat builder** (replaces Hearth). A rooted, modular shelter organism that grows rooms by folding its own load-bearing ribs outward; it is not a house with eyes or a face.
 5. **Jib → Kavra — Reach and lift** (replaces Jib). A flexible multi-jointed tension limb that anchors at several points and changes its leverage by redistributing gripping pads. Not a crane arm with a face.
@@ -64,18 +64,18 @@ Note: the original Span (living bridge) function is retained as an optional envi
 Visual grammar: phase relationships, synchrony, interference, spatial correlation and indirect influence. Avoid glowing threads, shadow cats, generic spirits, floating books and portal-shaped characters.
 
 1. **Oryn — Pattern observer** (replaces Noor Vale). A shallow dish-shaped phase-sensitive organism with offset sensory ridges. Matching distant events create synchronised surface ripples.
-2. **Irix — Background relation sensor** (replaces Threadkin). A folded plate organism whose surfaces vibrate in matching patterns when linked events occur. No filament body.
+2. **Orrik — Background relation sensor** (replaces Threadkin). A folded plate organism whose surfaces vibrate in matching patterns when linked events occur. No filament body.
 3. **Nyrr — Concealed presence** (replaces Nyx). A low, matte surface-skimmer that changes its reflectivity to match surrounding textures; it is not a shadow animal or cat.
 4. **Sylune — Ecological memory** (replaces Sylva). A wide, rooted sensor colony that stores environmental changes as shifting growth density, not a humanoid tree guardian.
 5. **Tavik — Link between distant events** (replaces Tether). A paired-field organism that creates temporary zones of synchronised motion between separate objects without visible strings or cables.
 6. **Eko → Veyra — Resonance witness** (replaces Eko). A layered acoustic cavity whose internal partitions alter resonance when separate events share a pattern; not a floating glowing orb.
-7. **Serek — Memory carrier** (replaces Rune). A porous layered organism that releases sensory impressions through texture and reflected light, not pages, writing or book anatomy.
-8. **Varo — Spatial guide** (replaces Vey). A long, flexible surface-skimming organism that changes curvature to reveal routes where distance behaves unexpectedly; not a portal or doorway.
+7. **Myr — Memory carrier** (replaces Rune). A porous layered organism that releases sensory impressions through texture and reflected light, not pages, writing or book anatomy.
+8. **Orrun — Spatial guide** (replaces Vey). A long, flexible surface-skimming organism that changes curvature to reveal routes where distance behaves unexpectedly; not a portal or doorway.
 Note: the original Hush (hooded keeper of secrets) role is not retained as a separate ninth core character. Its keeper function is distributed between Oryn and Serek, avoiding a familiar cloaked-mystery archetype.
 
 ## Name and identity conflict resolution
-- The previous v0.1 expansion names Sile, Tikk, Olt, Klynt, Aven, Irix, Serek and Varo are reused here for the same channel roles where appropriate; do not create duplicate records for them.
-- Aven is assigned to Living Blueprint only. Do not use it for Feelings Have Physics.
+- The v0.1 expansion identities Sile, Tikk, Olt, Klynt, Aven, Irix, Serek and Varo remain expansion characters. The canonical main-cast names in this document are deliberately different so every asset has one identity.
+- Aven is reserved for the Living Blueprint expansion character only. Do not use it for a main-cast character or another channel.
 - Names are working labels. Run name, trademark, channel and visual similarity checks before public launch.
 - The main-cast count is eight per channel. The Living Blueprint Span function is represented by an optional environment/species asset, not a ninth core character. The Unseen Connection Hush function is merged into existing roles, not a ninth core character.
 
