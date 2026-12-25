@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -67,6 +68,25 @@ def request_json(config: dict[str, Any], method: str, route: str,
         raise StudioError("Cloud service response must be a JSON object.")
     return result
 
+def make_job_payload(args: argparse.Namespace) -> dict[str, Any]:
+    parameters = json.loads(args.parameters) if args.parameters else {}
+    if not isinstance(parameters, dict):
+        raise StudioError("--parameters must contain a JSON object.")
+    return {
+        "task": args.task,
+        "channel": args.channel,
+        "parameters": parameters,
+        "budget_usd": 0,
+        "allow_paid_usage": False,
+        "request_source": "local-windows-controller"
+    }
+
+def ensure_execution_allowed(config: dict[str, Any]) -> None:
+    if not config.get("execution_enabled", False):
+        raise StudioError("Cloud execution is disabled. Enable only after provider, free quota, storage, egress and worker health are verified.")
+    if config.get("allow_paid_usage", False):
+        raise StudioError("The project is $0-only; paid usage must remain disabled.")
+
 def command_doctor(config: dict[str, Any]) -> int:
     print("Local controller: available")
     print(f"Python: {sys.version.split()[0]}")
@@ -82,22 +102,8 @@ def command_doctor(config: dict[str, Any]) -> int:
     return 0 if health.get("status") == "ok" else 2
 
 def command_submit(config: dict[str, Any], args: argparse.Namespace) -> int:
-    if not config.get("execution_enabled", False):
-        raise StudioError("Cloud execution is disabled. Enable only after provider, free quota, storage, egress and worker health are verified.")
-    if config.get("allow_paid_usage", False):
-        raise StudioError("The project is $0-only; paid usage must remain disabled.")
-    parameters = json.loads(args.parameters) if args.parameters else {}
-    if not isinstance(parameters, dict):
-        raise StudioError("--parameters must contain a JSON object.")
-    job = {
-        "task": args.task,
-        "channel": args.channel,
-        "parameters": parameters,
-        "budget_usd": 0,
-        "allow_paid_usage": False,
-        "request_source": "local-windows-controller"
-    }
-    result = request_json(config, "POST", "/v1/jobs", job)
+    ensure_execution_allowed(config)
+    result = request_json(config, "POST", "/v1/jobs", make_job_payload(args))
     job_id = result.get("job_id")
     if not job_id:
         raise StudioError("Cloud service did not return a job_id.")
@@ -121,9 +127,6 @@ def command_download(config: dict[str, Any], job_id: str) -> int:
     req = urllib.request.Request(artifact_url, headers={"User-Agent": "AnimationStudio-Local/0.1"})
     try:
         with urllib.request.urlopen(req, timeout=int(config.get("download_timeout_seconds", 300))) as response:
-            content_type = response.headers.get("Content-Type", "")
-            if "zip" not in content_type.lower() and not artifact_url.lower().endswith(".zip"):
-                raise StudioError(f"Artifact is not identified as a ZIP (Content-Type: {content_type}).")
             with target.open("wb") as stream:
                 while True:
                     chunk = response.read(1024 * 1024)
@@ -144,18 +147,48 @@ def command_download(config: dict[str, Any], job_id: str) -> int:
     print(f"Verified ZIP saved to: {target}")
     return 0
 
+def command_run(config: dict[str, Any], args: argparse.Namespace) -> int:
+    """Submit, monitor and download a cloud job from one local command."""
+    ensure_execution_allowed(config)
+    result = request_json(config, "POST", "/v1/jobs", make_job_payload(args))
+    job_id = result.get("job_id")
+    if not job_id:
+        raise StudioError("Cloud service did not return a job_id.")
+    print(f"Cloud job: {job_id}")
+    interval = max(5, int(config.get("poll_interval_seconds", 30)))
+    timeout = max(interval, int(config.get("job_timeout_seconds", 43200)))
+    deadline = time.monotonic() + timeout
+    while True:
+        status = request_json(config, "GET", f"/v1/jobs/{job_id}")
+        state = str(status.get("state", "unknown")).lower()
+        progress = status.get("progress")
+        stage = status.get("stage")
+        print(f"Job {job_id}: {state}" + (f" | {stage}" if stage else "") + (f" | {progress}%" if progress is not None else ""))
+        if state == "completed":
+            return command_download(config, job_id)
+        if state in {"failed", "blocked", "cancelled"}:
+            raise StudioError(f"Cloud job {job_id} ended in state '{state}'. Check it with the status command.")
+        if time.monotonic() >= deadline:
+            raise StudioError(f"Monitoring timed out. Cloud job {job_id} may still be running; check it later with the status command.")
+        time.sleep(interval)
+
+def add_job_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--task", required=True, choices=["environment-build", "character-build", "episode-production"])
+    parser.add_argument("--channel", required=True, choices=[
+        "consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible",
+        "living-blueprint", "the-unseen-connection", "all"
+    ])
+    parser.add_argument("--parameters", help="Optional JSON object of task parameters")
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="animationstudio", description="Local control for cloud-based AnimationStudio production.")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("doctor", help="Check local setup and cloud worker health")
-    submit = sub.add_parser("submit", help="Submit a cloud production job")
-    submit.add_argument("--task", required=True, choices=["environment-build", "character-build", "episode-production"])
-    submit.add_argument("--channel", required=True, choices=[
-        "consequence-engine", "feelings-have-physics", "civilizations-of-the-impossible",
-        "living-blueprint", "the-unseen-connection", "all"
-    ])
-    submit.add_argument("--parameters", help="Optional JSON object of task parameters")
+    submit = sub.add_parser("submit", help="Submit a cloud job without monitoring it")
+    add_job_arguments(submit)
+    run = sub.add_parser("run", help="Submit, monitor and download a cloud job")
+    add_job_arguments(run)
     status = sub.add_parser("status", help="Check a cloud job")
     status.add_argument("job_id")
     download = sub.add_parser("download", help="Download and verify a finished ZIP")
@@ -171,6 +204,8 @@ def main() -> int:
             return command_doctor(config)
         if args.command == "submit":
             return command_submit(config, args)
+        if args.command == "run":
+            return command_run(config, args)
         if args.command == "status":
             return command_status(config, args.job_id)
         if args.command == "download":
