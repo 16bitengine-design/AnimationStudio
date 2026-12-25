@@ -10,6 +10,7 @@ GitHub stores source code, specifications and validation tests. GitHub Actions a
 - [Local-control/cloud-production architecture](docs/local-control-cloud-production.md)
 - [Authoritative architecture override](production/local-control-cloud-override.md)
 - [Cloud worker API contract](cloud/worker-contract.md)
+- [Windows one-command launcher](animationstudio.cmd)
 - [Lightweight Windows controller](local/animationstudio.py)
 - [End-to-end production workflow](production/end-to-end-production-workflow.md)
 - [Storytelling and one-way note policy](production/storytelling-and-note-policy.json)
@@ -33,9 +34,16 @@ Each channel has its own creative identity, topic library, character and environ
 
 The local Windows client uses Python 3.10+ and the standard library only. It does not require Blender, FFmpeg, a GPU, image editors or model weights on the user's computer.
 
-After a cloud provider has passed the free-tier and deployment checks, one command will submit work, monitor it and download the ZIP:
+After initial configuration and after a cloud provider passes the free-tier and deployment checks, launch a complete job from the repository folder with:
 
-    python local\\animationstudio.py run --task environment-build --channel all
+    animationstudio.cmd run --task environment-build --channel all
+
+The launcher invokes the lightweight local controller. It does not render locally. The controller submits the job, monitors the cloud worker and downloads the finished ZIP. Other commands:
+
+    animationstudio.cmd doctor
+    animationstudio.cmd submit --task environment-build --channel all
+    animationstudio.cmd status JOB_ID
+    animationstudio.cmd download JOB_ID
 
 The example configuration deliberately disables job submission and paid usage. A concrete cloud provider, worker deployment, remote Blender smoke test, persistent job store and end-to-end artifact download have not yet been verified. Do not enable execution until these gates pass.
 
@@ -59,13 +67,13 @@ See [the architecture and current status](docs/local-control-cloud-production.md
 - Wordless visual-story and episode manifest schemas.
 - Story, metadata, artwork, scene-layer, prompt, originality and technical validation infrastructure.
 - Remotion rendering foundation and synthetic motion/ambient-continuity regression tests.
-- Local Windows cloud-control CLI, one-command job monitor/downloader, safe example configuration, API contract and architecture documentation.
+- Local Windows cloud-control CLI, one-command job monitor/downloader, Windows launcher, safe example configuration, API contract and architecture documentation.
 - Controller safety tests.
 
 ## Verified limitations
 
-- The local client is implemented, but it has not yet been run on the user's Windows computer.
-- The cloud worker API contract is specified, but no concrete provider adapter has been selected or deployed.
+- The local client and Windows launcher are implemented, but have not yet been run on the user's Windows computer.
+- The cloud worker API contract is specified, but no concrete cloud provider adapter has been selected or deployed.
 - No remote Blender worker or persistent cloud artifact store has passed an end-to-end test.
 - AI image, image-to-video and audio generation providers are not yet approved and connected.
 - Complete end-to-end production and five finished demonstration episodes are not verified.
