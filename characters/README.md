@@ -1,5 +1,7 @@
 # Character and environment asset library
 
+- [Originality redesign concepts v0.1](ORIGINALITY-REDESIGN-v0.1.md)
+- [Complete 40-character main-cast redesign v0.2](ORIGINALITY-REDESIGN-ROSTERS-v0.2.md)
 - [Original character foundation](README.md)
 - [Universal character system](UNIVERSAL-CHARACTER-SYSTEM.md)
 - [Machine-readable character bible](channel-character-bible.json)
@@ -10,4 +12,4 @@
 - [Living Blueprint expansion](expansion/living-blueprint.md)
 - [The Unseen Connection expansion](expansion/the-unseen-connection.md)
 
-Expansion library contains 15 optional supporting characters and 15 reusable environments. These are design briefs, not generated or rig-tested 3D assets. See the status vocabulary and acceptance gates in EXPANSION-LIBRARY.md.
+The originality redesign proposes a complete eight-character cast for each of the five channels (40 main-cast concepts) plus 15 optional expansion-character concepts. The expansion library also contains 15 reusable environment briefs. All redesign concepts and expansion briefs are proposals only: they are not generated reference art, approved designs, or rig-tested 3D assets. See the redesign documents and status vocabulary in EXPANSION-LIBRARY.md.
