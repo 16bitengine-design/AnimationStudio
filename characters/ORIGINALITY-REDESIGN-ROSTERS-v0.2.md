@@ -39,8 +39,8 @@ Visual grammar: soft-body deformation, pressure, viscosity, buoyancy, thermal re
 Visual grammar: species-specific body plans, collective movement, ecological adaptation and visible social systems. Avoid humanoid alien royalty, generic robots and familiar fantasy species.
 
 1. **Tern — Civic witness** (replaces Aru Vey). A triadic species with three buoyant body segments coordinating around a migrating mineral core. It reveals everyday life through spatial etiquette and group movement.
-2. **Ruun — Diplomatic envoy** (replaces Elyra). A wide, layered glider whose overlapping membranes change their spacing to signal negotiation, consent and disagreement. No crown, gown or humanoid courtly silhouette.
-3. **Dovo — Community guardian** (replaces Torq). A colony-bodied organism whose small units lock into a protective lattice around vulnerable habitats, then separate to resume ordinary work. Not a turtle or armoured warrior.
+2. **Threx — Diplomatic envoy** (replaces Elyra). A wide, layered glider whose overlapping membranes change their spacing to signal negotiation, consent and disagreement. No crown, gown or humanoid courtly silhouette.
+3. **Mek — Community guardian** (replaces Torq). A colony-bodied organism whose small units lock into a protective lattice around vulnerable habitats, then separate to resume ordinary work. Not a turtle or armoured warrior.
 4. **Kesh — Pathfinder** (replaces Zumi). A long, low terrain reader with sensory feet that sample vibration and moisture; it navigates by briefly growing temporary contact pads.
 5. **Veyro — Engineered citizen** (replaces Kiv). A cultivated mineral-organic symbiont with replaceable functional growths and no robot chassis, screen-face or humanoid limbs.
 6. **Neris — Tidal mediator** (replaces Neri). A pressure-adapted organism that moves by changing internal fluid density and can live across submerged and air-filled habitats. No generic mer-person or energy orb.
@@ -57,7 +57,7 @@ Visual grammar: growth, interlocking geometry, material phase changes, tension, 
 5. **Jib → Kavra — Reach and lift** (replaces Jib). A flexible multi-jointed tension limb that anchors at several points and changes its leverage by redistributing gripping pads. Not a crane arm with a face.
 6. **Cog → Rell — Motion translator** (replaces Cog). A living differential structure whose interlocking lobes transfer rotation at variable ratios; avoid a simple gear mascot.
 7. **Mend → Pruun — Repair specialist** (replaces Mend). A thin seam-sealer that extrudes temporary joining membranes and tests the bond by controlled pulling. Not a wrench or tool with eyes.
-8. **Volt → Aven — Stored energy transfer** (replaces Volt). A nested set of conductive membranes that unfolds into contact surfaces and transfers stored energy safely. No humanoid electricity being or plasma ribbon.
+8. **Volt → Esv — Stored energy transfer** (replaces Volt). A nested set of conductive membranes that unfolds into contact surfaces and transfers stored energy safely. No humanoid electricity being or plasma ribbon.
 Note: the original Span (living bridge) function is retained as an optional environmental species/structure rather than a ninth core character: **Spanform**, a colony of interlocking flexible supports that grows a traversable crossing only when anchored at both ends.
 
 ## 5. The Unseen Connection — eight-character cast
@@ -75,7 +75,7 @@ Note: the original Hush (hooded keeper of secrets) role is not retained as a sep
 
 ## Name and identity conflict resolution
 - The v0.1 expansion identities Sile, Tikk, Olt, Klynt, Aven, Irix, Serek and Varo remain expansion characters. The canonical main-cast names in this document are deliberately different so every asset has one identity.
-- Aven is reserved for the Living Blueprint expansion character only. Do not use it for a main-cast character or another channel.
+- Expansion names Sile, Tikk, Olt, Pavo, Uvra, Nemm, Ruun, Dovo, Elt, Klynt, Aven, Grom, Irix, Serek and Varo remain distinct from the 40 main-cast names.
 - Names are working labels. Run name, trademark, channel and visual similarity checks before public launch.
 - The main-cast count is eight per channel. The Living Blueprint Span function is represented by an optional environment/species asset, not a ninth core character. The Unseen Connection Hush function is merged into existing roles, not a ninth core character.
 
