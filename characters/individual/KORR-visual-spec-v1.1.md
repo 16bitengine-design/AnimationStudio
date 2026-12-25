@@ -2,7 +2,7 @@
 Channel: Consequence Engine
 Asset ID: CE-KORR-001
 Role: central choice-bearer; choices physically alter its balance and accumulated load.
-Status: REFERENCE_DRAFT. A corrected single-character studio sheet was generated on 2026-12-25 and verified locally at 1536×1024. It is closer to the brief: low horizontal body, one dominant offset mineral lobe, two smaller contact lobes and a flexible connecting keel. It remains unapproved pending user review; the first bipedal rock-golem draft remains rejected.
+Status: REFERENCE_APPROVED. The user approved the corrected visual direction on 2026-12-25. Preserve the low horizontal body, one dominant offset mineral lobe, two smaller contact lobes and flexible connecting keel. The first bipedal rock-golem draft remains rejected.
 
 ## Core anatomy
 Korr is a low, non-humanoid counterweight organism. Its body is arranged horizontally around a flexible central keel, never vertically around a torso or spine.
@@ -38,4 +38,4 @@ At thumbnail scale, Korr must read as an asymmetrical low counterweight with one
 Reject any image that adds a head, face, upright torso, humanoid arms/legs, fists, conventional rock-golem anatomy, lava cracks or heroic bipedal stance. Do not send rejected art to modelling.
 
 ## Approval
-Awaiting user review of the corrected reference sheet. No 3D model or rig exists. Generated reference image is currently a conversation deliverable and has not been uploaded to the repository.
+User approved the corrected visual direction on 2026-12-25. Preserve this approved direction for future model sheets. No 3D model or rig exists. Generated reference image remains a conversation deliverable and has not been uploaded to the repository.
