@@ -20,6 +20,13 @@ GitHub stores source code, specifications and validation tests. GitHub Actions a
 - [Story schema](schemas/story.schema.json)
 - [Episode-manifest schema](schemas/episode.schema.json)
 
+## Character and environment library
+
+- [Five-channel character and environment asset library](characters/README.md)
+- [Global expansion-generation standards](characters/EXPANSION-LIBRARY.md)
+
+The expansion library defines optional background inhabitants, surprise visitors, recurring supporting characters, and reusable environments for every channel. These are briefs and generation instructions; they are not represented as completed 3D assets.
+
 ## Five independent channels
 
 1. Consequence Engine
